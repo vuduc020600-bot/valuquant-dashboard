@@ -33,7 +33,6 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r scripts/requirements.txt
-          pip install --no-cache-dir git+https://github.com/thinh-vu/vnstock.git || pip install vnstock3
 
       - name: Run stock data crawler & adjustment detector
         env:
