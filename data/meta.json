@@ -1,0 +1,236 @@
+{
+  "updated_at": "2026-12-17 15:42:54",
+  "years_history": 5,
+  "total_tickers": 12,
+  "adjusted_events": [],
+  "tickers": [
+    {
+      "ticker": "HPG",
+      "name": "CTCP HPG",
+      "sector": "VN-Stock",
+      "bars": 1244,
+      "price_adjusted_today": false,
+      "adjustment_note": null,
+      "current": {
+        "date": "2026-12-17",
+        "open": 19900,
+        "high": 20000,
+        "low": 19900,
+        "close": 19900,
+        "volume": 11231300,
+        "pb": null,
+        "pe": null,
+        "ratios": {}
+      }
+    },
+    {
+      "ticker": "MBB",
+      "name": "CTCP MBB",
+      "sector": "VN-Stock",
+      "bars": 1244,
+      "price_adjusted_today": false,
+      "adjustment_note": null,
+      "current": {
+        "date": "2026-12-17",
+        "open": 18250,
+        "high": 18300,
+        "low": 18050,
+        "close": 18050,
+        "volume": 9936700,
+        "pb": null,
+        "pe": null,
+        "ratios": {}
+      }
+    },
+    {
+      "ticker": "TCB",
+      "name": "CTCP TCB",
+      "sector": "VN-Stock",
+      "bars": 1244,
+      "price_adjusted_today": false,
+      "adjustment_note": null,
+      "current": {
+        "date": "2026-12-17",
+        "open": 20800,
+        "high": 20800,
+        "low": 20400,
+        "close": 20400,
+        "volume": 11913200,
+        "pb": null,
+        "pe": null,
+        "ratios": {}
+      }
+    },
+    {
+      "ticker": "SSI",
+      "name": "CTCP SSI",
+      "sector": "VN-Stock",
+      "bars": 1244,
+      "price_adjusted_today": false,
+      "adjustment_note": null,
+      "current": {
+        "date": "2026-12-17",
+        "open": 18550,
+        "high": 18650,
+        "low": 18350,
+        "close": 18350,
+        "volume": 7061600,
+        "pb": null,
+        "pe": null,
+        "ratios": {}
+      }
+    },
+    {
+      "ticker": "VND",
+      "name": "CTCP VND",
+      "sector": "VN-Stock",
+      "bars": 1244,
+      "price_adjusted_today": false,
+      "adjustment_note": null,
+      "current": {
+        "date": "2026-12-17",
+        "open": 13400,
+        "high": 13450,
+        "low": 13300,
+        "close": 13300,
+        "volume": 3251600,
+        "pb": null,
+        "pe": null,
+        "ratios": {}
+      }
+    },
+    {
+      "ticker": "FPT",
+      "name": "CTCP FPT",
+      "sector": "VN-Stock",
+      "bars": 1244,
+      "price_adjusted_today": false,
+      "adjustment_note": null,
+      "current": {
+        "date": "2026-12-17",
+        "open": 47800,
+        "high": 48400,
+        "low": 47650,
+        "close": 47750,
+        "volume": 6980300,
+        "pb": null,
+        "pe": null,
+        "ratios": {}
+      }
+    },
+    {
+      "ticker": "MWG",
+      "name": "CTCP MWG",
+      "sector": "VN-Stock",
+      "bars": 1244,
+      "price_adjusted_today": false,
+      "adjustment_note": null,
+      "current": {
+        "date": "2026-12-17",
+        "open": 70500,
+        "high": 70800,
+        "low": 69600,
+        "close": 69600,
+        "volume": 1823200,
+        "pb": null,
+        "pe": null,
+        "ratios": {}
+      }
+    },
+    {
+      "ticker": "VNM",
+      "name": "CTCP VNM",
+      "sector": "VN-Stock",
+      "bars": 1244,
+      "price_adjusted_today": false,
+      "adjustment_note": null,
+      "current": {
+        "date": "2026-12-17",
+        "open": 52400,
+        "high": 52400,
+        "low": 51800,
+        "close": 51800,
+        "volume": 2228800,
+        "pb": null,
+        "pe": null,
+        "ratios": {}
+      }
+    },
+    {
+      "ticker": "DGC",
+      "name": "CTCP DGC",
+      "sector": "VN-Stock",
+      "bars": 1244,
+      "price_adjusted_today": false,
+      "adjustment_note": null,
+      "current": {
+        "date": "2026-12-17",
+        "open": 34400,
+        "high": 35500,
+        "low": 33900,
+        "close": 35300,
+        "volume": 1446100,
+        "pb": null,
+        "pe": null,
+        "ratios": {}
+      }
+    },
+    {
+      "ticker": "KBC",
+      "name": "CTCP KBC",
+      "sector": "VN-Stock",
+      "bars": 1244,
+      "price_adjusted_today": false,
+      "adjustment_note": null,
+      "current": {
+        "date": "2026-12-17",
+        "open": 26550,
+        "high": 26600,
+        "low": 26200,
+        "close": 26450,
+        "volume": 952600,
+        "pb": null,
+        "pe": null,
+        "ratios": {}
+      }
+    },
+    {
+      "ticker": "ACB",
+      "name": "CTCP ACB",
+      "sector": "VN-Stock",
+      "bars": 1244,
+      "price_adjusted_today": false,
+      "adjustment_note": null,
+      "current": {
+        "date": "2026-12-17",
+        "open": 19650,
+        "high": 19700,
+        "low": 19450,
+        "close": 19500,
+        "volume": 7927000,
+        "pb": null,
+        "pe": null,
+        "ratios": {}
+      }
+    },
+    {
+      "ticker": "VCB",
+      "name": "CTCP VCB",
+      "sector": "VN-Stock",
+      "bars": 1244,
+      "price_adjusted_today": false,
+      "adjustment_note": null,
+      "current": {
+        "date": "2026-12-17",
+        "open": 47250,
+        "high": 47450,
+        "low": 46850,
+        "close": 46850,
+        "volume": 4713800,
+        "pb": null,
+        "pe": null,
+        "ratios": {}
+      }
+    }
+  ]
+}
