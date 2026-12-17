@@ -72,7 +72,6 @@
           <button onclick="setTarget(30)" data-tgt="30" class="tgt-btn px-2 py-0.5 rounded text-xs font-mono-num font-bold text-slate-400 hover:text-white">+30%</button>
         </div>
 
-        <!-- Instant GitHub Update Trigger -->
         <button id="btnUpdateNow" onclick="triggerGitHubUpdate()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-lg shadow-emerald-500/20">
           <svg id="updateSpinIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
@@ -80,14 +79,14 @@
           <span id="btnUpdateText">Cập nhật dữ liệu</span>
         </button>
 
-        <button onclick="openGithubSettingsModal()" title="Cài đặt GitHub Repo & Token để cập nhật 1 chạm" class="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-300 transition">
+        <button onclick="openGithubSettingsModal()" title="Cài đặt GitHub Repo & Token" class="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-300 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- CORPORATE ACTION / ADJUSTMENT BANNER (Chỉ hiện khi hôm nay có mã chia giá) -->
+  <!-- CORPORATE ACTION / ADJUSTMENT BANNER -->
   <div id="adjustmentBanner" class="hidden max-w-[1600px] mx-auto px-4 lg:px-6 pt-4">
     <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-amber-200">
       <div class="flex items-center gap-2">
@@ -103,8 +102,8 @@
        ======================================================== -->
   <main id="viewArena" class="max-w-[1600px] mx-auto p-4 lg:p-6 space-y-5">
 
-    <!-- ARENA MODE SWITCHER + FILTER BAR -->
-    <section class="panel p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <!-- ARENA MODE SWITCHER + WIN HORIZON CONTROL BAR -->
+    <section class="panel p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">Góc nhìn:</span>
         <button onclick="setArenaMode('1ticker_Nstrat')" id="mode_1t_Ns" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40 transition">
@@ -114,19 +113,45 @@
           1 Chiến lược &times; Nhiều Mã
         </button>
         <button onclick="setArenaMode('Nticker_Nstrat')" id="mode_Nt_Ns" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.03] text-slate-400 border border-white/[0.07] hover:text-white transition">
-          Ma trận Toàn cảnh (N Mã &times; N Chiến lược)
+          Ma trận Toàn cảnh (N &times; N)
         </button>
       </div>
 
       <div class="flex flex-wrap items-center gap-3">
+        <!-- Dynamic Entity Selector -->
         <div id="selectorTickerWrap" class="flex items-center gap-2">
-          <span class="text-xs text-slate-400">Chọn Mã:</span>
-          <select id="arenaTickerSelect" onchange="renderArena()" class="bg-[#080c14] border border-white/[0.12] rounded-lg px-3 py-1.5 text-xs font-bold text-white focus:outline-none"></select>
+          <span class="text-xs text-slate-400">Mã:</span>
+          <select id="arenaTickerSelect" onchange="renderArena()" class="bg-[#080c14] border border-white/[0.12] rounded-lg px-2.5 py-1.5 text-xs font-bold text-white focus:outline-none"></select>
         </div>
 
         <div id="selectorStratWrap" class="hidden flex items-center gap-2">
           <span class="text-xs text-slate-400">Chiến lược:</span>
-          <select id="arenaStratSelect" onchange="renderArena()" class="bg-[#080c14] border border-white/[0.12] rounded-lg px-3 py-1.5 text-xs font-semibold text-emerald-300 focus:outline-none"></select>
+          <select id="arenaStratSelect" onchange="renderArena()" class="bg-[#080c14] border border-white/[0.12] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-emerald-300 focus:outline-none"></select>
+        </div>
+
+        <!-- INDEPENDENT WINRATE HORIZON SELECTOR -->
+        <div class="flex items-center gap-2 bg-emerald-500/[0.06] border border-emerald-500/25 rounded-lg px-2.5 py-1">
+          <span class="text-[11px] text-emerald-300 font-medium">Khung tính WIN:</span>
+          <select id="winHorizonSelect" onchange="setWinHorizon(this.value)" class="bg-[#080c14] border border-white/[0.12] rounded px-2 py-0.5 text-xs font-mono-num font-bold text-emerald-300 focus:outline-none">
+            <option value="30">30 phiên</option>
+            <option value="60" selected>60 phiên</option>
+            <option value="90">90 phiên</option>
+            <option value="120">120 phiên</option>
+            <option value="150">150 phiên</option>
+            <option value="180">180 phiên</option>
+            <option value="240">240 phiên</option>
+            <option value="360">360 phiên</option>
+          </select>
+        </div>
+
+        <!-- COOLDOWN SELECTOR -->
+        <div class="flex items-center gap-1.5 bg-white/[0.03] border border-white/[0.08] rounded-lg px-2.5 py-1">
+          <span class="text-[11px] text-slate-400">Lọc trùng:</span>
+          <select id="cooldownSelect" onchange="setCooldown(this.value)" class="bg-[#080c14] border border-white/[0.12] rounded px-2 py-0.5 text-xs font-mono-num text-slate-200 focus:outline-none">
+            <option value="20">20p</option>
+            <option value="30" selected>30p</option>
+            <option value="60">60p</option>
+          </select>
         </div>
 
         <button onclick="addCustomStrategy()" class="px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-xs text-amber-300 font-medium transition">
@@ -146,7 +171,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
             <div>
               <h2 id="arenaTableTitle" class="text-sm font-bold text-white">Bảng Xếp Hạng Chiến Lược</h2>
-              <p class="text-xs text-slate-400 mt-0.5">Bấm từng dòng để soi Quỹ đạo giá & Chẩn đoán lý do WIN</p>
+              <p class="text-xs text-slate-400 mt-0.5">Đánh giá Winrate (+<span class="tgt-lbl">10</span>%) & Đỉnh trong vòng <b class="win-hz-lbl text-emerald-300 font-mono-num">60</b> phiên</p>
             </div>
             <span class="text-[11px] font-mono-num px-2.5 py-1 rounded bg-white/[0.04] border border-white/[0.08] text-slate-300">
               Xếp theo: <b class="text-emerald-400">Quant Score &darr;</b>
@@ -160,7 +185,7 @@
                   <th class="py-2.5 px-2.5">Hạng</th>
                   <th class="py-2.5 px-2.5" id="colEntityHeader">Chiến lược</th>
                   <th class="py-2.5 px-2.5">Quant Score</th>
-                  <th class="py-2.5 px-2.5">Win (+<span class="tgt-lbl">10</span>%)</th>
+                  <th class="py-2.5 px-2.5">Win (+<span class="tgt-lbl">10</span>% / <span class="win-hz-lbl">60</span>p)</th>
                   <th class="py-2.5 px-2.5">Đỉnh (Phiên)</th>
                   <th class="py-2.5 px-2.5">Max DD</th>
                   <th class="py-2.5 px-2.5">Mẫu</th>
@@ -174,7 +199,7 @@
 
         <div id="globalMatrixPanel" class="hidden panel p-5">
           <div class="mb-3">
-            <h3 class="text-sm font-bold text-white">Bản đồ Nhiệt Toàn cảnh (Quant Score)</h3>
+            <h3 class="text-sm font-bold text-white">Bản đồ Nhiệt Toàn cảnh (Quant Score • Khung <span class="win-hz-lbl">60</span> phiên)</h3>
             <p class="text-xs text-slate-400">Chấm xanh nhỏ = Đang chạm vùng mua hôm nay • Bấm vào từng ô để soi</p>
           </div>
           <div class="overflow-x-auto">
@@ -183,22 +208,38 @@
         </div>
       </div>
 
-      <!-- RIGHT: FAN CHART + QUANT SCORE BREAKDOWN + EXTRA RATIOS (5 cols) -->
+      <!-- RIGHT: FAN CHART (INDEPENDENT HORIZON) + QUANT SCORE BREAKDOWN (5 cols) -->
       <div class="xl:col-span-5 space-y-5 xl:sticky xl:top-20">
 
-        <!-- 1. THE BELOVED TRAJECTORY FAN CHART -->
+        <!-- 1. TRAJECTORY FAN CHART -->
         <div class="panel panel-highlight p-5">
-          <div class="flex items-start justify-between gap-2 mb-1">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-1">
             <div>
               <div class="flex items-center gap-2">
                 <span id="inspBadge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold font-mono-num">RANK #1</span>
                 <h3 id="inspTitle" class="text-sm font-bold text-white">HPG • S3</h3>
               </div>
-              <p id="inspSub" class="text-xs text-slate-400 mt-1">Đường trắng = TB • Xanh = Đạt Target • Đỏ = Miss</p>
+              <p id="inspSub" class="text-xs text-slate-400 mt-1">Trắng = TB • Xanh = WIN trong <span class="win-hz-lbl">60</span>p • Vạch vàng = Mốc chấm WIN</p>
             </div>
-            <button onclick="switchMainTab('deepdive')" class="shrink-0 px-2.5 py-1 rounded-md bg-white/[0.06] hover:bg-white/[0.12] text-[11px] text-sky-300 font-medium transition">
-              Soi OHLCV &rarr;
-            </button>
+
+            <!-- INDEPENDENT CHART HORIZON SELECTOR -->
+            <div class="flex items-center gap-2">
+              <div class="flex items-center gap-1.5 bg-sky-500/10 border border-sky-500/30 rounded-lg px-2 py-1">
+                <span class="text-[10px] text-sky-300 font-medium">Biểu đồ đến:</span>
+                <select id="chartHorizonSelect" onchange="setChartHorizon(this.value)" class="bg-[#080c14] border border-white/[0.12] rounded px-1.5 py-0.5 text-[11px] font-mono-num font-bold text-sky-300 focus:outline-none">
+                  <option value="60" selected>T+60</option>
+                  <option value="90">T+90</option>
+                  <option value="120">T+120</option>
+                  <option value="150">T+150</option>
+                  <option value="180">T+180</option>
+                  <option value="240">T+240</option>
+                  <option value="360">T+360</option>
+                </select>
+              </div>
+              <button onclick="switchMainTab('deepdive')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] text-sky-300 font-medium transition">
+                Soi OHLCV &rarr;
+              </button>
+            </div>
           </div>
 
           <div class="h-64 w-full mt-3">
@@ -206,10 +247,10 @@
           </div>
 
           <div class="grid grid-cols-4 gap-2 mt-3 pt-3 border-t border-white/[0.06] text-center font-mono-num">
-            <div><span class="text-[10px] text-slate-500 block">T+15</span><span id="inspT15" class="text-xs font-bold text-emerald-400">-</span></div>
-            <div><span class="text-[10px] text-slate-500 block">T+30</span><span id="inspT30" class="text-xs font-bold text-emerald-400">-</span></div>
-            <div><span class="text-[10px] text-slate-500 block">T+60</span><span id="inspT60" class="text-xs font-bold text-emerald-400">-</span></div>
-            <div><span class="text-[10px] text-slate-500 block">Đỉnh TB</span><span id="inspPeak" class="text-xs font-bold text-amber-300">-</span></div>
+            <div><span id="inspLblQ1" class="text-[10px] text-slate-500 block">T+15</span><span id="inspQ1" class="text-xs font-bold text-emerald-400">-</span></div>
+            <div><span id="inspLblQ2" class="text-[10px] text-slate-500 block">T+30</span><span id="inspQ2" class="text-xs font-bold text-emerald-400">-</span></div>
+            <div><span id="inspLblQ4" class="text-[10px] text-slate-500 block">T+60</span><span id="inspQ4" class="text-xs font-bold text-emerald-400">-</span></div>
+            <div><span class="text-[10px] text-slate-500 block">Đỉnh TB (<span class="win-hz-lbl">60</span>p)</span><span id="inspPeak" class="text-xs font-bold text-amber-300">-</span></div>
           </div>
         </div>
 
@@ -218,7 +259,7 @@
           <div class="flex items-center justify-between">
             <div>
               <h3 class="text-sm font-bold text-white">Giải mã Điểm số & Lý do WIN</h3>
-              <p class="text-xs text-slate-400">4 trụ cột thực chiến (tối đa 100 điểm)</p>
+              <p class="text-xs text-slate-400">Chấm trong khung <b class="win-hz-lbl text-slate-200 font-mono-num">60</b> phiên (tối đa 100 điểm)</p>
             </div>
             <div class="text-right">
               <span id="inspTotalScore" class="text-3xl font-bold text-emerald-400 font-mono-num">0.0</span>
@@ -228,7 +269,7 @@
 
           <div class="space-y-2.5 text-xs">
             <div>
-              <div class="flex justify-between mb-1"><span class="text-slate-300">1. Win Rate (35%)</span><span id="barWinTxt" class="font-mono-num font-semibold text-emerald-400">-</span></div>
+              <div class="flex justify-between mb-1"><span class="text-slate-300">1. Win Rate trong <span class="win-hz-lbl">60</span>p (35%)</span><span id="barWinTxt" class="font-mono-num font-semibold text-emerald-400">-</span></div>
               <div class="h-1.5 bg-white/[0.06] rounded-full overflow-hidden"><div id="barWin" class="h-full bg-emerald-400 rounded-full transition-all duration-300"></div></div>
             </div>
             <div>
@@ -250,10 +291,7 @@
             <ul id="whyWinList" class="space-y-1.5 text-xs text-slate-300 leading-relaxed"></ul>
           </div>
 
-          <!-- Extra Fundamental Strip -->
-          <div id="extraRatiosStrip" class="grid grid-cols-4 gap-2 pt-2 border-t border-white/[0.06] text-center font-mono-num text-[11px]">
-            <!-- JS populated -->
-          </div>
+          <div id="extraRatiosStrip" class="grid grid-cols-4 gap-2 pt-2 border-t border-white/[0.06] text-center font-mono-num text-[11px]"></div>
         </div>
       </div>
     </section>
@@ -271,8 +309,18 @@
           <p id="ddSub" class="text-xs text-slate-400"></p>
         </div>
       </div>
-      <!-- OHLCV Today Strip -->
-      <div id="ddOhlcvStrip" class="flex flex-wrap items-center gap-4 text-xs font-mono-num bg-white/[0.03] px-4 py-2 rounded-xl border border-white/[0.06]"></div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-1.5 bg-emerald-500/[0.06] border border-emerald-500/25 rounded-lg px-2.5 py-1 text-xs">
+          <span class="text-emerald-300">Chấm WIN:</span>
+          <select id="ddWinHorizonSelect" onchange="setWinHorizon(this.value)" class="bg-[#080c14] border border-white/[0.12] rounded px-1.5 py-0.5 font-mono-num font-bold text-emerald-300">
+            <option value="30">30p</option><option value="60" selected>60p</option><option value="90">90p</option>
+            <option value="120">120p</option><option value="150">150p</option><option value="180">180p</option>
+            <option value="240">240p</option><option value="360">360p</option>
+          </select>
+        </div>
+        <div id="ddOhlcvStrip" class="flex flex-wrap items-center gap-4 text-xs font-mono-num bg-white/[0.03] px-4 py-2 rounded-xl border border-white/[0.06]"></div>
+      </div>
     </div>
 
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
@@ -282,14 +330,20 @@
         <div class="h-32 border-t border-white/[0.06] pt-2"><canvas id="ddValChart"></canvas></div>
       </div>
       <div class="xl:col-span-5 panel p-5">
-        <h3 class="text-sm font-semibold text-white mb-1">Quỹ đạo Giá T+0 đến T+60</h3>
-        <p class="text-xs text-slate-400 mb-3">Đo lường trên giá đóng cửa & đỉnh cao nhất từng phiên</p>
+        <div class="flex items-center justify-between mb-1">
+          <h3 class="text-sm font-semibold text-white">Quỹ đạo Giá T+0 đến <span class="chart-hz-lbl text-sky-300 font-mono-num">T+60</span></h3>
+          <select id="ddChartHorizonSelect" onchange="setChartHorizon(this.value)" class="bg-[#080c14] border border-white/[0.12] rounded px-2 py-0.5 text-xs font-mono-num font-bold text-sky-300">
+            <option value="60" selected>T+60</option><option value="90">T+90</option><option value="120">T+120</option>
+            <option value="150">T+150</option><option value="180">T+180</option><option value="240">T+240</option><option value="360">T+360</option>
+          </select>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">Vạch vàng = Mốc chấm WIN (<span class="win-hz-lbl">60</span>p) • Xanh = Đạt Target +<span class="tgt-lbl">10</span>%</p>
         <div class="h-80"><canvas id="ddFanChart"></canvas></div>
       </div>
     </div>
 
     <div class="panel p-5">
-      <h3 class="text-sm font-semibold text-white mb-3">Nhật ký chi tiết từng lần kích hoạt điểm mua</h3>
+      <h3 class="text-sm font-semibold text-white mb-3">Nhật ký chi tiết từng lần kích hoạt điểm mua (Chấm WIN trong <span class="win-hz-lbl text-emerald-300">60</span> phiên)</h3>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs font-mono-num">
           <thead>
@@ -297,11 +351,11 @@
               <th class="py-2.5 px-3">Ngày chạm</th>
               <th class="py-2.5 px-3">Chỉ số lúc mua</th>
               <th class="py-2.5 px-3">Giá mua (Đóng)</th>
-              <th class="py-2.5 px-3">T+15</th>
-              <th class="py-2.5 px-3">T+30</th>
-              <th class="py-2.5 px-3">T+60</th>
-              <th class="py-2.5 px-3">Đỉnh cao nhất (Phiên)</th>
-              <th class="py-2.5 px-3">Max DD</th>
+              <th class="py-2.5 px-3" id="ddColC1">T+15</th>
+              <th class="py-2.5 px-3" id="ddColC2">T+30</th>
+              <th class="py-2.5 px-3" id="ddColC3">T+60</th>
+              <th class="py-2.5 px-3">Đỉnh trong <span class="win-hz-lbl">60</span>p</th>
+              <th class="py-2.5 px-3">Max DD (<span class="win-hz-lbl">60</span>p)</th>
               <th class="py-2.5 px-3 text-right">Kết quả</th>
             </tr>
           </thead>
@@ -319,12 +373,10 @@
         <button onclick="closeGithubSettingsModal()" class="text-slate-400 hover:text-white">&times;</button>
       </div>
       <div class="space-y-3 text-xs text-slate-300">
-        <p class="text-slate-400 leading-relaxed">
-          Thông tin này chỉ lưu cục bộ trên trình duyệt của anh (<code class="text-emerald-300">localStorage</code>), không đẩy lên GitHub.
-        </p>
+        <p class="text-slate-400 leading-relaxed">Thông tin này chỉ lưu cục bộ trên trình duyệt của anh (<code class="text-emerald-300">localStorage</code>), không đẩy lên GitHub.</p>
         <div>
           <label class="block text-slate-400 mb-1">GitHub Repo (dạng: username/ten-repo)</label>
-          <input id="ghRepoInput" type="text" placeholder="vd: namnguyen/valuquant-dashboard" class="w-full bg-[#080c14] border border-white/[0.12] rounded-lg px-3 py-2 text-white font-mono-num" />
+          <input id="ghRepoInput" type="text" placeholder="vd: vuduc020600-bot/valuquant-dashboard" class="w-full bg-[#080c14] border border-white/[0.12] rounded-lg px-3 py-2 text-white font-mono-num" />
         </div>
         <div>
           <label class="block text-slate-400 mb-1">Fine-grained Token (Quyền Actions: Read & Write)</label>
@@ -340,7 +392,7 @@
 
   <script>
     // ========================================================
-    // 1. CHIẾN LƯỢC MẶC ĐỊNH
+    // 1. CHIẾN LƯỢC & STATE ĐỘC LẬP
     // ========================================================
     const STRATEGIES = [
       { id: "S1", name: "S1: P/B ≤ 1.15 (Bắt đáy sâu)", type: "pb_abs", val: 1.15 },
@@ -351,7 +403,7 @@
       { id: "S6", name: "S6: Combo P/B Top 25% & P/E ≤ 14", type: "combo", pbPct: 25, peMax: 14.0 }
     ];
 
-    const DATA_STORE = {}; // { ticker: fullJsonPayload }
+    const DATA_STORE = {};
     let META_DATA = null;
 
     let appState = {
@@ -360,16 +412,17 @@
       selectedTicker: '',
       selectedStratId: 'S3',
       targetPct: 10,
+      winHorizon: 60,     // ĐỘC LẬP: Khung phiên chấm Winrate & Quant Score (30..360)
+      chartHorizon: 60,   // ĐỘC LẬP: Khung phiên hiển thị biểu đồ Quỹ đạo (60..360)
       cooldown: 30,
       inspectedTicker: '',
-      inspectedStratId: 'S3',
-      isDemoMode: false
+      inspectedStratId: 'S3'
     };
 
     let arenaFanObj = null, ddPriceObj = null, ddValObj = null, ddFanObj = null;
 
     // ========================================================
-    // 2. LOAD REAL DATA TỪ ./data/ (HOẶC DEMO FALLBACK NẾU MỞ FILE OFFLINE)
+    // 2. LOAD REAL DATA
     // ========================================================
     async function loadAllData() {
       try {
@@ -377,26 +430,20 @@
         if (!resMeta.ok) throw new Error("No meta.json");
         META_DATA = await resMeta.json();
 
-        // Fetch song song toàn bộ file JSON của 10-20 mã
         await Promise.all(META_DATA.tickers.map(async (item) => {
           const r = await fetch(`./data/${item.ticker}.json?t=${Date.now()}`);
-          if (r.ok) {
-            DATA_STORE[item.ticker] = await r.json();
-          }
+          if (r.ok) DATA_STORE[item.ticker] = await r.json();
         }));
 
-        appState.isDemoMode = false;
         document.getElementById("dataSourceBadge").innerText = "LIVE GITHUB DATA";
         document.getElementById("dataSourceBadge").className = "hidden sm:inline-block ml-2 text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono-num";
         document.getElementById("lastUpdatedLabel").innerText = `Cập nhật: ${META_DATA.updated_at}`;
 
-        // Kiểm tra thông báo chia giá
         if (META_DATA.adjusted_events && META_DATA.adjusted_events.length > 0) {
           document.getElementById("adjustmentBanner").classList.remove("hidden");
           document.getElementById("adjustmentBannerText").innerText = META_DATA.adjusted_events.join(" | ");
         }
       } catch (err) {
-        console.warn("Chuyển sang chế độ Demo vì chưa tìm thấy ./data/meta.json:", err);
         buildDemoFallback();
       }
 
@@ -404,63 +451,60 @@
       appState.selectedTicker = tickers[0];
       appState.inspectedTicker = tickers[0];
       initSelectors();
+      syncHorizonLabels();
       renderArena();
     }
 
     function buildDemoFallback() {
-      appState.isDemoMode = true;
-      document.getElementById("dataSourceBadge").innerText = "DEMO MODE (CHƯA CÓ ./data)";
+      document.getElementById("dataSourceBadge").innerText = "DEMO MODE";
       document.getElementById("dataSourceBadge").className = "hidden sm:inline-block ml-2 text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono-num";
-
       const demoSpecs = {
         HPG: { name: "Hòa Phát", sector: "Thép", base: 21500, pb: 1.38, pe: 14.2, vol: 0.18, seed: 1 },
-        MBB: { name: "MBBank", sector: "Ngân hàng", base: 18500, pb: 1.15, pe: 6.5, vol: 0.12, seed: 2 },
-        SSI: { name: "Chứng khoán SSI", sector: "Chứng khoán", base: 24000, pb: 1.90, pe: 18.0, vol: 0.22, seed: 3 },
-        FPT: { name: "FPT Corp", sector: "Công nghệ", base: 85000, pb: 5.50, pe: 24.5, vol: 0.11, seed: 4 },
-        MWG: { name: "Thế Giới Di Động", sector: "Bán lẻ", base: 46000, pb: 3.10, pe: 22.0, vol: 0.17, seed: 5 }
+        ACB: { name: "Ngân hàng Á Châu", sector: "Ngân hàng", base: 20500, pb: 1.34, pe: 8.15, vol: 0.13, seed: 2 },
+        SSI: { name: "Chứng khoán SSI", sector: "Chứng khoán", base: 24000, pb: 1.90, pe: 18.0, vol: 0.22, seed: 3 }
       };
-
-      const start = new Date(2021, 0, 1);
+      const start = new Date(2020, 0, 1);
       Object.keys(demoSpecs).forEach(t => {
         const s = demoSpecs[t];
         const history = [];
-        for (let i = 0; i < 600; i++) {
-          const d = new Date(start);
-          d.setDate(start.getDate() + i * 3);
-          const wave = Math.sin(i * 0.04 + s.seed) * s.vol + Math.cos(i * 0.09 + s.seed * 2) * (s.vol * 0.45);
-          const c = Math.max(8000, Math.round(s.base * (1 + wave + i * 0.0005)));
-          const o = Math.round(c * (1 + Math.sin(i) * 0.01));
-          const h = Math.round(Math.max(o, c) * 1.018);
-          const l = Math.round(Math.min(o, c) * 0.982);
+        for (let i = 0; i < 1250; i++) {
+          const d = new Date(start); d.setDate(start.getDate() + Math.round(i * 1.45));
+          const wave = Math.sin(i * 0.02 + s.seed) * s.vol + Math.cos(i * 0.045 + s.seed * 2) * (s.vol * 0.45);
+          const c = Math.max(8000, Math.round(s.base * (1 + wave + i * 0.0002)));
           history.push({
             date: d.toISOString().slice(0, 10),
-            open: o, high: h, low: l, close: c,
-            volume: Math.round(8000000 + Math.abs(Math.sin(i)) * 12000000),
-            pb: Number((s.pb * (c / s.base)).toFixed(2)),
-            pe: Number((s.pe * (c / s.base)).toFixed(2))
+            open: c, high: Math.round(c * 1.018), low: Math.round(c * 0.982), close: c,
+            volume: 8500000, pb: Number((s.pb * (c / s.base)).toFixed(2)), pe: Number((s.pe * (c / s.base)).toFixed(2))
           });
         }
-        const last = history[history.length - 1];
         DATA_STORE[t] = {
-          ticker: t, name: s.name, sector: s.sector,
-          updated_at: "Demo Offline",
-          current: { ...last, ratios: { roe: 16.5, roa: 7.2, ps: 1.8, eps: 2450, bvps: 19200 } },
+          ticker: t, name: s.name, sector: s.sector, updated_at: "Demo",
+          current: { ...history[history.length - 1], ratios: { roe: 16.23, roa: 1.52, eps: 2393, bvps: 17920 } },
           history
         };
       });
     }
 
     // ========================================================
-    // 3. ENGINE BACKTEST & CHẤM ĐIỂM TRÊN DỮ LIỆU NGÀY (OHLCV)
+    // 3. ENGINE BACKTEST ĐỘC LẬP (winHorizon vs chartHorizon)
     // ========================================================
     function percentileValue(arr, pct) {
       const valid = arr.filter(v => v !== null && !isNaN(v)).sort((a, b) => a - b);
       if (!valid.length) return 0;
-      const idx = Math.floor((pct / 100) * (valid.length - 1));
-      return valid[idx];
+      return valid[Math.floor((pct / 100) * (valid.length - 1))];
     }
 
-    function evaluatePair(ticker, stratId, targetPct) {
+    function getChartSteps(chartHz) {
+      // Tạo khoảng chia đẹp cho từng khung (60->5p, 90->10p, 120->10p, 150->15p, 180->15p, 240->20p, 360->30p)
+      const stepMap = { 60: 5, 90: 10, 120: 10, 150: 15, 180: 15, 240: 20, 360: 30 };
+      const stepSize = stepMap[chartHz] || Math.max(5, Math.round(chartHz / 12));
+      const steps = [];
+      for (let t = 0; t <= chartHz; t += stepSize) steps.push(t);
+      if (steps[steps.length - 1] !== chartHz) steps.push(chartHz);
+      return { steps, stepSize };
+    }
+
+    function evaluatePair(ticker, stratId, targetPct, winHz, chartHz) {
       const stock = DATA_STORE[ticker];
       const hist = stock.history;
       const strat = STRATEGIES.find(x => x.id === stratId);
@@ -480,18 +524,24 @@
         return false;
       };
 
+      const { steps, stepSize } = getChartSteps(chartHz);
+      // Các mốc hiển thị bảng & strip nhanh theo khung biểu đồ
+      const cp1 = Math.round(chartHz * 0.25);
+      const cp2 = Math.round(chartHz * 0.50);
+      const cp3 = chartHz;
+
       const trades = [];
       let lastIdx = -999;
-      const maxHold = 60;
-      const sampleSteps = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60];
 
-      for (let i = 0; i < hist.length - maxHold - 1; i++) {
+      // Đảm bảo mỗi lệnh đều có đủ winHz phiên phía sau để chấm WIN công bằng
+      for (let i = 0; i < hist.length - winHz - 1; i++) {
         if (checkTrigger(i) && (i - lastIdx) >= appState.cooldown) {
           lastIdx = i;
           const entry = hist[i].close;
           let peakRet = 0, maxDD = 0, daysToPeak = 1;
 
-          for (let j = 1; j <= maxHold; j++) {
+          // 1. Chấm WIN, Đỉnh, MaxDD nghiêm ngặt trong [T+1 .. T+winHz]
+          for (let j = 1; j <= winHz; j++) {
             const b = hist[i + j];
             const highRet = ((b.high - entry) / entry) * 100;
             const lowRet = ((b.low - entry) / entry) * 100;
@@ -502,20 +552,23 @@
             if (lowRet < maxDD) maxDD = lowRet;
           }
 
-          const path = sampleSteps.map(step => {
-            const px = hist[i + step].close;
-            return Number((((px - entry) / entry) * 100).toFixed(2));
+          // 2. Đường đi giá trên Biểu đồ tới tận chartHz (độc lập với winHz!)
+          const chartPath = steps.map(t => {
+            if (i + t >= hist.length) return null; // Lệnh gần hiện tại chưa đủ T+360 thì dừng nét vẽ tự nhiên
+            return Number((((hist[i + t].close - entry) / entry) * 100).toFixed(2));
           });
+
+          const getAt = (t) => (i + t < hist.length) ? Number((((hist[i + t].close - entry) / entry) * 100).toFixed(2)) : null;
 
           trades.push({
             idx: i,
             date: hist[i].date,
             metricVal: strat.type === 'pe_abs' ? hist[i].pe : hist[i].pb,
             entry,
-            r15: path[3], // index 3 is T+15
-            r30: path[6], // index 6 is T+30
-            r60: path[12], // index 12 is T+60
-            path,
+            c1: getAt(cp1),
+            c2: getAt(cp2),
+            c3: getAt(cp3),
+            chartPath,
             peakRet,
             maxDD,
             daysToPeak,
@@ -530,7 +583,8 @@
       if (n === 0) {
         return {
           ticker, stratId, stratName: strat.name, n: 0, trades: [],
-          winRate: 0, avgPeak: 0, avgDD: 0, avgDays: 60, avg15: 0, avg30: 0, avg60: 0,
+          winRate: 0, avgPeak: 0, avgDD: 0, avgDays: winHz,
+          avgC1: null, avgC2: null, avgC3: null, cp1, cp2, cp3, steps, stepSize,
           rr: 0, score: 0, sWin: 0, sRR: 0, sSpeed: 0, sConf: 0,
           isActiveNow, pbThreshUsed: pbThreshPct
         };
@@ -541,27 +595,33 @@
       const avgPeak = trades.reduce((a, b) => a + b.peakRet, 0) / n;
       const avgDD = trades.reduce((a, b) => a + b.maxDD, 0) / n;
       const avgDays = Math.round(trades.reduce((a, b) => a + b.daysToPeak, 0) / n);
-      const avg15 = trades.reduce((a, b) => a + b.r15, 0) / n;
-      const avg30 = trades.reduce((a, b) => a + b.r30, 0) / n;
-      const avg60 = trades.reduce((a, b) => a + b.r60, 0) / n;
+
+      const avgValid = (key) => {
+        const vals = trades.map(t => t[key]).filter(v => v !== null);
+        return vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length) : null;
+      };
+
       const rr = Math.abs(avgDD) > 0.5 ? avgPeak / Math.abs(avgDD) : avgPeak / 1.5;
 
+      // Scoring Formula thích nghi theo winHz
       const sWin = (winRate / 100) * 35;
       const sRR = Math.min(1, rr / 4.0) * 25;
-      const sSpeed = Math.max(0, 1 - (avgDays / 65)) * 20;
+      const sSpeed = Math.max(0, 1 - (avgDays / (winHz * 1.05))) * 20;
       const sConf = Math.min(1, n / 6) * 20;
       const score = Number((sWin + sRR + sSpeed + sConf).toFixed(1));
 
       return {
         ticker, stratId, stratName: strat.name, n, trades,
-        winRate, avgPeak, avgDD, avgDays, avg15, avg30, avg60, rr,
-        score, sWin, sRR, sSpeed, sConf,
+        winRate, avgPeak, avgDD, avgDays,
+        avgC1: avgValid('c1'), avgC2: avgValid('c2'), avgC3: avgValid('c3'),
+        cp1, cp2, cp3, steps, stepSize,
+        rr, score, sWin, sRR, sSpeed, sConf,
         isActiveNow, pbThreshUsed: pbThreshPct
       };
     }
 
     // ========================================================
-    // 4. UI RENDERERS
+    // 4. CONTROLS & RENDERERS
     // ========================================================
     function initSelectors() {
       const tickers = Object.keys(DATA_STORE);
@@ -569,6 +629,35 @@
         .map(t => `<option value="${t}" ${t === appState.selectedTicker ? 'selected' : ''}>${t} - ${DATA_STORE[t].name} (${DATA_STORE[t].sector})</option>`).join("");
       document.getElementById("arenaStratSelect").innerHTML = STRATEGIES
         .map(s => `<option value="${s.id}" ${s.id === appState.selectedStratId ? 'selected' : ''}>${s.name}</option>`).join("");
+    }
+
+    function syncHorizonLabels() {
+      document.querySelectorAll(".win-hz-lbl").forEach(el => el.innerText = appState.winHorizon);
+      document.querySelectorAll(".chart-hz-lbl").forEach(el => el.innerText = `T+${appState.chartHorizon}`);
+      document.getElementById("winHorizonSelect").value = appState.winHorizon;
+      document.getElementById("ddWinHorizonSelect").value = appState.winHorizon;
+      document.getElementById("chartHorizonSelect").value = appState.chartHorizon;
+      document.getElementById("ddChartHorizonSelect").value = appState.chartHorizon;
+    }
+
+    function setWinHorizon(val) {
+      appState.winHorizon = parseInt(val, 10);
+      syncHorizonLabels();
+      if (appState.mainTab === 'arena') renderArena();
+      else renderDeepDive();
+    }
+
+    function setChartHorizon(val) {
+      appState.chartHorizon = parseInt(val, 10);
+      syncHorizonLabels();
+      if (appState.mainTab === 'arena') renderArena();
+      else renderDeepDive();
+    }
+
+    function setCooldown(val) {
+      appState.cooldown = parseInt(val, 10);
+      if (appState.mainTab === 'arena') renderArena();
+      else renderDeepDive();
     }
 
     function setTarget(pct) {
@@ -606,16 +695,16 @@
       if (appState.arenaMode === '1ticker_Nstrat') {
         document.getElementById("arenaTableTitle").innerText = `So sánh ${STRATEGIES.length} Chiến lược trên mã ${appState.selectedTicker}`;
         document.getElementById("colEntityHeader").innerText = "Chiến lược";
-        rows = STRATEGIES.map(s => evaluatePair(appState.selectedTicker, s.id, appState.targetPct));
+        rows = STRATEGIES.map(s => evaluatePair(appState.selectedTicker, s.id, appState.targetPct, appState.winHorizon, appState.chartHorizon));
       } else if (appState.arenaMode === 'Nticker_1strat') {
         const st = STRATEGIES.find(s => s.id === appState.selectedStratId);
         document.getElementById("arenaTableTitle").innerText = `So sánh ${tickers.length} Mã với chiến lược: ${st.name}`;
         document.getElementById("colEntityHeader").innerText = "Mã cổ phiếu";
-        rows = tickers.map(t => evaluatePair(t, st.id, appState.targetPct));
+        rows = tickers.map(t => evaluatePair(t, st.id, appState.targetPct, appState.winHorizon, appState.chartHorizon));
       } else {
         document.getElementById("arenaTableTitle").innerText = `Top 12 Cặp (Mã × Chiến lược) Điểm Cao Nhất Toàn Rổ`;
         document.getElementById("colEntityHeader").innerText = "Mã • Chiến lược";
-        tickers.forEach(t => STRATEGIES.forEach(s => rows.push(evaluatePair(t, s.id, appState.targetPct))));
+        tickers.forEach(t => STRATEGIES.forEach(s => rows.push(evaluatePair(t, s.id, appState.targetPct, appState.winHorizon, appState.chartHorizon))));
       }
 
       rows.sort((a, b) => b.score - a.score);
@@ -665,7 +754,7 @@
       tickers.forEach(t => {
         html += `<tr><td class="py-2 px-2 text-left font-bold text-white">${t}</td>`;
         STRATEGIES.forEach(s => {
-          const r = evaluatePair(t, s.id, appState.targetPct);
+          const r = evaluatePair(t, s.id, appState.targetPct, appState.winHorizon, appState.chartHorizon);
           const bg = r.score >= 75 ? 'bg-emerald-500/25 text-emerald-200'
             : r.score >= 60 ? 'bg-sky-500/20 text-sky-200'
             : r.score >= 40 ? 'bg-amber-500/10 text-amber-200'
@@ -685,15 +774,25 @@
     }
 
     function renderInspector(ticker, stratId, rank) {
-      const r = evaluatePair(ticker, stratId, appState.targetPct);
+      const r = evaluatePair(ticker, stratId, appState.targetPct, appState.winHorizon, appState.chartHorizon);
       const stock = DATA_STORE[ticker];
       document.getElementById("inspBadge").innerText = rank ? `RANK #${rank}` : 'ĐANG SOI';
       document.getElementById("inspTitle").innerText = `${r.ticker} • ${r.stratName}`;
-      document.getElementById("inspSub").innerText = r.n ? `${r.n} lần kích hoạt trong ${stock.history.length} phiên • Target +${appState.targetPct}%` : `Chưa từng chạm điều kiện này`;
 
-      document.getElementById("inspT15").innerText = r.n ? `${r.avg15 >= 0 ? '+' : ''}${r.avg15.toFixed(1)}%` : '-';
-      document.getElementById("inspT30").innerText = r.n ? `${r.avg30 >= 0 ? '+' : ''}${r.avg30.toFixed(1)}%` : '-';
-      document.getElementById("inspT60").innerText = r.n ? `${r.avg60 >= 0 ? '+' : ''}${r.avg60.toFixed(1)}%` : '-';
+      const noteDiff = appState.winHorizon > appState.chartHorizon
+        ? ` • Lưu ý: Chấm WIN (${appState.winHorizon}p) dài hơn khung biểu đồ (T+${appState.chartHorizon})`
+        : ``;
+      document.getElementById("inspSub").innerText = r.n
+        ? `${r.n} lần kích hoạt • Chấm WIN tại ${appState.winHorizon}p${noteDiff}`
+        : `Chưa từng chạm điều kiện này trong lịch sử`;
+
+      const fmtPct = (v) => v !== null ? `${v >= 0 ? '+' : ''}${v.toFixed(1)}%` : '-';
+      document.getElementById("inspLblQ1").innerText = `T+${r.cp1}`;
+      document.getElementById("inspLblQ2").innerText = `T+${r.cp2}`;
+      document.getElementById("inspLblQ4").innerText = `T+${r.cp3}`;
+      document.getElementById("inspQ1").innerText = r.n ? fmtPct(r.avgC1) : '-';
+      document.getElementById("inspQ2").innerText = r.n ? fmtPct(r.avgC2) : '-';
+      document.getElementById("inspQ4").innerText = r.n ? fmtPct(r.avgC3) : '-';
       document.getElementById("inspPeak").innerText = r.n ? `+${r.avgPeak.toFixed(1)}% (${r.avgDays}p)` : '-';
 
       document.getElementById("inspTotalScore").innerText = r.score.toFixed(1);
@@ -709,16 +808,15 @@
       const reasons = [];
       if (r.n === 0) reasons.push(`<span class="text-slate-400">Mã ${r.ticker} chưa từng chạm ngưỡng này trong lịch sử dữ liệu.</span>`);
       else {
-        if (r.winRate >= 75) reasons.push(`• <b class="text-emerald-400">Xác suất ăn cao:</b> ${Math.round(r.winRate/100*r.n)}/${r.n} chu kỳ bật vượt Target +${appState.targetPct}%.`);
+        if (r.winRate >= 75) reasons.push(`• <b class="text-emerald-400">Xác suất ăn cao:</b> ${Math.round(r.winRate/100*r.n)}/${r.n} chu kỳ vượt Target +${appState.targetPct}% trong ${appState.winHorizon} phiên.`);
         if (r.rr >= 2.5) reasons.push(`• <b class="text-sky-400">Biên an toàn dày (R:R ${r.rr.toFixed(1)}x):</b> Âm tối đa TB chỉ <b>${r.avgDD.toFixed(1)}%</b> trước khi hồi phục.`);
-        if (r.avgDays <= 32) reasons.push(`• <b class="text-amber-300">Xoay vòng vốn nhanh:</b> Mất TB <b>${r.avgDays} phiên</b> đạt đỉnh <b>+${r.avgPeak.toFixed(1)}%</b>.`);
+        if (r.avgDays <= appState.winHorizon * 0.5) reasons.push(`• <b class="text-amber-300">Xoay vòng vốn nhanh:</b> Mất TB <b>${r.avgDays} phiên</b> đạt đỉnh <b>+${r.avgPeak.toFixed(1)}%</b>.`);
         if (r.n < 3) reasons.push(`• <b class="text-rose-400">Cẩn trọng mẫu ít:</b> Mới chạm <b>${r.n} lần</b>, cần theo dõi thêm.`);
-        if (r.winRate < 50) reasons.push(`• <b class="text-rose-400">Kém hiệu quả:</b> Cổ phiếu thường tích lũy lâu hoặc giảm thêm sau khi chạm mốc.`);
-        if (!reasons.length) reasons.push(`• Hiệu suất ổn định (Winrate ${r.winRate.toFixed(0)}%, đỉnh TB +${r.avgPeak.toFixed(1)}%).`);
+        if (r.winRate < 50) reasons.push(`• <b class="text-rose-400">Kém hiệu quả:</b> Tỷ lệ chạm Target +${appState.targetPct}% trong ${appState.winHorizon} phiên dưới 50%.`);
+        if (!reasons.length) reasons.push(`• Hiệu suất ổn định (Winrate ${r.winRate.toFixed(0)}%, đỉnh TB +${r.avgPeak.toFixed(1)}% trong ${appState.winHorizon}p).`);
       }
       document.getElementById("whyWinList").innerHTML = reasons.map(x => `<li>${x}</li>`).join("");
 
-      // Extra Fundamental Ratios
       const rt = (stock.current && stock.current.ratios) || {};
       const fmtR = (v, sfx = '') => (v !== null && v !== undefined) ? v + sfx : '-';
       document.getElementById("extraRatiosStrip").innerHTML = `
@@ -728,55 +826,91 @@
         <div><span class="text-slate-500 block">BVPS</span><b class="text-white">${rt.bvps ? Number(rt.bvps).toLocaleString('vi-VN') : '-'}</b></div>
       `;
 
-      arenaFanObj = drawFanChart("arenaFanChart", arenaFanObj, r.trades, appState.targetPct);
+      arenaFanObj = drawFanChart("arenaFanChart", arenaFanObj, r, appState.targetPct, appState.winHorizon, appState.chartHorizon);
     }
 
-    function drawFanChart(canvasId, prevInstance, trades, targetPct) {
+    function drawFanChart(canvasId, prevInstance, evalRes, targetPct, winHz, chartHz) {
       const ctx = document.getElementById(canvasId).getContext("2d");
       if (prevInstance) prevInstance.destroy();
 
-      const labels = ['T+0', 'T+5', 'T+10', 'T+15', 'T+20', 'T+25', 'T+30', 'T+35', 'T+40', 'T+45', 'T+50', 'T+55', 'T+60'];
+      const { steps, stepSize } = evalRes;
+      const labels = steps.map(t => `T+${t}`);
+      const trades = evalRes.trades;
+
       const datasets = trades.map(t => ({
         label: t.date,
-        data: t.path,
-        borderColor: t.isWin ? 'rgba(16, 185, 129, 0.32)' : 'rgba(244, 63, 94, 0.32)',
+        data: t.chartPath,
+        borderColor: t.isWin ? 'rgba(16, 185, 129, 0.34)' : 'rgba(244, 63, 94, 0.34)',
         borderWidth: 1.5,
         pointRadius: 0,
+        spanGaps: false,
         tension: 0.35
       }));
 
       if (trades.length > 0) {
-        const avgPath = labels.map((_, step) =>
-          Number((trades.reduce((s, t) => s + t.path[step], 0) / trades.length).toFixed(2))
-        );
+        const avgPath = steps.map((_, idx) => {
+          const valid = trades.map(t => t.chartPath[idx]).filter(v => v !== null);
+          return valid.length ? Number((valid.reduce((a, b) => a + b, 0) / valid.length).toFixed(2)) : null;
+        });
         datasets.push({
           label: 'Trung bình',
           data: avgPath,
           borderColor: '#ffffff',
           backgroundColor: '#ffffff',
           borderWidth: 3,
-          pointRadius: (ctx) => (ctx.dataIndex % 3 === 0 ? 4 : 0),
+          pointRadius: (ctx) => (ctx.dataIndex === 0 || ctx.dataIndex === steps.length - 1 || ctx.dataIndex % 2 === 0 ? 3.5 : 0),
           pointBackgroundColor: '#ffffff',
+          spanGaps: false,
           tension: 0.35
         });
       }
 
-      const targetLinePlugin = {
-        id: 'targetLine',
+      const overlayPlugin = {
+        id: 'overlayLines',
         afterDatasetsDraw(chart) {
-          const { ctx, chartArea: { left, right }, scales: { y } } = chart;
+          const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
           const yTgt = y.getPixelForValue(targetPct);
           const yZero = y.getPixelForValue(0);
+
           ctx.save();
+          // 0% Line
           ctx.strokeStyle = 'rgba(255,255,255,0.12)';
           ctx.beginPath(); ctx.moveTo(left, yZero); ctx.lineTo(right, yZero); ctx.stroke();
-          ctx.strokeStyle = '#10b981';
-          ctx.lineWidth = 1.8;
-          ctx.setLineDash([6, 5]);
-          ctx.beginPath(); ctx.moveTo(left, yTgt); ctx.lineTo(right, yTgt); ctx.stroke();
-          ctx.fillStyle = '#10b981';
-          ctx.font = '600 11px JetBrains Mono';
-          ctx.fillText(`TARGET +${targetPct}%`, left + 10, yTgt - 7);
+
+          // Target Horizontal Dashed Line
+          if (yTgt >= top && yTgt <= bottom) {
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 1.8;
+            ctx.setLineDash([6, 5]);
+            ctx.beginPath(); ctx.moveTo(left, yTgt); ctx.lineTo(right, yTgt); ctx.stroke();
+            ctx.fillStyle = '#10b981';
+            ctx.font = '600 11px JetBrains Mono';
+            ctx.fillText(`TARGET +${targetPct}%`, left + 10, yTgt - 7);
+          }
+
+          // Independent Win-Horizon Vertical Marker (if winHz <= chartHz)
+          if (winHz <= chartHz && steps.length > 1) {
+            const exactIdx = winHz / stepSize;
+            const i0 = Math.min(steps.length - 1, Math.floor(exactIdx));
+            const i1 = Math.min(steps.length - 1, Math.ceil(exactIdx));
+            const frac = exactIdx - i0;
+            const x0 = x.getPixelForValue(i0);
+            const x1 = x.getPixelForValue(i1);
+            const xWin = x0 + (x1 - x0) * frac;
+
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath(); ctx.moveTo(xWin, top); ctx.lineTo(xWin, bottom); ctx.stroke();
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = '600 10px JetBrains Mono';
+            const lbl = `WIN @ T+${winHz}`;
+            const txtW = ctx.measureText(lbl).width;
+            const txtX = (xWin + txtW + 10 > right) ? (xWin - txtW - 6) : (xWin + 6);
+            ctx.fillText(lbl, txtX, top + 12);
+          }
+
           ctx.restore();
         }
       };
@@ -784,14 +918,14 @@
       return new Chart(ctx, {
         type: 'line',
         data: { labels, datasets },
-        plugins: [targetLinePlugin],
+        plugins: [overlayPlugin],
         options: {
           responsive: true,
           maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: {
-            x: { ticks: { color: '#94a3b8', maxTicksLimit: 7, font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' } },
-            y: { suggestedMin: -15, suggestedMax: targetPct + 12, ticks: { color: '#94a3b8', callback: v => (v > 0 ? '+' : '') + v + '%', font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' } }
+            x: { ticks: { color: '#94a3b8', maxTicksLimit: 8, font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' } },
+            y: { suggestedMin: -15, suggestedMax: targetPct + 14, ticks: { color: '#94a3b8', callback: v => (v > 0 ? '+' : '') + v + '%', font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' } }
           }
         }
       });
@@ -813,7 +947,7 @@
     function renderDeepDive() {
       const t = appState.inspectedTicker, sid = appState.inspectedStratId;
       const stock = DATA_STORE[t], hist = stock.history;
-      const res = evaluatePair(t, sid, appState.targetPct);
+      const res = evaluatePair(t, sid, appState.targetPct, appState.winHorizon, appState.chartHorizon);
       const strat = STRATEGIES.find(x => x.id === sid);
       const cur = stock.current;
 
@@ -828,7 +962,10 @@
         <span>KL: <b class="text-amber-300">${(cur.volume/1e6).toFixed(2)}M</b></span>
       `;
 
-      // Price Chart with OHLCV Tooltip
+      document.getElementById("ddColC1").innerText = `T+${res.cp1}`;
+      document.getElementById("ddColC2").innerText = `T+${res.cp2}`;
+      document.getElementById("ddColC3").innerText = `T+${res.cp3}`;
+
       const ctxP = document.getElementById("ddPriceChart").getContext("2d");
       if (ddPriceObj) ddPriceObj.destroy();
       const dots = hist.map((b, i) => res.trades.find(tr => tr.idx === i) ? b.close : null);
@@ -859,7 +996,6 @@
         }
       });
 
-      // Valuation Chart
       const ctxV = document.getElementById("ddValChart").getContext("2d");
       if (ddValObj) ddValObj.destroy();
       const isPE = strat.type === 'pe_abs';
@@ -883,18 +1019,18 @@
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#64748b', maxTicksLimit: 8 } }, y: { position: 'right', ticks: { color: '#a855f7', maxTicksLimit: 4 }, grid: { color: 'rgba(255,255,255,0.04)' } } } }
       });
 
-      ddFanObj = drawFanChart("ddFanChart", ddFanObj, res.trades, appState.targetPct);
+      ddFanObj = drawFanChart("ddFanChart", ddFanObj, res, appState.targetPct, appState.winHorizon, appState.chartHorizon);
 
-      const fmt = v => `<span class="${v >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${v >= 0 ? '+' : ''}${v.toFixed(1)}%</span>`;
+      const fmt = v => v === null ? '<span class="text-slate-500">-</span>' : `<span class="${v >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${v >= 0 ? '+' : ''}${v.toFixed(1)}%</span>`;
       document.getElementById("ddLogBody").innerHTML = res.trades.length
         ? res.trades.slice().reverse().map(tr => `
           <tr class="hover:bg-white/[0.03]">
             <td class="py-2.5 px-3 text-slate-300">${tr.date}</td>
             <td class="py-2.5 px-3 text-amber-300 font-bold">${tr.metricVal !== null ? tr.metricVal.toFixed(2) : '-'}</td>
             <td class="py-2.5 px-3 text-white">${tr.entry.toLocaleString('vi-VN')}</td>
-            <td class="py-2.5 px-3">${fmt(tr.r15)}</td>
-            <td class="py-2.5 px-3">${fmt(tr.r30)}</td>
-            <td class="py-2.5 px-3">${fmt(tr.r60)}</td>
+            <td class="py-2.5 px-3">${fmt(tr.c1)}</td>
+            <td class="py-2.5 px-3">${fmt(tr.c2)}</td>
+            <td class="py-2.5 px-3">${fmt(tr.c3)}</td>
             <td class="py-2.5 px-3 text-emerald-400">+${tr.peakRet.toFixed(1)}% <span class="text-slate-500">(${tr.daysToPeak}p)</span></td>
             <td class="py-2.5 px-3 text-rose-400">${tr.maxDD.toFixed(1)}%</td>
             <td class="py-2.5 px-3 text-right">${tr.isWin ? '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">WIN</span>' : '<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">MISS</span>'}</td>
@@ -903,7 +1039,7 @@
     }
 
     // ========================================================
-    // 6. KÍCH HOẠT CẬP NHẬT DỮ LIỆU NGAY TRÊN DASHBOARD
+    // 6. GITHUB TRIGGER & CUSTOM STRATEGY
     // ========================================================
     function openGithubSettingsModal() {
       document.getElementById("ghRepoInput").value = localStorage.getItem("vq_gh_repo") || "";
@@ -921,42 +1057,27 @@
     async function triggerGitHubUpdate() {
       const repo = localStorage.getItem("vq_gh_repo");
       const token = localStorage.getItem("vq_gh_token");
-      if (!repo || !token) {
-        openGithubSettingsModal();
-        return;
-      }
+      if (!repo || !token) { openGithubSettingsModal(); return; }
       const btn = document.getElementById("btnUpdateNow");
       const txt = document.getElementById("btnUpdateText");
       const icon = document.getElementById("updateSpinIcon");
-      btn.disabled = true;
-      icon.classList.add("animate-spin");
-      txt.innerText = "Đang gọi GitHub...";
-
+      btn.disabled = true; icon.classList.add("animate-spin"); txt.innerText = "Đang gọi GitHub...";
       try {
         const resp = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/update_data.yml/dispatches`, {
           method: "POST",
-          headers: {
-            "Accept": "application/vnd.github+json",
-            "Authorization": `Bearer ${token}`
-          },
+          headers: { "Accept": "application/vnd.github+json", "Authorization": `Bearer ${token}` },
           body: JSON.stringify({ ref: "main" })
         });
         if (resp.status === 204) {
           txt.innerText = "Đang cào (~45s)...";
           setTimeout(async () => {
             await loadAllData();
-            txt.innerText = "Cập nhật dữ liệu";
-            icon.classList.remove("animate-spin");
-            btn.disabled = false;
+            txt.innerText = "Cập nhật dữ liệu"; icon.classList.remove("animate-spin"); btn.disabled = false;
           }, 45000);
-        } else {
-          throw new Error(`HTTP ${resp.status}`);
-        }
+        } else throw new Error(`HTTP ${resp.status}`);
       } catch (e) {
-        alert("Lỗi kích hoạt GitHub Actions: " + e.message + ". Kiểm tra lại tên Repo hoặc Token.");
-        txt.innerText = "Cập nhật dữ liệu";
-        icon.classList.remove("animate-spin");
-        btn.disabled = false;
+        alert("Lỗi kích hoạt GitHub Actions: " + e.message);
+        txt.innerText = "Cập nhật dữ liệu"; icon.classList.remove("animate-spin"); btn.disabled = false;
       }
     }
 
@@ -972,7 +1093,6 @@
       renderArena();
     }
 
-    // Boot
     loadAllData();
   </script>
 </body>
