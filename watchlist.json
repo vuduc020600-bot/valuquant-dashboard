@@ -1,1 +1,17 @@
-
+{
+  "years_history": 5,
+  "tickers": [
+    "HPG",
+    "MBB",
+    "TCB",
+    "SSI",
+    "VND",
+    "FPT",
+    "MWG",
+    "VNM",
+    "DGC",
+    "KBC",
+    "ACB",
+    "VCB"
+  ]
+}
