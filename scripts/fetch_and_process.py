@@ -29,9 +29,6 @@ SSI_HEADERS = {
     "Referer": "https://iboard.ssi.com.vn/",
 }
 
-# Cache từ điển itemCode của VNDirect để không phải gọi lại cho từng mã
-VNDIRECT_ITEM_MAP_CACHE = None
-
 
 def normalize_vnd_prices(df: pd.DataFrame) -> pd.DataFrame:
     if df.empty:
@@ -118,204 +115,126 @@ def fetch_ohlcv_vci(symbol: str, end_dt: datetime, count_back: int = 1500) -> pd
 
 
 # ==========================================
-# 2. LẤY CHỈ SỐ TÀI CHÍNH (VNDIRECT + VCI + SSI)
+# 2. LẤY CHỈ SỐ TÀI CHÍNH (VCI IQ + VNDIRECT)
 # ==========================================
-def get_vndirect_ratio_item_map() -> dict:
-    """Tải từ điển itemCode -> tên chỉ số từ VNDirect (chỉ tải 1 lần)."""
-    global VNDIRECT_ITEM_MAP_CACHE
-    if VNDIRECT_ITEM_MAP_CACHE is not None:
-        return VNDIRECT_ITEM_MAP_CACHE
-
-    mapping = {}
-    candidate_urls = [
-        "https://api-finfo.vndirect.com.vn/v4/ratio_items?size=1000",
-        "https://api-finfo.vndirect.com.vn/v4/model_items?q=modelType:RATIO&size=1000",
-    ]
-    for url in candidate_urls:
-        try:
-            r = requests.get(url, headers=PLAIN_HEADERS, timeout=15)
-            print(f"  [PROBE] VNDirect dict {url} -> HTTP {r.status_code}")
-            if not r.ok:
-                continue
-            items = r.json().get("data", [])
-            if not items:
-                continue
-            for it in items:
-                code = str(it.get("itemCode") or it.get("code") or "").strip()
-                name = str(it.get("itemName") or it.get("enName") or it.get("vnName") or it.get("name") or "").lower()
-                if not code or not name:
-                    continue
-                if name in ("p/e", "pe", "price to earning", "hệ số p/e") or ("p/e" in name and "ngành" not in name and "industry" not in name):
-                    mapping.setdefault("pe", code)
-                elif name in ("p/b", "pb", "price to book", "hệ số p/b") or ("p/b" in name and "ngành" not in name and "industry" not in name):
-                    mapping.setdefault("pb", code)
-                elif name in ("p/s", "ps", "price to sales"):
-                    mapping.setdefault("ps", code)
-                elif "roe" in name and "roa" not in name:
-                    mapping.setdefault("roe", code)
-                elif "roa" in name:
-                    mapping.setdefault("roa", code)
-                elif "eps" in name and "tăng" not in name and "growth" not in name:
-                    mapping.setdefault("eps", code)
-                elif "bvps" in name or "giá trị sổ sách" in name or "book value per share" in name:
-                    mapping.setdefault("bvps", code)
-            if mapping:
-                print(f"  [INFO] VNDirect ratio item mapping: {mapping}")
-                break
-        except Exception as e:
-            print(f"  [PROBE] VNDirect dict error: {e}")
-
-    VNDIRECT_ITEM_MAP_CACHE = mapping
-    return mapping
-
-
-def fetch_ratios_vndirect(symbol: str, start_str: str) -> pd.DataFrame:
-    """Lấy chuỗi chỉ số tài chính theo quý từ VNDirect Finfo v4."""
-    try:
-        item_map = get_vndirect_ratio_item_map()
-        url = (
-            f"https://api-finfo.vndirect.com.vn/v4/ratios"
-            f"?q=code:{symbol}~reportDate:gte:{start_str}&sort=reportDate:asc&size=1500"
-        )
-        r = requests.get(url, headers=PLAIN_HEADERS, timeout=20)
-        if not r.ok:
-            print(f"  [PROBE] {symbol} VNDirect ratios HTTP {r.status_code}")
-            return pd.DataFrame()
-        items = r.json().get("data", [])
-        if not items:
-            print(f"  [PROBE] {symbol} VNDirect ratios empty data")
-            return pd.DataFrame()
-
-        df_raw = pd.DataFrame(items)
-        # Nếu API không trả về từ điển item_map, in 3 dòng mẫu để chẩn đoán
-        if not item_map:
-            sample_cols = list(df_raw.columns)
-            sample_codes = df_raw["itemCode"].dropna().unique()[:15].tolist() if "itemCode" in df_raw.columns else []
-            print(f"  [PROBE] {symbol} VNDirect ratios cols={sample_cols}, sample itemCodes={sample_codes}")
-            return pd.DataFrame()
-
-        rev_map = {v: k for k, v in item_map.items()}
-        df_raw["itemCode"] = df_raw["itemCode"].astype(str)
-        df_sub = df_raw[df_raw["itemCode"].isin(rev_map.keys())].copy()
-        if df_sub.empty:
-            return pd.DataFrame()
-
-        df_sub["metric"] = df_sub["itemCode"].map(rev_map)
-        df_sub["value"] = pd.to_numeric(df_sub["value"], errors="coerce")
-        date_col = "fiscalDate" if "fiscalDate" in df_sub.columns else "reportDate"
-        df_sub["q_end_date"] = pd.to_datetime(df_sub[date_col]).dt.strftime("%Y-%m-%d")
-
-        # Ưu tiên dữ liệu quý (QUARTER)
-        if "period" in df_sub.columns:
-            q_only = df_sub[df_sub["period"].astype(str).str.upper().str.contains("Q|QUARTER", na=False)]
-            if not q_only.empty:
-                df_sub = q_only
-
-        piv = df_sub.pivot_table(index="q_end_date", columns="metric", values="value", aggfunc="last").reset_index()
-        for col in ["pe", "pb", "ps", "roe", "roa", "eps", "bvps"]:
-            if col not in piv.columns:
-                piv[col] = np.nan
-
-        for pct_col in ["roe", "roa"]:
-            s = piv[pct_col].dropna()
-            if not s.empty and s.abs().median() <= 1.5:
-                piv[pct_col] = piv[pct_col] * 100
-
-        dt_idx = pd.to_datetime(piv["q_end_date"])
-        piv["year"] = dt_idx.dt.year
-        piv["quarter"] = dt_idx.dt.quarter
-        piv["ev_ebitda"] = np.nan
-        piv["market_cap"] = np.nan
-        piv = piv.sort_values("q_end_date").reset_index(drop=True)
-        print(f"  [INFO] {symbol} VNDirect ratios OK ({len(piv)} kỳ)")
-        return piv
-    except Exception as e:
-        print(f"  [WARN] {symbol} VNDirect ratios error: {e}")
-        return pd.DataFrame()
+def pick_col_exact_first(df: pd.DataFrame, exact_keys: list, long_keys: list = ()) -> pd.Series:
+    """Ưu tiên khớp chính xác tên cột trước để tránh 'pe' khớp nhầm vào 'ratioType'."""
+    col_lower = {str(c).strip().lower(): c for c in df.columns}
+    for k in exact_keys:
+        kl = k.lower()
+        if kl in col_lower:
+            return pd.to_numeric(df[col_lower[kl]], errors="coerce")
+    for c in df.columns:
+        cl = str(c).strip().lower()
+        for k in long_keys:
+            if k.lower() in cl:
+                return pd.to_numeric(df[c], errors="coerce")
+    return pd.Series([np.nan] * len(df), index=df.index)
 
 
 def fetch_ratios_vci_iq(symbol: str) -> pd.DataFrame:
-    """Nguồn dự phòng: Vietcap IQ financial-statement (section=RATIO)."""
-    urls = [
-        f"https://iq.vietcap.com.vn/api/iq-insight-service/v1/company/{symbol}/financial-statement?section=RATIO",
-        f"https://iq.vietcap.com.vn/api/iq-insight-service/v1/company/{symbol}/statistics-financial",
-    ]
-    for url in urls:
-        try:
-            r = requests.get(url, headers=VCI_HEADERS, timeout=15)
-            print(f"  [PROBE] {symbol} VCI IQ {url.split('/')[-1]} -> HTTP {r.status_code}")
-            if not r.ok:
-                continue
-            payload = r.json()
-            data = payload.get("data", payload) if isinstance(payload, dict) else payload
-            # Nếu là dict chứa quarters/years
-            if isinstance(data, dict):
-                rows = data.get("quarters") or data.get("items") or data.get("data") or []
-            elif isinstance(data, list):
-                rows = data
-            else:
-                rows = []
+    """Nguồn chính: Vietcap IQ statistics-financial (32 quý P/E, P/B, P/S, EV/EBITDA, MarketCap...)."""
+    url = f"https://iq.vietcap.com.vn/api/iq-insight-service/v1/company/{symbol}/statistics-financial"
+    try:
+        r = requests.get(url, headers=VCI_HEADERS, timeout=15)
+        if not r.ok:
+            print(f"  [WARN] {symbol} VCI IQ HTTP {r.status_code}")
+            return pd.DataFrame()
 
-            if not rows or not isinstance(rows, list):
-                if isinstance(data, dict):
-                    print(f"  [PROBE] {symbol} VCI IQ keys={list(data.keys())[:10]}")
-                continue
+        payload = r.json()
+        rows = payload.get("data", payload) if isinstance(payload, dict) else payload
+        if isinstance(rows, dict):
+            rows = rows.get("quarters") or rows.get("items") or rows.get("data") or []
+        if not rows or not isinstance(rows, list):
+            return pd.DataFrame()
 
-            df = pd.DataFrame(rows)
-            print(f"  [PROBE] {symbol} VCI IQ cols={list(df.columns)[:15]}")
+        df = pd.DataFrame(rows)
+        year_s = pick_col_exact_first(df, ["year", "yearreport"])
+        q_s = pick_col_exact_first(df, ["quarter", "lengthreport"])
+        if year_s.isna().all() or q_s.isna().all():
+            return pd.DataFrame()
 
-            def pick(keys):
-                for c in df.columns:
-                    cl = str(c).lower()
-                    for k in keys:
-                        if k == cl or k in cl:
-                            return pd.to_numeric(df[c], errors="coerce")
-                return pd.Series([np.nan] * len(df))
+        roe_s = pick_col_exact_first(df, ["roe"])
+        roa_s = pick_col_exact_first(df, ["roa"])
+        if not roe_s.dropna().empty and roe_s.dropna().abs().median() <= 1.5:
+            roe_s = roe_s * 100
+        if not roa_s.dropna().empty and roa_s.dropna().abs().median() <= 1.5:
+            roa_s = roa_s * 100
 
-            year_s = pick(["yearreport", "year"])
-            q_s = pick(["lengthreport", "quarter"])
-            if year_s.isna().all() or q_s.isna().all():
-                continue
+        res = pd.DataFrame({
+            "year": year_s,
+            "quarter": q_s,
+            "pe": pick_col_exact_first(df, ["pe", "p/e"], ["pricetoearning"]),
+            "pb": pick_col_exact_first(df, ["pb", "p/b"], ["pricetobook"]),
+            "ps": pick_col_exact_first(df, ["ps", "p/s"], ["pricetosales"]),
+            "roe": roe_s,
+            "roa": roa_s,
+            "eps": pick_col_exact_first(df, ["eps"], ["earningpershare"]),
+            "bvps": pick_col_exact_first(df, ["bvps"], ["bookvaluepershare"]),
+            "ev_ebitda": pick_col_exact_first(df, ["evtoebitda", "ev/ebitda", "evebitda"]),
+            "market_cap": pick_col_exact_first(df, ["marketcap"]),
+            "div_yield": pick_col_exact_first(df, ["dividendyield"]),
+        }).dropna(subset=["year", "quarter"]).copy()
 
-            roe_s, roa_s = pick(["roe"]), pick(["roa"])
-            if not roe_s.dropna().empty and roe_s.dropna().abs().median() <= 1.5:
-                roe_s = roe_s * 100
-            if not roa_s.dropna().empty and roa_s.dropna().abs().median() <= 1.5:
-                roa_s = roa_s * 100
+        res["year"] = res["year"].astype(int)
+        res["quarter"] = res["quarter"].astype(int)
+        res = res[(res["quarter"] >= 1) & (res["quarter"] <= 4)]
 
-            res = pd.DataFrame({
-                "year": year_s,
-                "quarter": q_s,
-                "pe": pick(["pe", "p/e", "pricetoearning"]),
-                "pb": pick(["pb", "p/b", "pricetobook"]),
-                "ps": pick(["ps", "p/s", "pricetosales"]),
-                "roe": roe_s,
-                "roa": roa_s,
-                "eps": pick(["eps", "earningpershare"]),
-                "bvps": pick(["bvps", "bookvaluepershare"]),
-                "ev_ebitda": pick(["evebitda", "ev/ebitda"]),
-                "market_cap": pick(["marketcap"]),
-            }).dropna(subset=["year", "quarter"]).copy()
+        q_end_map = {1: "03-31", 2: "06-30", 3: "09-30", 4: "12-31"}
+        res["q_end_date"] = res.apply(lambda row: f"{row['year']}-{q_end_map[row['quarter']]}", axis=1)
+        res = res.sort_values("q_end_date").drop_duplicates("q_end_date").reset_index(drop=True)
 
-            res["year"] = res["year"].astype(int)
-            res["quarter"] = res["quarter"].astype(int)
-            res = res[(res["quarter"] >= 1) & (res["quarter"] <= 4)]
-            q_end_map = {1: "03-31", 2: "06-30", 3: "09-30", 4: "12-31"}
-            res["q_end_date"] = res.apply(lambda row: f"{row['year']}-{q_end_map[row['quarter']]}", axis=1)
-            res = res.sort_values("q_end_date").drop_duplicates("q_end_date").reset_index(drop=True)
-            if not res.empty and (res["pb"].notna().any() or res["pe"].notna().any()):
-                print(f"  [INFO] {symbol} VCI IQ ratios OK ({len(res)} quý)")
-                return res
-        except Exception as e:
-            print(f"  [PROBE] {symbol} VCI IQ error: {e}")
+        if not res.empty and (res["pb"].notna().any() or res["pe"].notna().any()):
+            print(f"  [INFO] {symbol} VCI IQ ratios OK ({len(res)} quý | P/B mới nhất={res.iloc[-1]['pb']}, P/E={res.iloc[-1]['pe']})")
+            return res
+    except Exception as e:
+        print(f"  [WARN] {symbol} VCI IQ error: {e}")
     return pd.DataFrame()
 
 
+def fetch_extra_ratios_vndirect(symbol: str, start_str: str) -> dict:
+    """Lấy thêm ROE, ROA, EPS, BVPS mới nhất từ cột itemName của VNDirect /v4/ratios."""
+    extras = {}
+    try:
+        url = (
+            f"https://api-finfo.vndirect.com.vn/v4/ratios"
+            f"?q=code:{symbol}~reportDate:gte:{start_str}&sort=reportDate:desc&size=200"
+        )
+        r = requests.get(url, headers=PLAIN_HEADERS, timeout=15)
+        if not r.ok:
+            return extras
+        items = r.json().get("data", [])
+        for it in items:
+            name = str(it.get("itemName") or "").strip().lower()
+            val = it.get("value")
+            if val is None:
+                continue
+            try:
+                fval = float(val)
+            except Exception:
+                continue
+
+            if "roe" not in extras and ("roe" in name and "roa" not in name):
+                extras["roe"] = round(fval * 100 if abs(fval) <= 1.5 else fval, 2)
+            elif "roa" not in extras and ("roa" in name):
+                extras["roa"] = round(fval * 100 if abs(fval) <= 1.5 else fval, 2)
+            elif "eps" not in extras and ("eps" in name and "tăng" not in name and "growth" not in name):
+                extras["eps"] = round(fval, 0)
+            elif "bvps" not in extras and ("giá trị sổ sách" in name or "bvps" in name or "book value" in name):
+                extras["bvps"] = round(fval, 0)
+            elif "pe" not in extras and name in ("p/e", "hệ số p/e", "pe"):
+                extras["pe"] = round(fval, 2)
+            elif "pb" not in extras and name in ("p/b", "hệ số p/b", "pb"):
+                extras["pb"] = round(fval, 2)
+    except Exception:
+        pass
+    return extras
+
+
 def fetch_company_overview(symbol: str) -> dict:
-    """Lấy Tên công ty, Ngành và snapshot hiện tại từ VNDirect + SSI iBoard."""
+    """Lấy Tên công ty, Ngành từ VNDirect stocks + snapshot SSI iBoard."""
     info = {"name": f"CTCP {symbol}", "sector": "VN-Stock", "pe": None, "pb": None, "roe": None, "roa": None, "eps": None, "bvps": None}
 
-    # 1. VNDirect stocks API
     try:
         r = requests.get(f"https://api-finfo.vndirect.com.vn/v4/stocks?q=code:{symbol}", headers=PLAIN_HEADERS, timeout=12)
         if r.ok:
@@ -327,7 +246,6 @@ def fetch_company_overview(symbol: str) -> dict:
     except Exception:
         pass
 
-    # 2. SSI iBoard snapshot (thường có pe, pb, eps, bvps hiện tại)
     try:
         r = requests.get(f"https://iboard-query.ssi.com.vn/stock/{symbol}", headers=SSI_HEADERS, timeout=12)
         if r.ok:
@@ -340,8 +258,6 @@ def fetch_company_overview(symbol: str) -> dict:
                 info["bvps"] = d.get("bvps") or info["bvps"]
                 info["roe"] = d.get("roe") or info["roe"]
                 info["roa"] = d.get("roa") or info["roa"]
-                if info["pe"] or info["pb"]:
-                    print(f"  [INFO] {symbol} SSI iBoard snapshot OK (P/B={info['pb']}, P/E={info['pe']})")
     except Exception:
         pass
 
@@ -373,9 +289,11 @@ def detect_price_adjustment(existing_path: str, new_df: pd.DataFrame) -> tuple[b
 
 
 def map_daily_valuations(df_price: pd.DataFrame, df_ratio: pd.DataFrame, overview: dict) -> pd.DataFrame:
+    """Fix tương thích pandas 3.0: chuyển cột ngày sang datetime64 trước khi merge_asof."""
     df = df_price.copy().sort_values("date").reset_index(drop=True)
-    q_records = []
+    df["date_dt"] = pd.to_datetime(df["date"])
 
+    q_records = []
     if not df_ratio.empty:
         for _, qr in df_ratio.iterrows():
             qd = qr["q_end_date"]
@@ -387,8 +305,8 @@ def map_daily_valuations(df_price: pd.DataFrame, df_ratio: pd.DataFrame, overvie
                 q_records.append({
                     "q_date": sub.iloc[-1]["date"],
                     "anchor_close": anchor_close,
-                    "q_pb": qr["pb"],
-                    "q_pe": qr["pe"],
+                    "q_pb": float(qr["pb"]) if pd.notna(qr["pb"]) else np.nan,
+                    "q_pe": float(qr["pe"]) if pd.notna(qr["pe"]) else np.nan,
                 })
 
     if overview.get("pb") or overview.get("pe"):
@@ -398,8 +316,8 @@ def map_daily_valuations(df_price: pd.DataFrame, df_ratio: pd.DataFrame, overvie
             q_records.append({
                 "q_date": last_date,
                 "anchor_close": last_close,
-                "q_pb": overview.get("pb"),
-                "q_pe": overview.get("pe"),
+                "q_pb": float(overview["pb"]) if overview.get("pb") is not None else np.nan,
+                "q_pe": float(overview["pe"]) if overview.get("pe") is not None else np.nan,
             })
 
     if not q_records:
@@ -407,11 +325,21 @@ def map_daily_valuations(df_price: pd.DataFrame, df_ratio: pd.DataFrame, overvie
         df["pe"] = np.nan
         return df
 
-    q_df = pd.DataFrame(q_records).sort_values("q_date").drop_duplicates("q_date")
-    df_merged = pd.merge_asof(df, q_df, left_on="date", right_on="q_date", direction="backward")
-    df_merged["anchor_close"] = df_merged["anchor_close"].bfill()
-    df_merged["q_pb"] = df_merged["q_pb"].bfill()
-    df_merged["q_pe"] = df_merged["q_pe"].bfill()
+    q_df = pd.DataFrame(q_records).drop_duplicates("q_date").copy()
+    q_df["q_date_dt"] = pd.to_datetime(q_df["q_date"])
+    q_df = q_df.sort_values("q_date_dt").reset_index(drop=True)
+
+    df_merged = pd.merge_asof(
+        df.sort_values("date_dt"),
+        q_df,
+        left_on="date_dt",
+        right_on="q_date_dt",
+        direction="backward",
+    )
+
+    df_merged["anchor_close"] = pd.to_numeric(df_merged["anchor_close"], errors="coerce").bfill()
+    df_merged["q_pb"] = pd.to_numeric(df_merged["q_pb"], errors="coerce").bfill()
+    df_merged["q_pe"] = pd.to_numeric(df_merged["q_pe"], errors="coerce").bfill()
 
     df_merged["pb"] = (df_merged["q_pb"] * (df_merged["close"] / df_merged["anchor_close"])).round(2)
     df_merged["pe"] = (df_merged["q_pe"] * (df_merged["close"] / df_merged["anchor_close"])).round(2)
@@ -437,12 +365,16 @@ def process_symbol(symbol: str, years: int) -> dict | None:
     if adjusted_flag:
         print(f"  [ADJUSTMENT ALERT] {adjust_msg}")
 
-    # Lấy chỉ số tài chính: ưu tiên VNDirect -> dự phòng Vietcap IQ
-    df_ratio = fetch_ratios_vndirect(symbol, start_str)
-    if df_ratio.empty:
-        df_ratio = fetch_ratios_vci_iq(symbol)
-
+    df_ratio = fetch_ratios_vci_iq(symbol)
     overview = fetch_company_overview(symbol)
+    vnd_extras = fetch_extra_ratios_vndirect(symbol, (end_dt - timedelta(days=365)).strftime("%Y-%m-%d"))
+
+    # Bổ sung fallback từ VNDirect nếu VCI IQ thiếu
+    if not overview.get("pb") and vnd_extras.get("pb"):
+        overview["pb"] = vnd_extras["pb"]
+    if not overview.get("pe") and vnd_extras.get("pe"):
+        overview["pe"] = vnd_extras["pe"]
+
     df_final = map_daily_valuations(df_price, df_ratio, overview)
 
     cutoff_date = (end_dt - timedelta(days=years * 365)).strftime("%Y-%m-%d")
@@ -461,11 +393,13 @@ def process_symbol(symbol: str, years: int) -> dict | None:
             "pe": None if pd.isna(r["pe"]) else float(r["pe"]),
         })
 
+    latest_bar = history_records[-1]
     extra_ratios = {}
     quarterly_history = []
+
     if not df_ratio.empty:
         latest_q = df_ratio.iloc[-1]
-        for k in ["pe", "pb", "ps", "roe", "roa", "eps", "bvps", "ev_ebitda", "market_cap"]:
+        for k in ["pe", "pb", "ps", "roe", "roa", "eps", "bvps", "ev_ebitda", "market_cap", "div_yield"]:
             val = latest_q.get(k)
             extra_ratios[k] = None if pd.isna(val) else round(float(val), 2)
 
@@ -479,12 +413,20 @@ def process_symbol(symbol: str, years: int) -> dict | None:
                 "eps": None if pd.isna(qr["eps"]) else round(float(qr["eps"]), 0),
                 "bvps": None if pd.isna(qr["bvps"]) else round(float(qr["bvps"]), 0),
             })
-    else:
-        for k in ["pe", "pb", "roe", "roa", "eps", "bvps"]:
-            if overview.get(k) is not None:
+
+    # Bổ sung ROE, ROA, EPS, BVPS từ VNDirect / SSI / Công thức Giá chia P/E, P/B nếu còn thiếu
+    for k in ["roe", "roa", "eps", "bvps"]:
+        if extra_ratios.get(k) is None:
+            if vnd_extras.get(k) is not None:
+                extra_ratios[k] = vnd_extras[k]
+            elif overview.get(k) is not None:
                 extra_ratios[k] = round(float(overview[k]), 2)
 
-    latest_bar = history_records[-1]
+    if extra_ratios.get("eps") is None and latest_bar["pe"] and latest_bar["pe"] > 0:
+        extra_ratios["eps"] = round(latest_bar["close"] / latest_bar["pe"], 0)
+    if extra_ratios.get("bvps") is None and latest_bar["pb"] and latest_bar["pb"] > 0:
+        extra_ratios["bvps"] = round(latest_bar["close"] / latest_bar["pb"], 0)
+
     payload = {
         "ticker": symbol,
         "name": overview["name"],
