@@ -7,6 +7,12 @@ import numpy as np
 import pandas as pd
 import requests
 
+try:
+    from vnstock import Vnstock
+    HAS_VNSTOCK_V3 = True
+except Exception:
+    HAS_VNSTOCK_V3 = False
+
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WATCHLIST_PATH = os.path.join(ROOT_DIR, "watchlist.json")
 DATA_DIR = os.path.join(ROOT_DIR, "data")
@@ -26,7 +32,6 @@ DEFAULT_HEADERS = {
 
 
 def normalize_vnd_prices(df: pd.DataFrame) -> pd.DataFrame:
-    """Chuẩn hóa đơn vị giá về VNĐ (vd: 26.5 -> 26500)."""
     if df.empty:
         return df
     median_close = df["close"].median()
@@ -39,41 +44,10 @@ def normalize_vnd_prices(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def fetch_ohlcv_tcbs(symbol: str, start_dt: datetime, end_dt: datetime) -> pd.DataFrame:
-    """Nguồn 1: TCBS bars-long-term (OHLCV đã điều chỉnh theo chia tách/cổ tức)."""
-    try:
-        from_ts = int(start_dt.timestamp())
-        to_ts = int(end_dt.timestamp())
-        url = (
-            f"https://apipubaws.tcbs.com.vn/stock-insight/v1/stock/bars-long-term"
-            f"?ticker={symbol}&type=stock&resolution=D&from={from_ts}&to={to_ts}"
-        )
-        r = requests.get(url, headers=TCBS_HEADERS, timeout=20)
-        r.raise_for_status()
-        items = r.json().get("data", [])
-        if not items:
-            return pd.DataFrame()
-
-        df = pd.DataFrame(items)
-        df["date"] = pd.to_datetime(df["tradingDate"]).dt.strftime("%Y-%m-%d")
-        out = pd.DataFrame({
-            "date": df["date"],
-            "open": pd.to_numeric(df["open"], errors="coerce"),
-            "high": pd.to_numeric(df["high"], errors="coerce"),
-            "low": pd.to_numeric(df["low"], errors="coerce"),
-            "close": pd.to_numeric(df["close"], errors="coerce"),
-            "volume": pd.to_numeric(df["volume"], errors="coerce").fillna(0),
-        }).dropna(subset=["date", "open", "high", "low", "close"])
-
-        out = out.drop_duplicates(subset=["date"]).sort_values("date").reset_index(drop=True)
-        return normalize_vnd_prices(out)
-    except Exception as e:
-        print(f"  [WARN] {symbol} TCBS OHLCV error: {e}")
-        return pd.DataFrame()
-
-
+# ==========================================
+# 1. LẤY GIÁ OHLCV ĐÃ ĐIỀU CHỈNH (ĐÃ CHIA)
+# ==========================================
 def fetch_ohlcv_vndirect(symbol: str, start_str: str) -> pd.DataFrame:
-    """Nguồn 2 (Fallback): VNDirect Finfo (adOpen, adHigh, adLow, adClose là giá ĐÃ CHIA)."""
     try:
         url = (
             f"https://api-finfo.vndirect.com.vn/v4/stock_prices"
@@ -84,7 +58,6 @@ def fetch_ohlcv_vndirect(symbol: str, start_str: str) -> pd.DataFrame:
         items = r.json().get("data", [])
         if not items:
             return pd.DataFrame()
-
         df = pd.DataFrame(items)
         out = pd.DataFrame({
             "date": df["date"],
@@ -94,7 +67,6 @@ def fetch_ohlcv_vndirect(symbol: str, start_str: str) -> pd.DataFrame:
             "close": pd.to_numeric(df.get("adClose", df["close"]), errors="coerce"),
             "volume": pd.to_numeric(df.get("nmVolume", 0), errors="coerce").fillna(0),
         }).dropna(subset=["date", "open", "high", "low", "close"])
-
         out = out.drop_duplicates(subset=["date"]).sort_values("date").reset_index(drop=True)
         return normalize_vnd_prices(out)
     except Exception as e:
@@ -103,7 +75,6 @@ def fetch_ohlcv_vndirect(symbol: str, start_str: str) -> pd.DataFrame:
 
 
 def fetch_ohlcv_vci(symbol: str, end_dt: datetime, count_back: int = 1500) -> pd.DataFrame:
-    """Nguồn 3 (Fallback): Vietcap VCI gap-chart."""
     try:
         url = "https://trading.vietcap.com.vn/api/chart/OHLCChart/gap-chart"
         payload = {
@@ -121,13 +92,9 @@ def fetch_ohlcv_vci(symbol: str, end_dt: datetime, count_back: int = 1500) -> pd
         r = requests.post(url, json=payload, headers=headers, timeout=20)
         r.raise_for_status()
         data = r.json()
-        if not data or not isinstance(data, list):
+        if not data or not isinstance(data, list) or not data[0].get("t"):
             return pd.DataFrame()
-
         item = data[0]
-        if not item.get("t"):
-            return pd.DataFrame()
-
         df = pd.DataFrame({
             "date": pd.to_datetime(item["t"], unit="s").strftime("%Y-%m-%d"),
             "open": pd.to_numeric(item["o"], errors="coerce"),
@@ -136,7 +103,6 @@ def fetch_ohlcv_vci(symbol: str, end_dt: datetime, count_back: int = 1500) -> pd
             "close": pd.to_numeric(item["c"], errors="coerce"),
             "volume": pd.to_numeric(item["v"], errors="coerce").fillna(0),
         }).dropna(subset=["date", "open", "high", "low", "close"])
-
         df = df.drop_duplicates(subset=["date"]).sort_values("date").reset_index(drop=True)
         return normalize_vnd_prices(df)
     except Exception as e:
@@ -144,31 +110,127 @@ def fetch_ohlcv_vci(symbol: str, end_dt: datetime, count_back: int = 1500) -> pd
         return pd.DataFrame()
 
 
-def fetch_financial_ratios_tcbs(symbol: str) -> pd.DataFrame:
-    """Lấy chỉ số tài chính theo quý từ TCBS: P/E, P/B, P/S, ROE, ROA, EPS, BVPS, EV/EBITDA."""
+def fetch_ohlcv_tcbs(symbol: str, start_dt: datetime, end_dt: datetime) -> pd.DataFrame:
+    try:
+        url = (
+            f"https://apipubaws.tcbs.com.vn/stock-insight/v1/stock/bars-long-term"
+            f"?ticker={symbol}&type=stock&resolution=D&from={int(start_dt.timestamp())}&to={int(end_dt.timestamp())}"
+        )
+        r = requests.get(url, headers=TCBS_HEADERS, timeout=15)
+        r.raise_for_status()
+        items = r.json().get("data", [])
+        if not items:
+            return pd.DataFrame()
+        df = pd.DataFrame(items)
+        df["date"] = pd.to_datetime(df["tradingDate"]).dt.strftime("%Y-%m-%d")
+        out = pd.DataFrame({
+            "date": df["date"],
+            "open": pd.to_numeric(df["open"], errors="coerce"),
+            "high": pd.to_numeric(df["high"], errors="coerce"),
+            "low": pd.to_numeric(df["low"], errors="coerce"),
+            "close": pd.to_numeric(df["close"], errors="coerce"),
+            "volume": pd.to_numeric(df["volume"], errors="coerce").fillna(0),
+        }).dropna(subset=["date", "open", "high", "low", "close"])
+        out = out.drop_duplicates(subset=["date"]).sort_values("date").reset_index(drop=True)
+        return normalize_vnd_prices(out)
+    except Exception as e:
+        print(f"  [WARN] {symbol} TCBS OHLCV error: {e}")
+        return pd.DataFrame()
+
+
+# ==========================================
+# 2. LẤY CHỈ SỐ TÀI CHÍNH (P/B, P/E, ROE...)
+# ==========================================
+def flatten_col(col) -> str:
+    if isinstance(col, tuple):
+        return " | ".join([str(c).strip() for c in col if str(c).strip()])
+    return str(col).strip()
+
+
+def find_col(df: pd.DataFrame, keywords: list) -> pd.Series:
+    for col in df.columns:
+        low = col.lower()
+        for kw in keywords:
+            if kw.lower() in low:
+                return pd.to_numeric(df[col], errors="coerce")
+    return pd.Series([np.nan] * len(df), index=df.index)
+
+
+def fetch_ratios_vnstock_vci(symbol: str) -> pd.DataFrame:
+    """Nguồn chính: lấy bảng chỉ số tài chính theo quý từ Vietcap (VCI) qua vnstock."""
+    if not HAS_VNSTOCK_V3:
+        return pd.DataFrame()
+    try:
+        stock = Vnstock().stock(symbol=symbol, source="VCI")
+        df = stock.finance.ratio(period="quarter", lang="en", dropna=True)
+        if df is None or df.empty:
+            return pd.DataFrame()
+
+        df = df.copy()
+        df.columns = [flatten_col(c) for c in df.columns]
+
+        year_s = find_col(df, ["yearreport", "year", "năm"])
+        quarter_s = find_col(df, ["lengthreport", "quarter", "kỳ"])
+        if year_s.isna().all() or quarter_s.isna().all():
+            df = df.reset_index()
+            df.columns = [flatten_col(c) for c in df.columns]
+            year_s = find_col(df, ["yearreport", "year", "năm"])
+            quarter_s = find_col(df, ["lengthreport", "quarter", "kỳ"])
+
+        roe_s = find_col(df, ["roe"])
+        roa_s = find_col(df, ["roa"])
+        if not roe_s.dropna().empty and roe_s.dropna().abs().median() <= 1.5:
+            roe_s = roe_s * 100
+        if not roa_s.dropna().empty and roa_s.dropna().abs().median() <= 1.5:
+            roa_s = roa_s * 100
+
+        res = pd.DataFrame({
+            "year": year_s,
+            "quarter": quarter_s,
+            "pe": find_col(df, ["p/e"]),
+            "pb": find_col(df, ["p/b"]),
+            "ps": find_col(df, ["p/s"]),
+            "roe": roe_s,
+            "roa": roa_s,
+            "eps": find_col(df, ["eps"]),
+            "bvps": find_col(df, ["bvps"]),
+            "ev_ebitda": find_col(df, ["ev/ebitda"]),
+            "market_cap": find_col(df, ["market cap", "vốn hóa"]),
+        }).dropna(subset=["year", "quarter"]).copy()
+
+        res["year"] = res["year"].astype(int)
+        res["quarter"] = res["quarter"].astype(int)
+        res = res[(res["quarter"] >= 1) & (res["quarter"] <= 4)]
+        q_end_map = {1: "03-31", 2: "06-30", 3: "09-30", 4: "12-31"}
+        res["q_end_date"] = res.apply(lambda r: f"{r['year']}-{q_end_map[r['quarter']]}", axis=1)
+        res = res.sort_values("q_end_date").drop_duplicates(subset=["q_end_date"]).reset_index(drop=True)
+        print(f"  [INFO] {symbol} VCI ratios OK ({len(res)} quý)")
+        return res
+    except Exception as e:
+        print(f"  [WARN] {symbol} VCI ratios error: {e}")
+        return pd.DataFrame()
+
+
+def fetch_ratios_tcbs(symbol: str) -> pd.DataFrame:
+    """Nguồn dự phòng: TCBS financialratio."""
     try:
         url = f"https://apipubaws.tcbs.com.vn/tcanalysis/v1/finance/{symbol}/financialratio?yearly=0&isAll=true"
-        r = requests.get(url, headers=TCBS_HEADERS, timeout=20)
+        r = requests.get(url, headers=TCBS_HEADERS, timeout=15)
         r.raise_for_status()
         items = r.json()
         if not items or not isinstance(items, list):
             return pd.DataFrame()
-
         df = pd.DataFrame(items)
         if "year" not in df.columns or "quarter" not in df.columns:
             return pd.DataFrame()
 
         def num_col(name):
-            if name in df.columns:
-                return pd.to_numeric(df[name], errors="coerce")
-            return pd.Series([np.nan] * len(df))
+            return pd.to_numeric(df[name], errors="coerce") if name in df.columns else pd.Series([np.nan] * len(df))
 
-        roe_s = num_col("roe")
-        roa_s = num_col("roa")
-        # TCBS trả về ROE/ROA dạng số thập phân (vd: 0.165 = 16.5%)
-        if roe_s.dropna().abs().median() <= 1.5:
+        roe_s, roa_s = num_col("roe"), num_col("roa")
+        if not roe_s.dropna().empty and roe_s.dropna().abs().median() <= 1.5:
             roe_s = roe_s * 100
-        if roa_s.dropna().abs().median() <= 1.5:
+        if not roa_s.dropna().empty and roa_s.dropna().abs().median() <= 1.5:
             roa_s = roa_s * 100
 
         res = pd.DataFrame({
@@ -188,44 +250,60 @@ def fetch_financial_ratios_tcbs(symbol: str) -> pd.DataFrame:
         res["year"] = res["year"].astype(int)
         res["quarter"] = res["quarter"].astype(int)
         res = res[(res["quarter"] >= 1) & (res["quarter"] <= 4)]
-
         q_end_map = {1: "03-31", 2: "06-30", 3: "09-30", 4: "12-31"}
-        res["q_end_date"] = res.apply(
-            lambda row: f"{row['year']}-{q_end_map[row['quarter']]}", axis=1
-        )
-        res = res.sort_values("q_end_date").drop_duplicates(subset=["q_end_date"]).reset_index(drop=True)
-        return res
+        res["q_end_date"] = res.apply(lambda r: f"{r['year']}-{q_end_map[r['quarter']]}", axis=1)
+        return res.sort_values("q_end_date").drop_duplicates(subset=["q_end_date"]).reset_index(drop=True)
     except Exception as e:
         print(f"  [WARN] {symbol} TCBS ratio error: {e}")
         return pd.DataFrame()
 
 
-def fetch_company_overview_tcbs(symbol: str) -> dict:
-    """Lấy tên công ty, ngành và snapshot định giá mới nhất từ TCBS."""
+def fetch_company_overview(symbol: str) -> dict:
+    """Lấy tên công ty & ngành: VNDirect -> vnstock VCI -> TCBS."""
     info = {"name": f"CTCP {symbol}", "sector": "VN-Stock", "pe": None, "pb": None}
+
+    # 1. Thử VNDirect stocks API
     try:
-        url = f"https://apipubaws.tcbs.com.vn/tcanalysis/v1/ticker/{symbol}/overview"
-        r = requests.get(url, headers=TCBS_HEADERS, timeout=15)
-        r.raise_for_status()
-        d = r.json()
-        if isinstance(d, dict):
-            info["name"] = d.get("shortName") or d.get("companyName") or info["name"]
-            info["sector"] = d.get("industry") or d.get("industryEn") or info["sector"]
-            info["pe"] = d.get("pe")
-            info["pb"] = d.get("pb")
-    except Exception as e:
-        print(f"  [WARN] {symbol} overview error: {e}")
+        r = requests.get(f"https://api-finfo.vndirect.com.vn/v4/stocks?q=code:{symbol}", headers=DEFAULT_HEADERS, timeout=12)
+        if r.ok:
+            data = r.json().get("data", [])
+            if data:
+                d = data[0]
+                info["name"] = d.get("shortName") or d.get("companyName") or info["name"]
+                info["sector"] = d.get("industryName") or d.get("floor") or info["sector"]
+    except Exception:
+        pass
+
+    # 2. Thử vnstock VCI overview
+    if HAS_VNSTOCK_V3 and info["sector"] in ("VN-Stock", "HOSE", "HNX", "UPCOM"):
+        try:
+            ov = Vnstock().stock(symbol=symbol, source="VCI").company.overview()
+            if ov is not None and not ov.empty:
+                row = ov.iloc[0]
+                info["name"] = str(row.get("short_name") or row.get("company_name") or info["name"])
+                info["sector"] = str(row.get("icb_name3") or row.get("icb_name2") or info["sector"])
+        except Exception:
+            pass
+
+    # 3. Thử TCBS overview để lấy snapshot pe/pb mới nhất nếu có
+    try:
+        r = requests.get(f"https://apipubaws.tcbs.com.vn/tcanalysis/v1/ticker/{symbol}/overview", headers=TCBS_HEADERS, timeout=10)
+        if r.ok:
+            d = r.json()
+            if isinstance(d, dict):
+                info["name"] = d.get("shortName") or info["name"]
+                info["sector"] = d.get("industry") or info["sector"]
+                info["pe"] = d.get("pe")
+                info["pb"] = d.get("pb")
+    except Exception:
+        pass
+
     return info
 
 
 def detect_price_adjustment(existing_path: str, new_df: pd.DataFrame) -> tuple[bool, str]:
-    """
-    Kiểm tra cổ phiếu có bị chia giá (cổ tức / phát hành / tách cổ phiếu) hôm nay không.
-    Nếu có sai lệch > 0.5% trong 25 phiên gần nhất -> Ghi nhận sự kiện & ghi đè toàn bộ 5 năm.
-    """
     if not os.path.exists(existing_path):
         return False, "Khởi tạo dữ liệu mới"
-
     try:
         with open(existing_path, "r", encoding="utf-8") as f:
             old_json = json.load(f)
@@ -237,26 +315,20 @@ def detect_price_adjustment(existing_path: str, new_df: pd.DataFrame) -> tuple[b
         for _, row in new_df.tail(25).iterrows():
             d = row["date"]
             if d in old_map and old_map[d] > 0:
-                diff_ratio = abs(float(row["close"]) - old_map[d]) / old_map[d]
-                if diff_ratio > 0.005:
-                    msg = (
+                if abs(float(row["close"]) - old_map[d]) / old_map[d] > 0.005:
+                    return True, (
                         f"Phát hiện chia/điều chỉnh giá ngày {d} "
-                        f"(Cũ: {old_map[d]:,.0f} -> Mới: {row['close']:,.0f}). "
-                        f"Đã đồng bộ lại toàn bộ lịch sử 5 năm!"
+                        f"(Cũ: {old_map[d]:,.0f} -> Mới: {row['close']:,.0f}). Đã đồng bộ lại 5 năm!"
                     )
-                    return True, msg
         return False, "Không phát hiện chia giá"
     except Exception as e:
-        return True, f"Tải lại toàn bộ do lỗi đọc file cũ: {e}"
+        return True, f"Tải lại toàn bộ: {e}"
 
 
 def map_daily_valuations(df_price: pd.DataFrame, df_ratio: pd.DataFrame, overview: dict) -> pd.DataFrame:
-    """
-    Nội suy P/B, P/E hàng ngày dựa trên giá đã điều chỉnh và mốc báo cáo quý chuẩn.
-    """
     df = df_price.copy().sort_values("date").reset_index(drop=True)
-
     q_records = []
+
     if not df_ratio.empty:
         for _, qr in df_ratio.iterrows():
             qd = qr["q_end_date"]
@@ -264,7 +336,7 @@ def map_daily_valuations(df_price: pd.DataFrame, df_ratio: pd.DataFrame, overvie
             if sub.empty:
                 continue
             anchor_close = float(sub.iloc[-1]["close"])
-            if anchor_close > 0:
+            if anchor_close > 0 and (pd.notna(qr["pb"]) or pd.notna(qr["pe"])):
                 q_records.append({
                     "q_date": sub.iloc[-1]["date"],
                     "anchor_close": anchor_close,
@@ -272,7 +344,6 @@ def map_daily_valuations(df_price: pd.DataFrame, df_ratio: pd.DataFrame, overvie
                     "q_pe": qr["pe"],
                 })
 
-    # Neo thêm điểm hiện tại từ overview để phản ánh chính xác quý vừa công bố
     if overview.get("pb") or overview.get("pe"):
         last_date = df.iloc[-1]["date"]
         last_close = float(df.iloc[-1]["close"])
@@ -290,14 +361,7 @@ def map_daily_valuations(df_price: pd.DataFrame, df_ratio: pd.DataFrame, overvie
         return df
 
     q_df = pd.DataFrame(q_records).sort_values("q_date").drop_duplicates("q_date")
-    df_merged = pd.merge_asof(
-        df,
-        q_df,
-        left_on="date",
-        right_on="q_date",
-        direction="backward",
-    )
-
+    df_merged = pd.merge_asof(df, q_df, left_on="date", right_on="q_date", direction="backward")
     df_merged["anchor_close"] = df_merged["anchor_close"].bfill()
     df_merged["q_pb"] = df_merged["q_pb"].bfill()
     df_merged["q_pe"] = df_merged["q_pe"].bfill()
@@ -313,15 +377,14 @@ def process_symbol(symbol: str, years: int) -> dict | None:
     start_dt = end_dt - timedelta(days=years * 365 + 60)
     start_str = start_dt.strftime("%Y-%m-%d")
 
-    # 3 nguồn OHLCV dự phòng lẫn nhau
-    df_price = fetch_ohlcv_tcbs(symbol, start_dt, end_dt)
-    if df_price.empty:
-        df_price = fetch_ohlcv_vndirect(symbol, start_str)
+    df_price = fetch_ohlcv_vndirect(symbol, start_str)
     if df_price.empty:
         df_price = fetch_ohlcv_vci(symbol, end_dt, count_back=years * 260 + 60)
+    if df_price.empty:
+        df_price = fetch_ohlcv_tcbs(symbol, start_dt, end_dt)
 
     if df_price.empty:
-        print(f"  [ERROR] Không lấy được dữ liệu OHLCV cho {symbol} từ cả 3 nguồn!")
+        print(f"  [ERROR] Không lấy được giá OHLCV cho {symbol}")
         return None
 
     out_path = os.path.join(DATA_DIR, f"{symbol}.json")
@@ -329,8 +392,12 @@ def process_symbol(symbol: str, years: int) -> dict | None:
     if adjusted_flag:
         print(f"  [ADJUSTMENT ALERT] {adjust_msg}")
 
-    df_ratio = fetch_financial_ratios_tcbs(symbol)
-    overview = fetch_company_overview_tcbs(symbol)
+    # Lấy chỉ số tài chính: ưu tiên VCI (vnstock), dự phòng TCBS
+    df_ratio = fetch_ratios_vnstock_vci(symbol)
+    if df_ratio.empty:
+        df_ratio = fetch_ratios_tcbs(symbol)
+
+    overview = fetch_company_overview(symbol)
     df_final = map_daily_valuations(df_price, df_ratio, overview)
 
     cutoff_date = (end_dt - timedelta(days=years * 365)).strftime("%Y-%m-%d")
@@ -426,7 +493,7 @@ def main():
             meta_tickers.append(summary)
             if summary["price_adjusted_today"]:
                 adjusted_events.append(f"{sym}: {summary['adjustment_note']}")
-        time.sleep(0.5)
+        time.sleep(0.6)
 
     if not meta_tickers:
         print("[FATAL] Không cào được dữ liệu cho bất kỳ mã nào!")
