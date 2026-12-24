@@ -57,16 +57,13 @@
           <button onclick="setTarget(20)" data-tgt="20" class="tgt-btn px-2 py-0.5 rounded text-xs font-mono-num font-bold text-slate-400 hover:text-white">+20%</button>
           <button onclick="setTarget(30)" data-tgt="30" class="tgt-btn px-2 py-0.5 rounded text-xs font-mono-num font-bold text-slate-400 hover:text-white">+30%</button>
         </div>
-
         <button onclick="openWatchlistModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-300 font-semibold text-xs transition">
-          <span>Quản lý Mã (<span id="tickerCountBadge">0</span>)</span>
+          Quản lý Mã (<span id="tickerCountBadge">0</span>)
         </button>
-
         <button id="btnUpdateNow" onclick="triggerGitHubUpdate()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-lg shadow-emerald-500/20">
           <svg id="updateSpinIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           <span id="btnUpdateText">Cập nhật</span>
         </button>
-
         <button onclick="openGithubSettingsModal()" title="Cài đặt GitHub Repo & Token" class="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-300 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </button>
@@ -97,7 +94,7 @@
               <h2 class="text-sm font-bold text-white">Trung Tâm Khuyến Nghị &amp; Cảnh Báo Điểm Mua Hôm Nay</h2>
               <span id="alertCountBadge" class="px-2 py-0.5 rounded-full text-[10px] font-mono-num font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">0 tín hiệu</span>
             </div>
-            <p class="text-xs text-slate-400">Tự động quét toàn bộ rổ mã theo các Bộ Quy Tắc Cảnh Báo (Chiến lược + Winrate tối thiểu + Target) anh đã cài</p>
+            <p class="text-xs text-slate-400">Gom toàn bộ cảnh báo của các bộ quy tắc (Chiến lược + Winrate tối thiểu + Target) anh đã cài</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -107,7 +104,6 @@
           </button>
         </div>
       </div>
-
       <div id="alertCenterBody" class="mt-3 pt-3 border-t border-white/[0.06]">
         <div id="alertSignalsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
       </div>
@@ -161,7 +157,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
             <div>
               <h2 id="arenaTableTitle" class="text-sm font-bold text-white">Bảng Xếp Hạng Chiến Lược</h2>
-              <p class="text-xs text-slate-400 mt-0.5">Bấm <b class="text-sky-300">▸ Xem lệnh</b> ở từng dòng để xổ lịch sử ngày vào, giá vào &amp; ngày đạt Target</p>
+              <p class="text-xs text-slate-400 mt-0.5">Bấm <b class="text-sky-300">▸ Xem lệnh</b> để xổ lịch sử (gồm cả lệnh Đang chạy / Mua ngay) • Bấm vào 1 lệnh để soi sáng đường đó bên biểu đồ</p>
             </div>
             <span class="text-[11px] font-mono-num px-2.5 py-1 rounded bg-white/[0.04] border border-white/[0.08] text-slate-300">Xếp: <b class="text-emerald-400">Quant Score &darr;</b></span>
           </div>
@@ -215,6 +211,13 @@
               <button onclick="switchMainTab('deepdive')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] text-sky-300 font-medium transition">Soi OHLCV &rarr;</button>
             </div>
           </div>
+
+          <!-- Highlighted Trade Indicator Strip -->
+          <div id="hlStripArena" class="hidden mt-2 px-3 py-1.5 rounded-lg bg-yellow-400/10 border border-yellow-400/40 flex items-center justify-between gap-2 text-xs">
+            <span id="hlStripArenaText" class="text-yellow-300 font-mono-num font-semibold">-</span>
+            <button onclick="clearTradeHighlight()" class="text-[11px] text-yellow-200 hover:text-white underline">Bỏ chọn</button>
+          </div>
+
           <div class="h-64 w-full mt-3"><canvas id="arenaFanChart"></canvas></div>
           <div class="grid grid-cols-4 gap-2 mt-3 pt-3 border-t border-white/[0.06] text-center font-mono-num">
             <div><span id="inspLblQ1" class="text-[10px] text-slate-500 block">T+15</span><span id="inspQ1" class="text-xs font-bold text-emerald-400">-</span></div>
@@ -301,21 +304,25 @@
             <option value="150">T+150</option><option value="180">T+180</option><option value="240">T+240</option><option value="360">T+360</option>
           </select>
         </div>
-        <p class="text-xs text-slate-400 mb-3">Vạch vàng = Mốc chấm WIN (<span class="win-hz-lbl">60</span>p) • Xanh = Target +<span class="tgt-lbl">10</span>%</p>
+        <p class="text-xs text-slate-400 mb-2">Bấm vào 1 dòng bên dưới để phát sáng đường đó trên biểu đồ</p>
+        <div id="hlStripDD" class="hidden mb-2 px-3 py-1.5 rounded-lg bg-yellow-400/10 border border-yellow-400/40 flex items-center justify-between gap-2 text-xs">
+          <span id="hlStripDDText" class="text-yellow-300 font-mono-num font-semibold">-</span>
+          <button onclick="clearTradeHighlight()" class="text-[11px] text-yellow-200 hover:text-white underline">Bỏ chọn</button>
+        </div>
         <div class="h-80"><canvas id="ddFanChart"></canvas></div>
       </div>
     </div>
 
     <div class="panel p-5">
-      <h3 class="text-sm font-semibold text-white mb-3">Nhật ký chi tiết từng lần vào lệnh (<span class="win-hz-lbl text-emerald-300">60</span> phiên)</h3>
+      <h3 class="text-sm font-semibold text-white mb-3">Nhật ký chi tiết từng lần vào lệnh (Gồm cả lệnh Đang chạy / Mua ngay • Bấm vào dòng để soi sáng trên biểu đồ)</h3>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs font-mono-num">
           <thead>
             <tr class="border-b border-white/[0.08] text-[10px] text-slate-400 uppercase">
               <th class="py-2.5 px-3">Ngày vào</th><th class="py-2.5 px-3">P/B • P/E</th><th class="py-2.5 px-3">Giá vào</th>
-              <th class="py-2.5 px-3">Ngày đạt Target (+<span class="tgt-lbl">10</span>%)</th>
+              <th class="py-2.5 px-3">Trạng thái / Ngày đạt Target (+<span class="tgt-lbl">10</span>%)</th>
               <th class="py-2.5 px-3" id="ddColC1">T+15</th><th class="py-2.5 px-3" id="ddColC2">T+30</th><th class="py-2.5 px-3" id="ddColC3">T+60</th>
-              <th class="py-2.5 px-3">Đỉnh (Ngày)</th><th class="py-2.5 px-3">Max DD</th><th class="py-2.5 px-3 text-right">KQ</th>
+              <th class="py-2.5 px-3">Đỉnh / Hiện tại</th><th class="py-2.5 px-3">Max DD</th><th class="py-2.5 px-3 text-right">KQ</th>
             </tr>
           </thead>
           <tbody id="ddLogBody" class="divide-y divide-white/[0.05]"></tbody>
@@ -392,7 +399,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2: WATCHLIST MANAGER (THÊM / XÓA MÃ NGAY TRÊN DASHBOARD) -->
+  <!-- MODAL 2: WATCHLIST MANAGER -->
   <div id="watchlistModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="panel panel-highlight max-w-lg w-full p-6 space-y-4">
       <div class="flex justify-between items-center border-b border-white/[0.08] pb-3">
@@ -402,32 +409,26 @@
         </div>
         <button onclick="closeWatchlistModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
       </div>
-
       <div class="flex gap-2">
         <input id="wlAddInput" type="text" placeholder="Nhập mã (VD: PNJ hoặc PNJ, VCI, GMD)..." onkeydown="if(event.key==='Enter') addTickersToModal()"
           class="flex-1 bg-[#080c14] border border-white/[0.12] rounded-xl px-3 py-2 text-xs text-white uppercase font-mono-num focus:outline-none focus:border-sky-500" />
         <button onclick="addTickersToModal()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs">+ Thêm</button>
       </div>
-
       <div>
         <span class="text-[11px] text-slate-400 block mb-2">Các mã đang theo dõi (Bấm &times; để bỏ bớt):</span>
         <div id="wlChipsContainer" class="flex flex-wrap gap-2 max-h-48 overflow-y-auto p-2 bg-[#070b13] rounded-xl border border-white/[0.06]"></div>
       </div>
-
       <div class="text-[11px] text-slate-400 bg-white/[0.03] border border-white/[0.06] rounded-xl p-3 leading-relaxed">
-        <b class="text-amber-300">Lưu ý Token:</b> Để Web tự động sửa file <code>watchlist.json</code> lên GitHub, Token của anh cần bật thêm quyền <b>Repository permissions &rarr; Contents: Read and write</b> (ngoài quyền Actions).
+        <b class="text-amber-300">Lưu ý Token:</b> Token cần bật quyền <b>Contents: Read and write</b> và <b>Actions: Read and write</b> trên Repo này để Web lưu thẳng lên GitHub và tự động cào mã mới.
       </div>
-
       <div class="flex gap-2.5 pt-1">
-        <button id="btnSaveWatchlistGH" onclick="saveWatchlistToGitHub()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">
-          Lưu lên GitHub &amp; Tự động Cào Dữ Liệu
-        </button>
+        <button id="btnSaveWatchlistGH" onclick="saveWatchlistToGitHub()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">Lưu lên GitHub &amp; Tự động Cào Dữ Liệu</button>
         <button onclick="closeWatchlistModal()" class="px-4 py-2.5 rounded-xl bg-white/[0.06] text-slate-300 text-xs">Đóng</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 3: ALERT RULES MANAGER (CÀI ĐẶT NHIỀU BỘ CẢNH BÁO TẬP TRUNG) -->
+  <!-- MODAL 3: ALERT RULES MANAGER -->
   <div id="alertManagerModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="panel panel-highlight max-w-2xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b border-white/[0.08] pb-3">
@@ -437,8 +438,6 @@
         </div>
         <button onclick="closeAlertManagerModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
       </div>
-
-      <!-- Create New Alert Form -->
       <div class="bg-[#0b111e] border border-white/[0.08] rounded-xl p-4 space-y-3">
         <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider">+ Thêm Quy Tắc Cảnh Báo Mới</div>
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 text-xs">
@@ -446,35 +445,17 @@
             <label class="block text-[11px] text-slate-400 mb-1">Chọn Chiến lược kích hoạt</label>
             <select id="alStratSelect" class="w-full bg-[#080c14] border border-white/[0.12] rounded-lg px-3 py-2 text-white"></select>
           </div>
-          <div class="sm:col-span-3">
-            <label class="block text-[11px] text-slate-400 mb-1">Winrate tối thiểu (%)</label>
-            <input id="alMinWin" type="number" value="65" min="0" max="100" class="w-full bg-[#080c14] border border-white/[0.12] rounded-lg px-2.5 py-2 text-emerald-300 font-mono-num font-bold" />
-          </div>
-          <div class="sm:col-span-3">
-            <label class="block text-[11px] text-slate-400 mb-1">Target lãi (%)</label>
-            <input id="alTarget" type="number" value="10" min="1" max="100" class="w-full bg-[#080c14] border border-white/[0.12] rounded-lg px-2.5 py-2 text-sky-300 font-mono-num font-bold" />
-          </div>
-          <div class="sm:col-span-3">
-            <label class="block text-[11px] text-slate-400 mb-1">Trong khung (Phiên)</label>
-            <select id="alHorizon" class="w-full bg-[#080c14] border border-white/[0.12] rounded-lg px-2 py-2 text-white font-mono-num">
-              <option value="30">30p</option><option value="60" selected>60p</option><option value="90">90p</option>
-              <option value="120">120p</option><option value="180">180p</option><option value="360">360p</option>
-            </select>
-          </div>
-          <div class="sm:col-span-3">
-            <label class="block text-[11px] text-slate-400 mb-1">Số mẫu tối thiểu</label>
-            <input id="alMinSamples" type="number" value="3" min="1" max="50" class="w-full bg-[#080c14] border border-white/[0.12] rounded-lg px-2.5 py-2 text-amber-300 font-mono-num font-bold" />
-          </div>
+          <div class="sm:col-span-3"><label class="block text-[11px] text-slate-400 mb-1">Winrate tối thiểu (%)</label><input id="alMinWin" type="number" value="65" min="0" max="100" class="w-full bg-[#080c14] border border-white/[0.12] rounded-lg px-2.5 py-2 text-emerald-300 font-mono-num font-bold" /></div>
+          <div class="sm:col-span-3"><label class="block text-[11px] text-slate-400 mb-1">Target lãi (%)</label><input id="alTarget" type="number" value="10" min="1" max="100" class="w-full bg-[#080c14] border border-white/[0.12] rounded-lg px-2.5 py-2 text-sky-300 font-mono-num font-bold" /></div>
+          <div class="sm:col-span-3"><label class="block text-[11px] text-slate-400 mb-1">Trong khung</label><select id="alHorizon" class="w-full bg-[#080c14] border border-white/[0.12] rounded-lg px-2 py-2 text-white font-mono-num"><option value="30">30p</option><option value="60" selected>60p</option><option value="90">90p</option><option value="120">120p</option><option value="180">180p</option><option value="360">360p</option></select></div>
+          <div class="sm:col-span-3"><label class="block text-[11px] text-slate-400 mb-1">Mẫu tối thiểu</label><input id="alMinSamples" type="number" value="3" min="1" max="50" class="w-full bg-[#080c14] border border-white/[0.12] rounded-lg px-2.5 py-2 text-amber-300 font-mono-num font-bold" /></div>
         </div>
         <button onclick="addAlertRule()" class="w-full py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">+ Thêm vào Danh sách Cảnh báo</button>
       </div>
-
-      <!-- Existing Alert Rules List -->
       <div class="space-y-2">
         <div class="text-xs font-semibold text-slate-300">Các Bộ Cảnh Báo đang bật:</div>
         <div id="alertRulesListContainer" class="space-y-2"></div>
       </div>
-
       <button onclick="closeAlertManagerModal()" class="w-full py-2 rounded-xl bg-white/[0.06] text-slate-300 text-xs">Đóng</button>
     </div>
   </div>
@@ -487,15 +468,9 @@
         <button onclick="closeGithubSettingsModal()" class="text-slate-400 hover:text-white">&times;</button>
       </div>
       <div class="space-y-3 text-xs text-slate-300">
-        <p class="text-slate-400 leading-relaxed">Lưu cục bộ trên trình duyệt (<code class="text-emerald-300">localStorage</code>). Để dùng cả <b>Cập nhật dữ liệu</b> và <b>Thêm/Xóa mã</b>, Token cần quyền: <b>Actions (Read &amp; write)</b> và <b>Contents (Read &amp; write)</b>.</p>
-        <div>
-          <label class="block text-slate-400 mb-1">GitHub Repo (username/ten-repo)</label>
-          <input id="ghRepoInput" type="text" placeholder="vd: vuduc020600-bot/valuquant-dashboard" class="w-full bg-[#080c14] border border-white/[0.12] rounded-lg px-3 py-2 text-white font-mono-num" />
-        </div>
-        <div>
-          <label class="block text-slate-400 mb-1">Fine-grained Token</label>
-          <input id="ghTokenInput" type="password" placeholder="github_pat_..." class="w-full bg-[#080c14] border border-white/[0.12] rounded-lg px-3 py-2 text-white font-mono-num" />
-        </div>
+        <p class="text-slate-400 leading-relaxed">Lưu cục bộ trên trình duyệt (<code class="text-emerald-300">localStorage</code>). Token cần quyền: <b>Actions (Read &amp; write)</b> và <b>Contents (Read &amp; write)</b>.</p>
+        <div><label class="block text-slate-400 mb-1">GitHub Repo (username/ten-repo)</label><input id="ghRepoInput" type="text" placeholder="vd: vuduc020600-bot/valuquant-dashboard" class="w-full bg-[#080c14] border border-white/[0.12] rounded-lg px-3 py-2 text-white font-mono-num" /></div>
+        <div><label class="block text-slate-400 mb-1">Fine-grained Token</label><input id="ghTokenInput" type="password" placeholder="github_pat_..." class="w-full bg-[#080c14] border border-white/[0.12] rounded-lg px-3 py-2 text-white font-mono-num" /></div>
       </div>
       <div class="flex gap-2 pt-2">
         <button onclick="saveGithubSettings()" class="flex-1 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">Lưu cấu hình</button>
@@ -505,9 +480,6 @@
   </div>
 
   <script>
-    // ========================================================
-    // 1. STATE, DEFAULT STRATEGIES & ALERT RULES
-    // ========================================================
     const DEFAULT_STRATEGIES = [
       { id: "S1", name: "S1: P/B ≤ 1.15 (Bắt đáy sâu)", rules: [{ field: "pb", op: "lte", val: 1.15 }] },
       { id: "S2", name: "S2: P/B ≤ 1.35 (Giá trị)", rules: [{ field: "pb", op: "lte", val: 1.35 }] },
@@ -516,16 +488,13 @@
       { id: "S5", name: "S5: P/E ≤ 10.0 (Định giá thấp)", rules: [{ field: "pe", op: "lte", val: 10.0 }] },
       { id: "S6", name: "S6: Combo P/B Top 25% & P/E ≤ 14", rules: [{ field: "pb", op: "pct_lte", val: 25 }, { field: "pe", op: "lte", val: 14.0 }] }
     ];
-
     const DEFAULT_ALERTS = [
       { id: "AL1", stratId: "S3", minWin: 55, targetPct: 10, horizon: 60, minSamples: 4 },
       { id: "AL2", stratId: "S6", minWin: 60, targetPct: 10, horizon: 60, minSamples: 3 }
     ];
 
-    let STRATEGIES = [];
-    let ALERT_RULES = [];
-    const DATA_STORE = {};
-    const SMA_CACHE = {};
+    let STRATEGIES = [], ALERT_RULES = [];
+    const DATA_STORE = {}, SMA_CACHE = {};
     let META_DATA = null;
 
     let appState = {
@@ -534,48 +503,38 @@
       targetPct: 10, winHorizon: 60, chartHorizon: 60, cooldown: 30,
       inspectedTicker: '', inspectedStratId: '',
       expandedRowKey: null,
+      highlightedTradeDate: null,
       alertExpanded: true
     };
 
     let arenaFanObj = null, ddPriceObj = null, ddValObj = null, ddFanObj = null;
-    let builderRules = [];
-    let modalWatchlist = [];
+    let builderRules = [], modalWatchlist = [];
 
     function loadSavedConfigs() {
       try {
-        const savedStrats = localStorage.getItem("vq_strategies_v2");
-        STRATEGIES = savedStrats ? JSON.parse(savedStrats) : JSON.parse(JSON.stringify(DEFAULT_STRATEGIES));
+        const s = localStorage.getItem("vq_strategies_v2");
+        STRATEGIES = s ? JSON.parse(s) : JSON.parse(JSON.stringify(DEFAULT_STRATEGIES));
         if (!Array.isArray(STRATEGIES) || !STRATEGIES.length) STRATEGIES = JSON.parse(JSON.stringify(DEFAULT_STRATEGIES));
       } catch (e) { STRATEGIES = JSON.parse(JSON.stringify(DEFAULT_STRATEGIES)); }
-
       try {
-        const savedAlerts = localStorage.getItem("vq_alert_rules_v1");
-        ALERT_RULES = savedAlerts ? JSON.parse(savedAlerts) : JSON.parse(JSON.stringify(DEFAULT_ALERTS));
+        const a = localStorage.getItem("vq_alert_rules_v1");
+        ALERT_RULES = a ? JSON.parse(a) : JSON.parse(JSON.stringify(DEFAULT_ALERTS));
       } catch (e) { ALERT_RULES = JSON.parse(JSON.stringify(DEFAULT_ALERTS)); }
     }
     function persistStrategies() { localStorage.setItem("vq_strategies_v2", JSON.stringify(STRATEGIES)); }
     function persistAlerts() { localStorage.setItem("vq_alert_rules_v1", JSON.stringify(ALERT_RULES)); }
 
     function resetDefaultStrategies() {
-      if (!confirm("Khôi phục lại 6 chiến lược mặc định ban đầu? (Các chiến lược tự tạo của anh sẽ được giữ nguyên).")) return;
+      if (!confirm("Khôi phục lại 6 chiến lược mặc định ban đầu? (Các chiến lược tự tạo sẽ được giữ nguyên).")) return;
       const existingIds = new Set(STRATEGIES.map(s => s.id));
-      DEFAULT_STRATEGIES.forEach(ds => {
-        if (!existingIds.has(ds.id)) STRATEGIES.unshift(JSON.parse(JSON.stringify(ds)));
-      });
-      persistStrategies();
-      initSelectors();
-      renderArena();
+      DEFAULT_STRATEGIES.forEach(ds => { if (!existingIds.has(ds.id)) STRATEGIES.unshift(JSON.parse(JSON.stringify(ds))); });
+      persistStrategies(); initSelectors(); renderArena();
     }
 
-    // ========================================================
-    // 2. DATA LOADER & SMA ENGINE
-    // ========================================================
     function getSMA(ticker, period) {
-      const p = Math.max(1, parseInt(period, 10) || 20);
-      const key = `${ticker}_${p}`;
+      const p = Math.max(1, parseInt(period, 10) || 20), key = `${ticker}_${p}`;
       if (SMA_CACHE[key]) return SMA_CACHE[key];
-      const hist = DATA_STORE[ticker].history;
-      const res = new Array(hist.length).fill(null);
+      const hist = DATA_STORE[ticker].history, res = new Array(hist.length).fill(null);
       let sum = 0;
       for (let i = 0; i < hist.length; i++) {
         sum += hist[i].close;
@@ -594,7 +553,6 @@
         META_DATA = await resMeta.json();
         Object.keys(DATA_STORE).forEach(k => delete DATA_STORE[k]);
         Object.keys(SMA_CACHE).forEach(k => delete SMA_CACHE[k]);
-
         await Promise.all(META_DATA.tickers.map(async (item) => {
           const r = await fetch(`./data/${item.ticker}.json?t=${Date.now()}`);
           if (r.ok) DATA_STORE[item.ticker] = await r.json();
@@ -606,19 +564,15 @@
           document.getElementById("adjustmentBanner").classList.remove("hidden");
           document.getElementById("adjustmentBannerText").innerText = META_DATA.adjusted_events.join(" | ");
         }
-      } catch (err) {
-        buildDemoFallback();
-      }
+      } catch (err) { buildDemoFallback(); }
+
       const tickers = Object.keys(DATA_STORE);
       document.getElementById("tickerCountBadge").innerText = tickers.length;
       if (!tickers.includes(appState.selectedTicker)) appState.selectedTicker = tickers[0];
       if (!tickers.includes(appState.inspectedTicker)) appState.inspectedTicker = tickers[0];
       appState.selectedStratId = STRATEGIES[0].id;
       appState.inspectedStratId = STRATEGIES[0].id;
-      initSelectors();
-      syncHorizonLabels();
-      renderAlertCenter();
-      renderArena();
+      initSelectors(); syncHorizonLabels(); renderAlertCenter(); renderArena();
     }
 
     function buildDemoFallback() {
@@ -643,7 +597,7 @@
     }
 
     // ========================================================
-    // 3. BACKTEST ENGINE (GHI RÕ NGÀY ĐẠT TARGET & NGÀY ĐẠT ĐỈNH)
+    // BACKTEST ENGINE (BAO GỒM CẢ LỆNH ĐANG CHẠY & MUA NGAY HÔM NAY)
     // ========================================================
     function percentileValue(arr, pct) {
       const valid = arr.filter(v => v !== null && !isNaN(v)).sort((a, b) => a - b);
@@ -721,17 +675,24 @@
       const { steps, stepSize } = getChartSteps(chartHz);
       const cp1 = Math.round(chartHz * 0.25), cp2 = Math.round(chartHz * 0.50), cp3 = chartHz;
 
-      const trades = [];
+      const closedTrades = [];
+      const openTrades = [];
       let lastIdx = -999;
-      for (let i = 0; i < hist.length - winHz - 1; i++) {
+
+      // Quét toàn bộ lịch sử tới tận ngày hôm nay (hist.length - 1)
+      for (let i = 0; i < hist.length; i++) {
         if (checker.checkIndex(i) && (i - lastIdx) >= effCooldown) {
           lastIdx = i;
           const entry = hist[i].close;
           const targetPx = entry * (1 + targetPct / 100);
-          let peakRet = 0, maxDD = 0, daysToPeak = 1, peakDate = hist[i + 1].date, peakPrice = hist[i + 1].high;
+          const sessionsHeld = (hist.length - 1) - i;
+          const isPending = i >= (hist.length - winHz - 1);
+          const maxScan = Math.min(winHz, sessionsHeld);
+
+          let peakRet = 0, maxDD = 0, daysToPeak = 0, peakDate = hist[i].date, peakPrice = hist[i].close;
           let targetDate = null, daysToTarget = null;
 
-          for (let j = 1; j <= winHz; j++) {
+          for (let j = 1; j <= maxScan; j++) {
             const b = hist[i + j];
             const highRet = ((b.high - entry) / entry) * 100;
             const lowRet = ((b.low - entry) / entry) * 100;
@@ -745,36 +706,44 @@
             if (lowRet < maxDD) maxDD = lowRet;
           }
 
+          const currRet = Number((((hist[hist.length - 1].close - entry) / entry) * 100).toFixed(2));
           const chartPath = steps.map(t => (i + t >= hist.length) ? null : Number((((hist[i + t].close - entry) / entry) * 100).toFixed(2)));
           const getAt = (t) => (i + t < hist.length) ? Number((((hist[i + t].close - entry) / entry) * 100).toFixed(2)) : null;
 
-          trades.push({
+          const tradeObj = {
             idx: i, date: hist[i].date, pbVal: hist[i].pb, peVal: hist[i].pe,
             entry, c1: getAt(cp1), c2: getAt(cp2), c3: getAt(cp3),
             chartPath, peakRet, peakDate, peakPrice, maxDD, daysToPeak,
-            targetDate, daysToTarget, isWin: targetDate !== null
-          });
+            targetDate, daysToTarget, isWin: targetDate !== null,
+            isPending, sessionsHeld, currRet
+          };
+
+          if (isPending) openTrades.push(tradeObj);
+          else closedTrades.push(tradeObj);
         }
       }
 
-      const n = trades.length;
+      const allTrades = [...closedTrades, ...openTrades];
+      const n = closedTrades.length;
       const isActiveNow = hist.length > 0 ? checker.checkIndex(hist.length - 1) : false;
+
       if (n === 0) {
         return {
-          ticker, stratId: strat.id, stratName: strat.name, strat, effCooldown, n: 0, trades: [],
+          ticker, stratId: strat.id, stratName: strat.name, strat, effCooldown,
+          n: 0, openCount: openTrades.length, trades: [], allTrades, openTrades,
           winRate: 0, avgPeak: 0, avgDD: 0, avgDays: winHz, avgC1: null, avgC2: null, avgC3: null,
           cp1, cp2, cp3, steps, stepSize, rr: 0, score: 0, sWin: 0, sRR: 0, sSpeed: 0, sConf: 0,
           isActiveNow, pbThreshUsed: checker.pbThreshUsed, peThreshUsed: checker.peThreshUsed, smaPeriodsUsed: checker.smaPeriodsUsed
         };
       }
 
-      const wins = trades.filter(t => t.isWin).length;
+      const wins = closedTrades.filter(t => t.isWin).length;
       const winRate = (wins / n) * 100;
-      const avgPeak = trades.reduce((a, b) => a + b.peakRet, 0) / n;
-      const avgDD = trades.reduce((a, b) => a + b.maxDD, 0) / n;
-      const avgDays = Math.round(trades.reduce((a, b) => a + b.daysToPeak, 0) / n);
+      const avgPeak = closedTrades.reduce((a, b) => a + b.peakRet, 0) / n;
+      const avgDD = closedTrades.reduce((a, b) => a + b.maxDD, 0) / n;
+      const avgDays = Math.round(closedTrades.reduce((a, b) => a + b.daysToPeak, 0) / n);
       const avgValid = (key) => {
-        const vals = trades.map(t => t[key]).filter(v => v !== null);
+        const vals = closedTrades.map(t => t[key]).filter(v => v !== null);
         return vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length) : null;
       };
       const rr = Math.abs(avgDD) > 0.5 ? avgPeak / Math.abs(avgDD) : avgPeak / 1.5;
@@ -785,7 +754,8 @@
       const score = Number((sWin + sRR + sSpeed + sConf).toFixed(1));
 
       return {
-        ticker, stratId: strat.id, stratName: strat.name, strat, effCooldown, n, trades,
+        ticker, stratId: strat.id, stratName: strat.name, strat, effCooldown,
+        n, openCount: openTrades.length, trades: closedTrades, allTrades, openTrades,
         winRate, avgPeak, avgDD, avgDays, avgC1: avgValid('c1'), avgC2: avgValid('c2'), avgC3: avgValid('c3'),
         cp1, cp2, cp3, steps, stepSize, rr, score, sWin, sRR, sSpeed, sConf,
         isActiveNow, pbThreshUsed: checker.pbThreshUsed, peThreshUsed: checker.peThreshUsed, smaPeriodsUsed: checker.smaPeriodsUsed
@@ -793,7 +763,28 @@
     }
 
     // ========================================================
-    // 4. CENTRAL ALERT CENTER (KHUYẾN NGHỊ TẬP TRUNG)
+    // TRADE HIGHLIGHTING (BẤM LỆNH -> SÁNG ĐƯỜNG TRÊN BIỂU ĐỒ)
+    // ========================================================
+    function highlightTrade(e, ticker, stratId, tradeDate) {
+      if (e) e.stopPropagation();
+      const samePair = appState.inspectedTicker === ticker && appState.inspectedStratId === stratId;
+      if (samePair && appState.highlightedTradeDate === tradeDate) {
+        appState.highlightedTradeDate = null;
+      } else {
+        appState.inspectedTicker = ticker;
+        appState.inspectedStratId = stratId;
+        appState.highlightedTradeDate = tradeDate;
+      }
+      refreshCurrentView();
+    }
+
+    function clearTradeHighlight() {
+      appState.highlightedTradeDate = null;
+      refreshCurrentView();
+    }
+
+    // ========================================================
+    // CENTRAL ALERT CENTER
     // ========================================================
     function renderAlertCenter() {
       const tickers = Object.keys(DATA_STORE);
@@ -857,33 +848,24 @@
       document.getElementById("alertCenterBody").classList.toggle("hidden", !appState.alertExpanded);
       document.getElementById("btnToggleAlerts").innerText = appState.alertExpanded ? "Thu gọn" : "Mở rộng";
     }
-
     function jumpFromAlert(ticker, stratId, targetPct, horizon) {
-      appState.inspectedTicker = ticker;
-      appState.selectedTicker = ticker;
-      appState.inspectedStratId = stratId;
-      appState.selectedStratId = stratId;
-      appState.winHorizon = horizon;
-      setTarget(targetPct);
-      syncHorizonLabels();
+      appState.inspectedTicker = ticker; appState.selectedTicker = ticker;
+      appState.inspectedStratId = stratId; appState.selectedStratId = stratId;
+      appState.winHorizon = horizon; appState.highlightedTradeDate = null;
+      setTarget(targetPct); syncHorizonLabels();
       document.getElementById("arenaTickerSelect").value = ticker;
       document.getElementById("arenaStratSelect").value = stratId;
       renderArena();
     }
-
     function openAlertManagerModal() {
       document.getElementById("alStratSelect").innerHTML = STRATEGIES.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
       renderAlertRulesModalList();
       document.getElementById("alertManagerModal").classList.remove("hidden");
     }
     function closeAlertManagerModal() { document.getElementById("alertManagerModal").classList.add("hidden"); }
-
     function renderAlertRulesModalList() {
       const box = document.getElementById("alertRulesListContainer");
-      if (!ALERT_RULES.length) {
-        box.innerHTML = `<div class="text-xs text-slate-500 py-3 text-center">Chưa có quy tắc cảnh báo nào.</div>`;
-        return;
-      }
+      if (!ALERT_RULES.length) { box.innerHTML = `<div class="text-xs text-slate-500 py-3 text-center">Chưa có quy tắc cảnh báo nào.</div>`; return; }
       box.innerHTML = ALERT_RULES.map(r => {
         const st = STRATEGIES.find(s => s.id === r.stratId);
         return `
@@ -896,29 +878,25 @@
           </div>`;
       }).join("");
     }
-
     function addAlertRule() {
-      const stratId = document.getElementById("alStratSelect").value;
-      const minWin = parseFloat(document.getElementById("alMinWin").value) || 60;
-      const targetPct = parseFloat(document.getElementById("alTarget").value) || 10;
-      const horizon = parseInt(document.getElementById("alHorizon").value, 10) || 60;
-      const minSamples = parseInt(document.getElementById("alMinSamples").value, 10) || 3;
-      ALERT_RULES.push({ id: "AL" + Date.now(), stratId, minWin, targetPct, horizon, minSamples });
-      persistAlerts();
-      renderAlertRulesModalList();
-      renderAlertCenter();
+      ALERT_RULES.push({
+        id: "AL" + Date.now(),
+        stratId: document.getElementById("alStratSelect").value,
+        minWin: parseFloat(document.getElementById("alMinWin").value) || 60,
+        targetPct: parseFloat(document.getElementById("alTarget").value) || 10,
+        horizon: parseInt(document.getElementById("alHorizon").value, 10) || 60,
+        minSamples: parseInt(document.getElementById("alMinSamples").value, 10) || 3
+      });
+      persistAlerts(); renderAlertRulesModalList(); renderAlertCenter();
     }
-
     function deleteAlertRule(id) {
       if (!confirm("Anh có chắc muốn xóa bộ cảnh báo này không?")) return;
       ALERT_RULES = ALERT_RULES.filter(r => r.id !== id);
-      persistAlerts();
-      renderAlertRulesModalList();
-      renderAlertCenter();
+      persistAlerts(); renderAlertRulesModalList(); renderAlertCenter();
     }
 
     // ========================================================
-    // 5. CONTROLS, LEADERBOARD & ACCORDION TRADE HISTORY
+    // CONTROLS, ARENA TABLE & ACCORDION
     // ========================================================
     function initSelectors() {
       const tickers = Object.keys(DATA_STORE);
@@ -927,7 +905,6 @@
       document.getElementById("arenaStratSelect").innerHTML = STRATEGIES
         .map(s => `<option value="${s.id}" ${s.id === appState.selectedStratId ? 'selected' : ''}>${s.name}</option>`).join("");
     }
-
     function syncHorizonLabels() {
       document.querySelectorAll(".win-hz-lbl").forEach(el => el.innerText = appState.winHorizon);
       document.querySelectorAll(".chart-hz-lbl").forEach(el => el.innerText = `T+${appState.chartHorizon}`);
@@ -936,10 +913,9 @@
       document.getElementById("chartHorizonSelect").value = appState.chartHorizon;
       document.getElementById("ddChartHorizonSelect").value = appState.chartHorizon;
     }
-
-    function setWinHorizon(v) { appState.winHorizon = parseInt(v, 10); syncHorizonLabels(); refreshCurrentView(); }
+    function setWinHorizon(v) { appState.winHorizon = parseInt(v, 10); appState.highlightedTradeDate = null; syncHorizonLabels(); refreshCurrentView(); }
     function setChartHorizon(v) { appState.chartHorizon = parseInt(v, 10); syncHorizonLabels(); refreshCurrentView(); }
-    function setCooldown(v) { appState.cooldown = parseInt(v, 10); refreshCurrentView(); }
+    function setCooldown(v) { appState.cooldown = parseInt(v, 10); appState.highlightedTradeDate = null; refreshCurrentView(); }
     function setTarget(pct) {
       appState.targetPct = pct;
       document.querySelectorAll(".tgt-btn").forEach(b => {
@@ -953,8 +929,7 @@
     function refreshCurrentView() { if (appState.mainTab === 'arena') renderArena(); else renderDeepDive(); }
 
     function setArenaMode(mode) {
-      appState.arenaMode = mode;
-      appState.expandedRowKey = null;
+      appState.arenaMode = mode; appState.expandedRowKey = null; appState.highlightedTradeDate = null;
       document.querySelectorAll(".mode-btn").forEach(b => b.className = "mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.03] text-slate-400 border border-white/[0.07] hover:text-white transition");
       const idMap = { '1ticker_Nstrat': 'mode_1t_Ns', 'Nticker_1strat': 'mode_Nt_1s', 'Nticker_Nstrat': 'mode_Nt_Ns' };
       document.getElementById(idMap[mode]).className = "mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40 transition";
@@ -968,20 +943,30 @@
       e.stopPropagation();
       if (STRATEGIES.length <= 1) { alert("Phải giữ lại ít nhất 1 chiến lược!"); return; }
       const st = STRATEGIES.find(s => s.id === stratId);
-      if (!confirm(`⚠️ Xác nhận xóa chiến lược:\n"${st ? st.name : stratId}"?\n\nHành động này sẽ bỏ chiến lược khỏi bảng so sánh.`)) return;
+      if (!confirm(`⚠️ Xác nhận xóa chiến lược:\n"${st ? st.name : stratId}"?`)) return;
       STRATEGIES = STRATEGIES.filter(s => s.id !== stratId);
       persistStrategies();
       if (appState.selectedStratId === stratId) appState.selectedStratId = STRATEGIES[0].id;
       if (appState.inspectedStratId === stratId) appState.inspectedStratId = STRATEGIES[0].id;
-      initSelectors();
-      renderAlertCenter();
-      renderArena();
+      initSelectors(); renderAlertCenter(); renderArena();
     }
 
     function toggleRowExpand(e, rowKey) {
       e.stopPropagation();
       appState.expandedRowKey = (appState.expandedRowKey === rowKey) ? null : rowKey;
       renderArena();
+    }
+
+    function formatTradeStatusBadge(tr) {
+      if (tr.isPending) {
+        if (tr.sessionsHeld === 0) return '<span class="px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 text-[10px] font-bold">MUA NGAY</span>';
+        return tr.isWin
+          ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold">ĐANG CHẠY • ĐẠT</span>`
+          : `<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold">ĐANG CHẠY (${tr.sessionsHeld}p)</span>`;
+      }
+      return tr.isWin
+        ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">WIN</span>'
+        : '<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold">MISS</span>';
     }
 
     function renderArena() {
@@ -1008,44 +993,58 @@
       rows.sort((a, b) => b.score - a.score);
       const displayRows = appState.arenaMode === 'Nticker_Nstrat' ? rows.slice(0, 12) : rows;
       if (!displayRows.find(r => r.ticker === appState.inspectedTicker && r.stratId === appState.inspectedStratId) && displayRows.length) {
-        appState.inspectedTicker = displayRows[0].ticker;
-        appState.inspectedStratId = displayRows[0].stratId;
+        appState.inspectedTicker = displayRows[0].ticker; appState.inspectedStratId = displayRows[0].stratId; appState.highlightedTradeDate = null;
       }
 
       document.getElementById("arenaTableBody").innerHTML = displayRows.map((r, idx) => {
         const rowKey = `${r.ticker}_${r.stratId}`;
         const isSel = r.ticker === appState.inspectedTicker && r.stratId === appState.inspectedStratId;
         const isExp = appState.expandedRowKey === rowKey;
-        const delBtn = `<button onclick="deleteStrategy(event,'${r.stratId}')" title="Xóa chiến lược này" class="ml-2 px-1.5 py-0.5 rounded bg-white/[0.04] hover:bg-rose-500/20 text-slate-500 hover:text-rose-300 text-[10px] transition">🗑</button>`;
+        const delBtn = `<button onclick="deleteStrategy(event,'${r.stratId}')" title="Xóa chiến lược" class="ml-2 px-1.5 py-0.5 rounded bg-white/[0.04] hover:bg-rose-500/20 text-slate-500 hover:text-rose-300 text-[10px]">🗑</button>`;
         const cdBadge = r.strat.cooldown ? `<span class="ml-1 text-[9px] px-1 py-0.5 rounded bg-amber-500/10 text-amber-300 font-mono-num">CD:${r.strat.cooldown}p</span>` : '';
-
         const label = appState.arenaMode === '1ticker_Nstrat' ? `<span>${r.stratName}${cdBadge}</span>${delBtn}`
           : appState.arenaMode === 'Nticker_1strat' ? `<b class="text-white">${r.ticker}</b> <span class="text-slate-400 font-sans font-normal">(${DATA_STORE[r.ticker].sector})</span>`
           : `<b class="text-white">${r.ticker}</b> • <span class="text-slate-300 font-sans font-normal">${r.stratName}</span>`;
-
         const scoreCls = r.score >= 75 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : r.score >= 55 ? 'bg-sky-500/15 text-sky-300 border-sky-500/30' : 'bg-white/[0.05] text-slate-400 border-white/[0.1]';
 
         let accordionHtml = '';
         if (isExp) {
-          const tradeRows = r.trades.length ? r.trades.slice().reverse().map(tr => `
-            <tr class="border-b border-white/[0.04] hover:bg-white/[0.02]">
-              <td class="py-1.5 px-2 text-slate-300">${tr.date}</td>
-              <td class="py-1.5 px-2 text-white">${tr.entry.toLocaleString('vi-VN')}</td>
-              <td class="py-1.5 px-2 text-amber-300">${tr.pbVal ?? '-'} / ${tr.peVal ?? '-'}</td>
-              <td class="py-1.5 px-2">${tr.targetDate ? `<span class="text-emerald-400 font-bold">${tr.targetDate}</span> <span class="text-slate-500">(${tr.daysToTarget}p)</span>` : '<span class="text-slate-500">Chưa đạt</span>'}</td>
-              <td class="py-1.5 px-2 text-sky-300">+${tr.peakRet.toFixed(1)}% <span class="text-slate-500">(${tr.peakDate})</span></td>
-              <td class="py-1.5 px-2 text-rose-400">${tr.maxDD.toFixed(1)}%</td>
-              <td class="py-1.5 px-2 text-right">${tr.isWin ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">WIN</span>' : '<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold">MISS</span>'}</td>
-            </tr>`).join("") : `<tr><td colspan="7" class="py-3 text-center text-slate-500">Không có lệnh nào.</td></tr>`;
+          const curStock = DATA_STORE[r.ticker].current;
+          const activeBanner = r.isActiveNow
+            ? `<div class="mb-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-mono-num text-emerald-300 flex flex-wrap justify-between gap-2">
+                <span>🟢 <b>HÔM NAY (${curStock.date}) ĐANG THỎA MÃN ĐIỀU KIỆN MUA:</b> Giá ${curStock.close.toLocaleString('vi-VN')} đ • P/B: ${curStock.pb ?? '-'} • P/E: ${curStock.pe ?? '-'}</span>
+              </div>` : '';
+
+          const tradeRows = r.allTrades.length ? r.allTrades.slice().reverse().map(tr => {
+            const isHL = isSel && appState.highlightedTradeDate === tr.date;
+            const targetCell = tr.targetDate
+              ? `<span class="text-emerald-400 font-bold">${tr.targetDate}</span> <span class="text-slate-500">(${tr.daysToTarget}p)</span>`
+              : (tr.isPending ? `<span class="text-amber-300">Tạm ${tr.currRet >= 0 ? '+' : ''}${tr.currRet}% (${tr.sessionsHeld}p)</span>` : '<span class="text-slate-500">Chưa đạt</span>');
+
+            return `
+              <tr onclick="highlightTrade(event, '${r.ticker}', '${r.stratId}', '${tr.date}')"
+                  class="cursor-pointer border-b border-white/[0.04] transition ${isHL ? 'bg-yellow-400/20 ring-1 ring-inset ring-yellow-400/60' : (tr.isPending ? 'bg-emerald-500/[0.05] hover:bg-emerald-500/[0.12]' : 'hover:bg-white/[0.05]')}">
+                <td class="py-1.5 px-2 ${isHL ? 'text-yellow-300 font-bold' : 'text-slate-300'}">${isHL ? '★ ' : ''}${tr.date}</td>
+                <td class="py-1.5 px-2 text-white">${tr.entry.toLocaleString('vi-VN')}</td>
+                <td class="py-1.5 px-2 text-amber-300">${tr.pbVal ?? '-'} / ${tr.peVal ?? '-'}</td>
+                <td class="py-1.5 px-2">${targetCell}</td>
+                <td class="py-1.5 px-2 text-sky-300">+${tr.peakRet.toFixed(1)}% <span class="text-slate-500">(${tr.peakDate})</span></td>
+                <td class="py-1.5 px-2 text-rose-400">${tr.maxDD.toFixed(1)}%</td>
+                <td class="py-1.5 px-2 text-right">${formatTradeStatusBadge(tr)}</td>
+              </tr>`;
+          }).join("") : `<tr><td colspan="7" class="py-3 text-center text-slate-500">Không có lệnh nào.</td></tr>`;
 
           accordionHtml = `
             <tr class="bg-[#070b13]">
               <td colspan="8" class="p-3 border-b border-emerald-500/20">
-                <div class="text-[11px] font-sans font-semibold text-sky-300 mb-2">Lịch sử ${r.n} lần vào lệnh (${r.ticker} • ${r.stratName}):</div>
-                <div class="max-h-56 overflow-y-auto rounded-lg border border-white/[0.06] bg-[#090e18]">
+                ${activeBanner}
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-sans font-semibold text-sky-300">Tổng ${r.allTrades.length} lệnh (${r.n} đã chốt + ${r.openCount} đang chạy/hôm nay) — Bấm vào 1 lệnh để phát sáng đường đó:</span>
+                </div>
+                <div class="max-h-60 overflow-y-auto rounded-lg border border-white/[0.06] bg-[#090e18]">
                   <table class="w-full text-left text-[11px] font-mono-num">
                     <thead class="bg-white/[0.03] text-[10px] text-slate-400 uppercase sticky top-0">
-                      <tr><th class="py-1.5 px-2">Ngày vào</th><th class="py-1.5 px-2">Giá vào</th><th class="py-1.5 px-2">P/B / P/E</th><th class="py-1.5 px-2">Ngày đạt Target (+${appState.targetPct}%)</th><th class="py-1.5 px-2">Đỉnh (Ngày)</th><th class="py-1.5 px-2">Max DD</th><th class="py-1.5 px-2 text-right">KQ</th></tr>
+                      <tr><th class="py-1.5 px-2">Ngày vào</th><th class="py-1.5 px-2">Giá vào</th><th class="py-1.5 px-2">P/B / P/E</th><th class="py-1.5 px-2">Đạt Target (+${appState.targetPct}%) / Đang chạy</th><th class="py-1.5 px-2">Đỉnh (Ngày)</th><th class="py-1.5 px-2">Max DD</th><th class="py-1.5 px-2 text-right">Trạng thái</th></tr>
                     </thead>
                     <tbody>${tradeRows}</tbody>
                   </table>
@@ -1054,6 +1053,7 @@
             </tr>`;
         }
 
+        const countBtnText = r.openCount > 0 ? `${r.n} <span class="text-emerald-300">+${r.openCount} mở</span>` : `${r.n} lệnh`;
         return `
           <tr onclick="inspectPair('${r.ticker}','${r.stratId}')" class="cursor-pointer transition ${isSel ? 'bg-emerald-500/10 ring-1 ring-inset ring-emerald-500/40' : 'hover:bg-white/[0.04]'}">
             <td class="py-3 px-2 font-bold ${idx === 0 ? 'text-amber-300' : 'text-slate-400'}">#${idx + 1}</td>
@@ -1062,11 +1062,7 @@
             <td class="py-3 px-2 ${r.winRate >= 70 ? 'text-emerald-400 font-bold' : 'text-slate-300'}">${r.n ? r.winRate.toFixed(0) + '%' : '-'}</td>
             <td class="py-3 px-2 text-emerald-400">${r.n ? '+' + r.avgPeak.toFixed(1) + '% <span class="text-slate-500">(' + r.avgDays + 'p)</span>' : '-'}</td>
             <td class="py-3 px-2 text-rose-400">${r.n ? r.avgDD.toFixed(1) + '%' : '-'}</td>
-            <td class="py-3 px-2">
-              <button onclick="toggleRowExpand(event, '${rowKey}')" class="px-2 py-0.5 rounded bg-white/[0.06] hover:bg-sky-500/20 text-sky-300 text-[11px] font-semibold transition">
-                ${isExp ? '▾' : '▸'} ${r.n} lệnh
-              </button>
-            </td>
+            <td class="py-3 px-2"><button onclick="toggleRowExpand(event, '${rowKey}')" class="px-2 py-0.5 rounded bg-white/[0.06] hover:bg-sky-500/20 text-sky-300 text-[11px] font-semibold transition">${isExp ? '▾' : '▸'} ${countBtnText}</button></td>
             <td class="py-3 px-2 text-right">${r.isActiveNow ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold">MUA NGAY</span>' : '<span class="text-[10px] text-slate-500">Chờ</span>'}</td>
           </tr>${accordionHtml}`;
       }).join("");
@@ -1093,7 +1089,11 @@
       document.getElementById("heatmapMatrixTable").innerHTML = html + `</tbody>`;
     }
 
-    function inspectPair(ticker, stratId) { appState.inspectedTicker = ticker; appState.inspectedStratId = stratId; renderArena(); }
+    function inspectPair(ticker, stratId) {
+      if (appState.inspectedTicker !== ticker || appState.inspectedStratId !== stratId) appState.highlightedTradeDate = null;
+      appState.inspectedTicker = ticker; appState.inspectedStratId = stratId;
+      renderArena();
+    }
 
     function renderInspector(ticker, stratId, rank) {
       const r = evaluatePair(ticker, stratId, appState.targetPct, appState.winHorizon, appState.chartHorizon);
@@ -1101,8 +1101,16 @@
       document.getElementById("inspBadge").innerText = rank ? `RANK #${rank}` : 'ĐANG SOI';
       document.getElementById("inspTitle").innerText = `${r.ticker} • ${r.stratName}`;
       const noteDiff = appState.winHorizon > appState.chartHorizon ? ` • WIN (${appState.winHorizon}p) > biểu đồ (T+${appState.chartHorizon})` : '';
-      document.getElementById("inspSub").innerText = r.n ? `${r.n} lần kích hoạt (CD: ${r.effCooldown}p) • Chấm ${appState.winHorizon}p${noteDiff}` : `Chưa từng chạm điều kiện`;
+      document.getElementById("inspSub").innerText = `${r.n} chốt + ${r.openCount} đang chạy (CD: ${r.effCooldown}p) • Chấm ${appState.winHorizon}p${noteDiff}`;
       document.getElementById("inspConditionSummary").innerText = `${formatStrategyFormula(r.strat)} • Chấm ${appState.winHorizon}p`;
+
+      const hlObj = r.allTrades.find(t => t.date === appState.highlightedTradeDate);
+      const hlStrip = document.getElementById("hlStripArena");
+      if (hlObj) {
+        hlStrip.classList.remove("hidden");
+        const statusTxt = hlObj.isPending ? `Đang giữ ${hlObj.sessionsHeld}p (Tạm ${hlObj.currRet >= 0 ? '+' : ''}${hlObj.currRet}%)` : `Đỉnh +${hlObj.peakRet.toFixed(1)}%`;
+        document.getElementById("hlStripArenaText").innerText = `★ Đang soi lệnh ${hlObj.date}: Vào ${hlObj.entry.toLocaleString('vi-VN')} • ${statusTxt}`;
+      } else hlStrip.classList.add("hidden");
 
       const fmtPct = (v) => v !== null ? `${v >= 0 ? '+' : ''}${v.toFixed(1)}%` : '-';
       document.getElementById("inspLblQ1").innerText = `T+${r.cp1}`;
@@ -1124,12 +1132,13 @@
       document.getElementById("barConf").style.width = `${(r.sConf / 20) * 100}%`;
 
       const reasons = [];
-      if (r.n === 0) reasons.push(`<span class="text-slate-400">Mã ${r.ticker} chưa từng thỏa mãn bộ điều kiện này.</span>`);
+      if (r.n === 0 && r.openCount === 0) reasons.push(`<span class="text-slate-400">Mã ${r.ticker} chưa từng thỏa mãn bộ điều kiện này.</span>`);
+      else if (r.n === 0) reasons.push(`<span class="text-amber-300">Hiện đang có <b>${r.openCount}</b> lệnh mới chạy (chưa đủ ${appState.winHorizon} phiên để kết luận Winrate quá khứ).</span>`);
       else {
         if (r.winRate >= 75) reasons.push(`• <b class="text-emerald-400">Xác suất ăn cao:</b> ${Math.round(r.winRate/100*r.n)}/${r.n} lần vượt Target +${appState.targetPct}% trong ${appState.winHorizon}p.`);
         if (r.rr >= 2.5) reasons.push(`• <b class="text-sky-400">Biên an toàn dày (R:R ${r.rr.toFixed(1)}x):</b> Âm tối đa TB chỉ <b>${r.avgDD.toFixed(1)}%</b>.`);
         if (r.avgDays <= appState.winHorizon * 0.5) reasons.push(`• <b class="text-amber-300">Xoay vòng vốn nhanh:</b> Mất TB <b>${r.avgDays}p</b> đạt đỉnh <b>+${r.avgPeak.toFixed(1)}%</b>.`);
-        if (r.n < 3) reasons.push(`• <b class="text-rose-400">Cẩn trọng mẫu ít:</b> Mới chạm <b>${r.n} lần</b>.`);
+        if (r.n < 3) reasons.push(`• <b class="text-rose-400">Cẩn trọng mẫu ít:</b> Mới chốt <b>${r.n} lần</b>.`);
         if (r.winRate < 50) reasons.push(`• <b class="text-rose-400">Kém hiệu quả:</b> Tỷ lệ đạt Target trong ${appState.winHorizon}p dưới 50%.`);
         if (!reasons.length) reasons.push(`• Hiệu suất ổn định (Winrate ${r.winRate.toFixed(0)}%, đỉnh TB +${r.avgPeak.toFixed(1)}%).`);
       }
@@ -1143,31 +1152,52 @@
         <div><span class="text-slate-500 block">EPS</span><b class="text-white">${rt.eps ? Number(rt.eps).toLocaleString('vi-VN') : '-'}</b></div>
         <div><span class="text-slate-500 block">BVPS</span><b class="text-white">${rt.bvps ? Number(rt.bvps).toLocaleString('vi-VN') : '-'}</b></div>
       `;
-      arenaFanObj = drawFanChart("arenaFanChart", arenaFanObj, r, appState.targetPct, appState.winHorizon, appState.chartHorizon);
+      arenaFanObj = drawFanChart("arenaFanChart", arenaFanObj, r, appState.targetPct, appState.winHorizon, appState.chartHorizon, appState.highlightedTradeDate);
     }
 
-    function drawFanChart(canvasId, prevInstance, evalRes, targetPct, winHz, chartHz) {
+    function drawFanChart(canvasId, prevInstance, evalRes, targetPct, winHz, chartHz, highlightedDate) {
       const ctx = document.getElementById(canvasId).getContext("2d");
       if (prevInstance) prevInstance.destroy();
       const { steps, stepSize } = evalRes;
       const labels = steps.map(t => `T+${t}`);
-      const trades = evalRes.trades;
+      const tradesToPlot = evalRes.allTrades;
+      const hasHL = Boolean(highlightedDate && tradesToPlot.some(t => t.date === highlightedDate));
 
-      const datasets = trades.map(t => ({
-        label: t.date, data: t.chartPath,
-        borderColor: t.isWin ? 'rgba(16,185,129,0.34)' : 'rgba(244,63,94,0.34)',
-        borderWidth: 1.5, pointRadius: 0, spanGaps: false, tension: 0.35
-      }));
+      const datasets = tradesToPlot.map(t => {
+        const isHL = hasHL && t.date === highlightedDate;
+        const dimFactor = hasHL ? 0.10 : 0.34;
+        const baseColor = t.isPending
+          ? `rgba(56, 189, 248, ${hasHL ? 0.15 : 0.75})`
+          : (t.isWin ? `rgba(16, 185, 129, ${dimFactor})` : `rgba(244, 63, 94, ${dimFactor})`);
 
-      if (trades.length > 0) {
+        return {
+          label: t.date,
+          data: t.chartPath,
+          borderColor: isHL ? '#facc15' : baseColor,
+          backgroundColor: isHL ? '#facc15' : baseColor,
+          borderWidth: isHL ? 3.5 : (t.isPending && !hasHL ? 2 : 1.4),
+          borderDash: (t.isPending && !isHL) ? [4, 3] : [],
+          pointRadius: isHL ? 4 : (t.sessionsHeld === 0 ? 5 : 0),
+          pointBackgroundColor: isHL ? '#facc15' : '#38bdf8',
+          order: isHL ? 0 : (t.isPending ? 3 : 10),
+          spanGaps: false,
+          tension: 0.35
+        };
+      });
+
+      if (evalRes.trades.length > 0) {
         const avgPath = steps.map((_, idx) => {
-          const valid = trades.map(t => t.chartPath[idx]).filter(v => v !== null);
+          const valid = evalRes.trades.map(t => t.chartPath[idx]).filter(v => v !== null);
           return valid.length ? Number((valid.reduce((a, b) => a + b, 0) / valid.length).toFixed(2)) : null;
         });
         datasets.push({
-          label: 'Trung bình', data: avgPath, borderColor: '#ffffff', backgroundColor: '#ffffff',
-          borderWidth: 3, pointRadius: (ctx) => (ctx.dataIndex === 0 || ctx.dataIndex === steps.length - 1 || ctx.dataIndex % 2 === 0 ? 3.5 : 0),
-          pointBackgroundColor: '#ffffff', spanGaps: false, tension: 0.35
+          label: 'Trung bình', data: avgPath,
+          borderColor: hasHL ? 'rgba(255,255,255,0.35)' : '#ffffff',
+          backgroundColor: '#ffffff',
+          borderWidth: hasHL ? 2 : 3,
+          pointRadius: (ctx) => (!hasHL && (ctx.dataIndex === 0 || ctx.dataIndex === steps.length - 1 || ctx.dataIndex % 2 === 0) ? 3.5 : 0),
+          pointBackgroundColor: '#ffffff',
+          order: 2, spanGaps: false, tension: 0.35
         });
       }
 
@@ -1197,6 +1227,20 @@
             const lbl = `WIN @ T+${winHz}`, txtW = ctx.measureText(lbl).width;
             ctx.fillText(lbl, (xWin + txtW + 10 > right) ? (xWin - txtW - 6) : (xWin + 6), top + 12);
           }
+
+          if (hasHL) {
+            const hlTr = tradesToPlot.find(t => t.date === highlightedDate);
+            const hlLabel = `★ ${hlTr.date} (${hlTr.isPending ? 'Đang chạy' : 'Đỉnh +' + hlTr.peakRet.toFixed(1) + '%'})`;
+            ctx.font = '700 11px JetBrains Mono';
+            const w = ctx.measureText(hlLabel).width + 14;
+            ctx.fillStyle = 'rgba(250, 204, 21, 0.16)';
+            ctx.strokeStyle = 'rgba(250, 204, 21, 0.65)';
+            ctx.setLineDash([]);
+            ctx.fillRect(right - w - 6, top + 6, w, 22);
+            ctx.strokeRect(right - w - 6, top + 6, w, 22);
+            ctx.fillStyle = '#fde047';
+            ctx.fillText(hlLabel, right - w + 1, top + 21);
+          }
           ctx.restore();
         }
       };
@@ -1214,7 +1258,7 @@
     }
 
     // ========================================================
-    // 6. VIEW 2: DEEP DIVE + SMA
+    // VIEW 2: DEEP DIVE + SMA + HIGHLIGHTED DOT
     // ========================================================
     function switchMainTab(tab) {
       appState.mainTab = tab;
@@ -1245,11 +1289,21 @@
       document.getElementById("ddColC2").innerText = `T+${res.cp2}`;
       document.getElementById("ddColC3").innerText = `T+${res.cp3}`;
 
+      const hlObj = res.allTrades.find(x => x.date === appState.highlightedTradeDate);
+      const hlStripDD = document.getElementById("hlStripDD");
+      if (hlObj) {
+        hlStripDD.classList.remove("hidden");
+        document.getElementById("hlStripDDText").innerText = `★ Đang soi lệnh ${hlObj.date} (Vào ${hlObj.entry.toLocaleString('vi-VN')})`;
+      } else hlStripDD.classList.add("hidden");
+
       const ctxP = document.getElementById("ddPriceChart").getContext("2d");
       if (ddPriceObj) ddPriceObj.destroy();
-      const dots = hist.map((b, i) => res.trades.find(tr => tr.idx === i) ? b.close : null);
+      const dots = hist.map((b, i) => res.allTrades.find(tr => tr.idx === i) ? b.close : null);
+      const hlDot = hist.map((b, i) => (hlObj && hlObj.idx === i) ? b.close : null);
+
       const priceDatasets = [
-        { label: 'Điểm mua', data: dots, borderColor: '#10b981', backgroundColor: '#10b981', pointRadius: 6, showLine: false, order: 1 },
+        { label: 'Lệnh đang chọn', data: hlDot, borderColor: '#facc15', backgroundColor: '#facc15', pointRadius: 9, showLine: false, order: 0 },
+        { label: 'Điểm mua', data: dots, borderColor: '#10b981', backgroundColor: '#10b981', pointRadius: 5, showLine: false, order: 1 },
         { label: 'Giá đóng', data: hist.map(b => b.close), borderColor: '#38bdf8', borderWidth: 1.5, pointRadius: 0, tension: 0.1, order: 2 }
       ];
 
@@ -1315,26 +1369,33 @@
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#64748b', maxTicksLimit: 8 } }, y: { position: 'right', ticks: { color: '#a855f7', maxTicksLimit: 4 }, grid: { color: 'rgba(255,255,255,0.04)' } } } }
       });
 
-      ddFanObj = drawFanChart("ddFanChart", ddFanObj, res, appState.targetPct, appState.winHorizon, appState.chartHorizon);
+      ddFanObj = drawFanChart("ddFanChart", ddFanObj, res, appState.targetPct, appState.winHorizon, appState.chartHorizon, appState.highlightedTradeDate);
 
       const fmt = v => v === null ? '<span class="text-slate-500">-</span>' : `<span class="${v >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${v >= 0 ? '+' : ''}${v.toFixed(1)}%</span>`;
-      document.getElementById("ddLogBody").innerHTML = res.trades.length
-        ? res.trades.slice().reverse().map(tr => `
-          <tr class="hover:bg-white/[0.03]">
-            <td class="py-2.5 px-3 text-slate-300">${tr.date}</td>
+      document.getElementById("ddLogBody").innerHTML = res.allTrades.length
+        ? res.allTrades.slice().reverse().map(tr => {
+          const isHL = appState.highlightedTradeDate === tr.date;
+          const targetCell = tr.targetDate
+            ? `<span class="text-emerald-400 font-bold">${tr.targetDate}</span> <span class="text-slate-500">(${tr.daysToTarget}p)</span>`
+            : (tr.isPending ? `<span class="text-amber-300">Tạm ${tr.currRet >= 0 ? '+' : ''}${tr.currRet}% (${tr.sessionsHeld}p)</span>` : '<span class="text-slate-500">Chưa đạt</span>');
+          return `
+          <tr onclick="highlightTrade(event, '${t}', '${sid}', '${tr.date}')"
+              class="cursor-pointer transition ${isHL ? 'bg-yellow-400/20 ring-1 ring-inset ring-yellow-400/60' : (tr.isPending ? 'bg-emerald-500/[0.05] hover:bg-emerald-500/[0.12]' : 'hover:bg-white/[0.04]')}">
+            <td class="py-2.5 px-3 ${isHL ? 'text-yellow-300 font-bold' : 'text-slate-300'}">${isHL ? '★ ' : ''}${tr.date}</td>
             <td class="py-2.5 px-3 text-amber-300 font-bold">${tr.pbVal ?? '-'} • ${tr.peVal ?? '-'}</td>
             <td class="py-2.5 px-3 text-white">${tr.entry.toLocaleString('vi-VN')}</td>
-            <td class="py-2.5 px-3">${tr.targetDate ? `<span class="text-emerald-400 font-bold">${tr.targetDate}</span> <span class="text-slate-500">(${tr.daysToTarget}p)</span>` : '<span class="text-slate-500">Chưa đạt</span>'}</td>
+            <td class="py-2.5 px-3">${targetCell}</td>
             <td class="py-2.5 px-3">${fmt(tr.c1)}</td><td class="py-2.5 px-3">${fmt(tr.c2)}</td><td class="py-2.5 px-3">${fmt(tr.c3)}</td>
             <td class="py-2.5 px-3 text-emerald-400">+${tr.peakRet.toFixed(1)}% <span class="text-slate-500">(${tr.peakDate})</span></td>
             <td class="py-2.5 px-3 text-rose-400">${tr.maxDD.toFixed(1)}%</td>
-            <td class="py-2.5 px-3 text-right">${tr.isWin ? '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">WIN</span>' : '<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">MISS</span>'}</td>
-          </tr>`).join("")
+            <td class="py-2.5 px-3 text-right">${formatTradeStatusBadge(tr)}</td>
+          </tr>`;
+        }).join("")
         : `<tr><td colspan="10" class="py-6 text-center text-slate-500">Không có lệnh nào trong giai đoạn này.</td></tr>`;
     }
 
     // ========================================================
-    // 7. STRATEGY BUILDER LOGIC
+    // STRATEGY BUILDER LOGIC
     // ========================================================
     function formatRuleText(r) {
       const opValMap = { lte: '≤', gte: '≥', touch: 'Chạm', cross_down: 'Cắt xuống', cross_up: 'Cắt lên', pct_lte: 'Top rẻ' };
@@ -1376,7 +1437,6 @@
       }
       renderBuilderRows();
     }
-
     function addBuilderRuleRow() { builderRules.push({ field: "pe", op: "lte", val: 12.0 }); renderBuilderRows(); }
     function removeBuilderRuleRow(idx) { if (builderRules.length > 1) { builderRules.splice(idx, 1); renderBuilderRows(); } }
     function onBuilderFieldChange(idx, newField) {
@@ -1390,7 +1450,6 @@
       builderRules[idx][prop] = isInt ? (parseInt(value, 10) || 1) : (prop === 'op' ? value : (parseFloat(value) || 0));
       updateBuilderPreview();
     }
-
     function renderBuilderRows() {
       document.getElementById("builderRulesContainer").innerHTML = builderRules.map((r, idx) => {
         const badge = idx === 0
@@ -1430,7 +1489,6 @@
       }).join("");
       updateBuilderPreview();
     }
-
     function updateBuilderPreview() {
       const t = appState.selectedTicker || Object.keys(DATA_STORE)[0];
       const cdVal = parseInt(document.getElementById("bldCooldownInput").value, 10);
@@ -1439,10 +1497,9 @@
       document.getElementById("bldPreviewTicker").innerText = t;
       const res = evaluatePair(t, tempStrat, appState.targetPct, appState.winHorizon, appState.chartHorizon);
       const hitEl = document.getElementById("bldPreviewHits");
-      hitEl.innerText = res.n > 0 ? `${res.n} lần (Win ${res.winRate.toFixed(0)}% • Điểm ${res.score})` : "0 lần (Quá khắt khe)";
-      hitEl.className = `text-sm font-bold font-mono-num ${res.n > 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+      hitEl.innerText = (res.n + res.openCount) > 0 ? `${res.n} chốt + ${res.openCount} mở (Win ${res.winRate.toFixed(0)}%)` : "0 lần (Quá khắt khe)";
+      hitEl.className = `text-sm font-bold font-mono-num ${(res.n + res.openCount) > 0 ? 'text-emerald-400' : 'text-rose-400'}`;
     }
-
     function saveBuiltStrategy() {
       const nextNum = STRATEGIES.reduce((m, s) => Math.max(m, parseInt(s.id.replace(/\D/g, ''), 10) || 0), 0) + 1;
       const id = `S${nextNum}`;
@@ -1454,100 +1511,66 @@
         cooldown: (!isNaN(cdVal) && cdVal > 0) ? cdVal : null,
         rules: JSON.parse(JSON.stringify(builderRules))
       });
-      persistStrategies();
-      initSelectors();
-      appState.selectedStratId = id; appState.inspectedStratId = id;
+      persistStrategies(); initSelectors();
+      appState.selectedStratId = id; appState.inspectedStratId = id; appState.highlightedTradeDate = null;
       document.getElementById("arenaStratSelect").value = id;
-      closeStrategyBuilderModal();
-      renderAlertCenter();
-      renderArena();
+      closeStrategyBuilderModal(); renderAlertCenter(); renderArena();
     }
 
     // ========================================================
-    // 8. WATCHLIST MANAGER (THÊM / XÓA MÃ TRÊN DASHBOARD -> GITHUB)
+    // WATCHLIST MANAGER & GITHUB SYNC
     // ========================================================
-    function openWatchlistModal() {
-      modalWatchlist = Object.keys(DATA_STORE);
-      renderWatchlistModalChips();
-      document.getElementById("watchlistModal").classList.remove("hidden");
-    }
+    function openWatchlistModal() { modalWatchlist = Object.keys(DATA_STORE); renderWatchlistModalChips(); document.getElementById("watchlistModal").classList.remove("hidden"); }
     function closeWatchlistModal() { document.getElementById("watchlistModal").classList.add("hidden"); }
-
     function renderWatchlistModalChips() {
       document.getElementById("wlChipsContainer").innerHTML = modalWatchlist.map(t => `
         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/[0.1] text-xs font-mono-num font-bold text-white">
-          ${t}
-          <button onclick="removeTickerFromModal('${t}')" class="text-slate-400 hover:text-rose-400 font-bold ml-1">&times;</button>
+          ${t} <button onclick="removeTickerFromModal('${t}')" class="text-slate-400 hover:text-rose-400 font-bold ml-1">&times;</button>
         </span>`).join("");
     }
-
     function addTickersToModal() {
       const raw = document.getElementById("wlAddInput").value.trim().toUpperCase();
       if (!raw) return;
-      raw.split(/[\s,;]+/).forEach(t => {
-        if (t && !modalWatchlist.includes(t)) modalWatchlist.push(t);
-      });
+      raw.split(/[\s,;]+/).forEach(t => { if (t && !modalWatchlist.includes(t)) modalWatchlist.push(t); });
       document.getElementById("wlAddInput").value = "";
       renderWatchlistModalChips();
     }
-
     function removeTickerFromModal(ticker) {
       if (modalWatchlist.length <= 1) { alert("Phải giữ tối thiểu 1 mã cổ phiếu!"); return; }
       if (!confirm(`Xóa mã ${ticker} khỏi danh sách theo dõi?`)) return;
       modalWatchlist = modalWatchlist.filter(x => x !== ticker);
       renderWatchlistModalChips();
     }
-
     async function saveWatchlistToGitHub() {
-      const repo = localStorage.getItem("vq_gh_repo");
-      const token = localStorage.getItem("vq_gh_token");
-      if (!repo || !token) {
-        closeWatchlistModal();
-        openGithubSettingsModal();
-        return;
-      }
+      const repo = localStorage.getItem("vq_gh_repo"), token = localStorage.getItem("vq_gh_token");
+      if (!repo || !token) { closeWatchlistModal(); openGithubSettingsModal(); return; }
       const btn = document.getElementById("btnSaveWatchlistGH");
       btn.disabled = true; btn.innerText = "Đang ghi watchlist.json lên GitHub...";
       try {
-        // 1. Lấy SHA hiện tại của watchlist.json
         const getResp = await fetch(`https://api.github.com/repos/${repo}/contents/watchlist.json`, {
           headers: { "Accept": "application/vnd.github+json", "Authorization": `Bearer ${token}` }
         });
-        if (!getResp.ok) throw new Error(`Không đọc được watchlist.json (HTTP ${getResp.status}). Kiểm tra lại quyền Contents: Read & write!`);
+        if (!getResp.ok) throw new Error(`Lỗi đọc file (HTTP ${getResp.status}). Kiểm tra quyền Contents: Read & write!`);
         const fileMeta = await getResp.json();
         const years = (META_DATA && META_DATA.years_history) ? META_DATA.years_history : 5;
-        const newContentObj = { years_history: years, tickers: modalWatchlist };
-        const base64Content = btoa(unescape(encodeURIComponent(JSON.stringify(newContentObj, null, 2) + "\n")));
-
-        // 2. Push commit sửa watchlist.json -> GitHub Actions tự động cào luôn!
+        const base64Content = btoa(unescape(encodeURIComponent(JSON.stringify({ years_history: years, tickers: modalWatchlist }, null, 2) + "\n")));
         const putResp = await fetch(`https://api.github.com/repos/${repo}/contents/watchlist.json`, {
           method: "PUT",
           headers: { "Accept": "application/vnd.github+json", "Authorization": `Bearer ${token}`, "Content-Type": "application/json" },
-          body: JSON.stringify({
-            message: `chore(watchlist): update tickers from dashboard (${modalWatchlist.length} mã)`,
-            content: base64Content,
-            sha: fileMeta.sha
-          })
+          body: JSON.stringify({ message: `chore(watchlist): update tickers (${modalWatchlist.length} mã)`, content: base64Content, sha: fileMeta.sha })
         });
         if (!putResp.ok) throw new Error(`Lỗi ghi file (HTTP ${putResp.status}). Đảm bảo Token có quyền Contents: Read & write!`);
-
         btn.innerText = "Đã lưu! GitHub Actions đang cào (~45s)...";
         setTimeout(async () => {
           await loadAllData();
-          btn.disabled = false;
-          btn.innerText = "Lưu lên GitHub & Tự động Cào Dữ Liệu";
+          btn.disabled = false; btn.innerText = "Lưu lên GitHub & Tự động Cào Dữ Liệu";
           closeWatchlistModal();
         }, 45000);
       } catch (e) {
-        alert(e.message);
-        btn.disabled = false;
-        btn.innerText = "Lưu lên GitHub & Tự động Cào Dữ Liệu";
+        alert(e.message); btn.disabled = false; btn.innerText = "Lưu lên GitHub & Tự động Cào Dữ Liệu";
       }
     }
 
-    // ========================================================
-    // 9. GITHUB TRIGGER & SETTINGS
-    // ========================================================
     function openGithubSettingsModal() {
       document.getElementById("ghRepoInput").value = localStorage.getItem("vq_gh_repo") || "";
       document.getElementById("ghTokenInput").value = localStorage.getItem("vq_gh_token") || "";
@@ -1557,10 +1580,8 @@
     function saveGithubSettings() {
       localStorage.setItem("vq_gh_repo", document.getElementById("ghRepoInput").value.trim());
       localStorage.setItem("vq_gh_token", document.getElementById("ghTokenInput").value.trim());
-      closeGithubSettingsModal();
-      alert("Đã lưu cấu hình!");
+      closeGithubSettingsModal(); alert("Đã lưu cấu hình!");
     }
-
     async function triggerGitHubUpdate() {
       const repo = localStorage.getItem("vq_gh_repo"), token = localStorage.getItem("vq_gh_token");
       if (!repo || !token) { openGithubSettingsModal(); return; }
