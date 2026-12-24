@@ -109,44 +109,89 @@
       </div>
     </section>
 
-    <!-- ARENA MODE & HORIZON BAR -->
-    <section class="panel p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">Góc nhìn:</span>
-        <button onclick="setArenaMode('1ticker_Nstrat')" id="mode_1t_Ns" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40 transition">1 Mã &times; Nhiều Chiến lược</button>
-        <button onclick="setArenaMode('Nticker_1strat')" id="mode_Nt_1s" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.03] text-slate-400 border border-white/[0.07] hover:text-white transition">1 Chiến lược &times; Nhiều Mã</button>
-        <button onclick="setArenaMode('Nticker_Nstrat')" id="mode_Nt_Ns" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.03] text-slate-400 border border-white/[0.07] hover:text-white transition">Ma trận Toàn cảnh (N &times; N)</button>
+    <!-- ARENA MODE, HORIZON & QUALITY FILTER BAR (2 CLEAN ROWS) -->
+    <section class="panel p-4 space-y-3">
+      <!-- Row 1: Góc nhìn & Tham số backtest -->
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">Góc nhìn:</span>
+          <button onclick="setArenaMode('1ticker_Nstrat')" id="mode_1t_Ns" class="mode-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40 transition">1 Mã &times; N Chiến lược</button>
+          <button onclick="setArenaMode('Nticker_1strat')" id="mode_Nt_1s" class="mode-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.03] text-slate-400 border border-white/[0.07] hover:text-white transition">1 Chiến lược &times; N Mã</button>
+          <button onclick="setArenaMode('Nticker_Nstrat')" id="mode_Nt_Ns" class="mode-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.03] text-slate-400 border border-white/[0.07] hover:text-white transition">Ma trận Toàn cảnh (N &times; N)</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div id="selectorTickerWrap" class="flex items-center gap-1.5">
+            <span class="text-xs text-slate-400">Mã:</span>
+            <select id="arenaTickerSelect" onchange="renderArena()" class="bg-[#080c14] border border-white/[0.12] rounded-lg px-2.5 py-1.5 text-xs font-bold text-white focus:outline-none max-w-[230px]"></select>
+          </div>
+          <div id="selectorStratWrap" class="hidden flex items-center gap-1.5">
+            <span class="text-xs text-slate-400">Chiến lược:</span>
+            <select id="arenaStratSelect" onchange="renderArena()" class="bg-[#080c14] border border-white/[0.12] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-emerald-300 focus:outline-none max-w-[280px]"></select>
+          </div>
+          <div class="flex items-center gap-1.5 bg-emerald-500/[0.06] border border-emerald-500/25 rounded-lg px-2.5 py-1">
+            <span class="text-[11px] text-emerald-300 font-medium">Chấm WIN:</span>
+            <select id="winHorizonSelect" onchange="setWinHorizon(this.value)" class="bg-[#080c14] border border-white/[0.12] rounded px-1.5 py-0.5 text-xs font-mono-num font-bold text-emerald-300 focus:outline-none">
+              <option value="30">30p</option><option value="60" selected>60p</option><option value="90">90p</option>
+              <option value="120">120p</option><option value="150">150p</option><option value="180">180p</option>
+              <option value="240">240p</option><option value="360">360p</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-1.5 bg-white/[0.03] border border-white/[0.08] rounded-lg px-2.5 py-1">
+            <span class="text-[11px] text-slate-400">Lọc trùng:</span>
+            <select id="cooldownSelect" onchange="setCooldown(this.value)" class="bg-[#080c14] border border-white/[0.12] rounded px-1.5 py-0.5 text-xs font-mono-num text-slate-200 focus:outline-none">
+              <option value="10">10p</option><option value="20">20p</option><option value="30" selected>30p</option>
+              <option value="45">45p</option><option value="60">60p</option><option value="90">90p</option>
+            </select>
+          </div>
+          <button onclick="openStrategyBuilderModal()" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500/20 to-emerald-500/20 hover:from-amber-500/30 hover:to-emerald-500/30 border border-amber-400/40 text-xs text-amber-200 font-semibold transition">
+            + Tạo chiến lược
+          </button>
+          <button onclick="resetDefaultStrategies()" title="Khôi phục 6 chiến lược gốc" class="px-2 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[11px] text-slate-400 hover:text-white transition">Khôi phục CL</button>
+        </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5">
-        <div id="selectorTickerWrap" class="flex items-center gap-1.5">
-          <span class="text-xs text-slate-400">Mã:</span>
-          <select id="arenaTickerSelect" onchange="renderArena()" class="bg-[#080c14] border border-white/[0.12] rounded-lg px-2.5 py-1.5 text-xs font-bold text-white focus:outline-none"></select>
+      <!-- Row 2: BỘ LỌC NHIỄU CHUNG CHO TẤT CẢ GÓC NHÌN -->
+      <div class="pt-3 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5 text-xs">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+            Bộ lọc nhiễu:
+          </span>
+
+          <label class="flex items-center gap-1.5 bg-white/[0.03] border border-white/[0.08] rounded-lg px-2.5 py-1">
+            <span class="text-[11px] text-slate-400">Score &ge;</span>
+            <input id="fltMinScore" type="number" min="0" max="100" step="5" value="0" oninput="onFilterChange()"
+              class="w-12 bg-[#080c14] border border-white/[0.12] rounded px-1.5 py-0.5 text-xs font-mono-num font-bold text-sky-300 text-center focus:outline-none focus:border-sky-400" />
+          </label>
+
+          <label class="flex items-center gap-1.5 bg-white/[0.03] border border-white/[0.08] rounded-lg px-2.5 py-1">
+            <span class="text-[11px] text-slate-400">Winrate &ge;</span>
+            <input id="fltMinWin" type="number" min="0" max="100" step="5" value="0" oninput="onFilterChange()"
+              class="w-12 bg-[#080c14] border border-white/[0.12] rounded px-1.5 py-0.5 text-xs font-mono-num font-bold text-emerald-300 text-center focus:outline-none focus:border-emerald-400" />
+            <span class="text-[11px] text-slate-500">%</span>
+          </label>
+
+          <label class="flex items-center gap-1.5 bg-white/[0.03] border border-white/[0.08] rounded-lg px-2.5 py-1">
+            <span class="text-[11px] text-slate-400">Mẫu chốt &ge;</span>
+            <input id="fltMinSamples" type="number" min="0" max="100" step="1" value="0" oninput="onFilterChange()"
+              class="w-12 bg-[#080c14] border border-white/[0.12] rounded px-1.5 py-0.5 text-xs font-mono-num font-bold text-amber-300 text-center focus:outline-none focus:border-amber-400" />
+          </label>
+
+          <label class="flex items-center gap-1.5 bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] rounded-lg px-2.5 py-1 cursor-pointer select-none">
+            <input id="fltOnlyBuyNow" type="checkbox" onchange="onFilterChange()" class="accent-emerald-400" />
+            <span class="text-[11px] text-emerald-300 font-medium">Chỉ hiện MUA NGAY</span>
+          </label>
+
+          <button onclick="resetArenaFilters()" class="px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-[11px] text-slate-400 hover:text-white transition">
+            Xóa lọc
+          </button>
         </div>
-        <div id="selectorStratWrap" class="hidden flex items-center gap-1.5">
-          <span class="text-xs text-slate-400">Chiến lược:</span>
-          <select id="arenaStratSelect" onchange="renderArena()" class="bg-[#080c14] border border-white/[0.12] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-emerald-300 focus:outline-none"></select>
+
+        <div class="flex items-center gap-3 text-[11px] font-mono-num">
+          <span id="filterSummaryBadge" class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-slate-300">Đang hiện: -</span>
+          <span id="lastUpdatedLabel" class="text-slate-500"></span>
         </div>
-        <div class="flex items-center gap-1.5 bg-emerald-500/[0.06] border border-emerald-500/25 rounded-lg px-2.5 py-1">
-          <span class="text-[11px] text-emerald-300 font-medium">Chấm WIN:</span>
-          <select id="winHorizonSelect" onchange="setWinHorizon(this.value)" class="bg-[#080c14] border border-white/[0.12] rounded px-1.5 py-0.5 text-xs font-mono-num font-bold text-emerald-300 focus:outline-none">
-            <option value="30">30p</option><option value="60" selected>60p</option><option value="90">90p</option>
-            <option value="120">120p</option><option value="150">150p</option><option value="180">180p</option>
-            <option value="240">240p</option><option value="360">360p</option>
-          </select>
-        </div>
-        <div class="flex items-center gap-1.5 bg-white/[0.03] border border-white/[0.08] rounded-lg px-2.5 py-1">
-          <span class="text-[11px] text-slate-400">Lọc trùng:</span>
-          <select id="cooldownSelect" onchange="setCooldown(this.value)" class="bg-[#080c14] border border-white/[0.12] rounded px-1.5 py-0.5 text-xs font-mono-num text-slate-200 focus:outline-none">
-            <option value="10">10p</option><option value="20">20p</option><option value="30" selected>30p</option>
-            <option value="45">45p</option><option value="60">60p</option><option value="90">90p</option>
-          </select>
-        </div>
-        <button onclick="openStrategyBuilderModal()" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500/20 to-emerald-500/20 hover:from-amber-500/30 hover:to-emerald-500/30 border border-amber-400/40 text-xs text-amber-200 font-semibold transition">
-          + Tạo chiến lược
-        </button>
-        <button onclick="resetDefaultStrategies()" title="Khôi phục 6 chiến lược gốc" class="px-2 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[11px] text-slate-400 hover:text-white transition">Khôi phục CL</button>
-        <span id="lastUpdatedLabel" class="text-[11px] font-mono-num text-slate-500"></span>
       </div>
     </section>
 
@@ -157,7 +202,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
             <div>
               <h2 id="arenaTableTitle" class="text-sm font-bold text-white">Bảng Xếp Hạng Chiến Lược</h2>
-              <p class="text-xs text-slate-400 mt-0.5">Bấm <b class="text-sky-300">▸ Xem lệnh</b> để xổ lịch sử (gồm cả lệnh Đang chạy / Mua ngay) • Bấm vào 1 lệnh để soi sáng đường đó bên biểu đồ</p>
+              <p class="text-xs text-slate-400 mt-0.5">Bấm <b class="text-sky-300">▸ Xem lệnh</b> để xổ lịch sử (gồm cả lệnh Đang chạy / Mua ngay) • Bấm vào 1 lệnh để phát sáng đường đó</p>
             </div>
             <span class="text-[11px] font-mono-num px-2.5 py-1 rounded bg-white/[0.04] border border-white/[0.08] text-slate-300">Xếp: <b class="text-emerald-400">Quant Score &darr;</b></span>
           </div>
@@ -183,7 +228,7 @@
         <div id="globalMatrixPanel" class="hidden panel p-5">
           <div class="mb-3">
             <h3 class="text-sm font-bold text-white">Bản đồ Nhiệt Toàn cảnh (Quant Score • Khung <span class="win-hz-lbl">60</span>p)</h3>
-            <p class="text-xs text-slate-400">Chấm xanh nhỏ = Đang chạm vùng mua hôm nay • Bấm vào từng ô để soi</p>
+            <p class="text-xs text-slate-400">Các ô không đạt Bộ lọc nhiễu sẽ được làm mờ • Chấm xanh = Mua ngay • Bấm vào ô để soi</p>
           </div>
           <div class="overflow-x-auto"><table class="w-full text-center border-collapse text-xs font-mono-num" id="heatmapMatrixTable"></table></div>
         </div>
@@ -212,7 +257,6 @@
             </div>
           </div>
 
-          <!-- Highlighted Trade Indicator Strip -->
           <div id="hlStripArena" class="hidden mt-2 px-3 py-1.5 rounded-lg bg-yellow-400/10 border border-yellow-400/40 flex items-center justify-between gap-2 text-xs">
             <span id="hlStripArenaText" class="text-yellow-300 font-mono-num font-semibold">-</span>
             <button onclick="clearTradeHighlight()" class="text-[11px] text-yellow-200 hover:text-white underline">Bỏ chọn</button>
@@ -501,10 +545,9 @@
       mainTab: 'arena', arenaMode: '1ticker_Nstrat',
       selectedTicker: '', selectedStratId: '',
       targetPct: 10, winHorizon: 60, chartHorizon: 60, cooldown: 30,
+      minScore: 0, minWin: 0, minSamples: 0, onlyBuyNow: false,
       inspectedTicker: '', inspectedStratId: '',
-      expandedRowKey: null,
-      highlightedTradeDate: null,
-      alertExpanded: true
+      expandedRowKey: null, highlightedTradeDate: null, alertExpanded: true
     };
 
     let arenaFanObj = null, ddPriceObj = null, ddValObj = null, ddFanObj = null;
@@ -570,8 +613,8 @@
       document.getElementById("tickerCountBadge").innerText = tickers.length;
       if (!tickers.includes(appState.selectedTicker)) appState.selectedTicker = tickers[0];
       if (!tickers.includes(appState.inspectedTicker)) appState.inspectedTicker = tickers[0];
-      appState.selectedStratId = STRATEGIES[0].id;
-      appState.inspectedStratId = STRATEGIES[0].id;
+      if (!STRATEGIES.some(s => s.id === appState.selectedStratId)) appState.selectedStratId = STRATEGIES[0].id;
+      if (!STRATEGIES.some(s => s.id === appState.inspectedStratId)) appState.inspectedStratId = STRATEGIES[0].id;
       initSelectors(); syncHorizonLabels(); renderAlertCenter(); renderArena();
     }
 
@@ -597,7 +640,7 @@
     }
 
     // ========================================================
-    // BACKTEST ENGINE (BAO GỒM CẢ LỆNH ĐANG CHẠY & MUA NGAY HÔM NAY)
+    // BACKTEST ENGINE
     // ========================================================
     function percentileValue(arr, pct) {
       const valid = arr.filter(v => v !== null && !isNaN(v)).sort((a, b) => a - b);
@@ -675,34 +718,23 @@
       const { steps, stepSize } = getChartSteps(chartHz);
       const cp1 = Math.round(chartHz * 0.25), cp2 = Math.round(chartHz * 0.50), cp3 = chartHz;
 
-      const closedTrades = [];
-      const openTrades = [];
+      const closedTrades = [], openTrades = [];
       let lastIdx = -999;
 
-      // Quét toàn bộ lịch sử tới tận ngày hôm nay (hist.length - 1)
       for (let i = 0; i < hist.length; i++) {
         if (checker.checkIndex(i) && (i - lastIdx) >= effCooldown) {
           lastIdx = i;
-          const entry = hist[i].close;
-          const targetPx = entry * (1 + targetPct / 100);
-          const sessionsHeld = (hist.length - 1) - i;
-          const isPending = i >= (hist.length - winHz - 1);
+          const entry = hist[i].close, targetPx = entry * (1 + targetPct / 100);
+          const sessionsHeld = (hist.length - 1) - i, isPending = i >= (hist.length - winHz - 1);
           const maxScan = Math.min(winHz, sessionsHeld);
-
           let peakRet = 0, maxDD = 0, daysToPeak = 0, peakDate = hist[i].date, peakPrice = hist[i].close;
           let targetDate = null, daysToTarget = null;
 
           for (let j = 1; j <= maxScan; j++) {
             const b = hist[i + j];
-            const highRet = ((b.high - entry) / entry) * 100;
-            const lowRet = ((b.low - entry) / entry) * 100;
-            if (targetDate === null && b.high >= targetPx) {
-              targetDate = b.date;
-              daysToTarget = j;
-            }
-            if (highRet > peakRet) {
-              peakRet = highRet; daysToPeak = j; peakDate = b.date; peakPrice = b.high;
-            }
+            const highRet = ((b.high - entry) / entry) * 100, lowRet = ((b.low - entry) / entry) * 100;
+            if (targetDate === null && b.high >= targetPx) { targetDate = b.date; daysToTarget = j; }
+            if (highRet > peakRet) { peakRet = highRet; daysToPeak = j; peakDate = b.date; peakPrice = b.high; }
             if (lowRet < maxDD) maxDD = lowRet;
           }
 
@@ -714,10 +746,8 @@
             idx: i, date: hist[i].date, pbVal: hist[i].pb, peVal: hist[i].pe,
             entry, c1: getAt(cp1), c2: getAt(cp2), c3: getAt(cp3),
             chartPath, peakRet, peakDate, peakPrice, maxDD, daysToPeak,
-            targetDate, daysToTarget, isWin: targetDate !== null,
-            isPending, sessionsHeld, currRet
+            targetDate, daysToTarget, isWin: targetDate !== null, isPending, sessionsHeld, currRet
           };
-
           if (isPending) openTrades.push(tradeObj);
           else closedTrades.push(tradeObj);
         }
@@ -737,20 +767,14 @@
         };
       }
 
-      const wins = closedTrades.filter(t => t.isWin).length;
-      const winRate = (wins / n) * 100;
+      const wins = closedTrades.filter(t => t.isWin).length, winRate = (wins / n) * 100;
       const avgPeak = closedTrades.reduce((a, b) => a + b.peakRet, 0) / n;
       const avgDD = closedTrades.reduce((a, b) => a + b.maxDD, 0) / n;
       const avgDays = Math.round(closedTrades.reduce((a, b) => a + b.daysToPeak, 0) / n);
-      const avgValid = (key) => {
-        const vals = closedTrades.map(t => t[key]).filter(v => v !== null);
-        return vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length) : null;
-      };
+      const avgValid = (key) => { const v = closedTrades.map(t => t[key]).filter(x => x !== null); return v.length ? v.reduce((a,b)=>a+b,0)/v.length : null; };
       const rr = Math.abs(avgDD) > 0.5 ? avgPeak / Math.abs(avgDD) : avgPeak / 1.5;
-      const sWin = (winRate / 100) * 35;
-      const sRR = Math.min(1, rr / 4.0) * 25;
-      const sSpeed = Math.max(0, 1 - (avgDays / (winHz * 1.05))) * 20;
-      const sConf = Math.min(1, n / 6) * 20;
+      const sWin = (winRate / 100) * 35, sRR = Math.min(1, rr / 4.0) * 25;
+      const sSpeed = Math.max(0, 1 - (avgDays / (winHz * 1.05))) * 20, sConf = Math.min(1, n / 6) * 20;
       const score = Number((sWin + sRR + sSpeed + sConf).toFixed(1));
 
       return {
@@ -763,42 +787,54 @@
     }
 
     // ========================================================
-    // TRADE HIGHLIGHTING (BẤM LỆNH -> SÁNG ĐƯỜNG TRÊN BIỂU ĐỒ)
+    // BỘ LỌC NHIỄU CHUNG CHO TẤT CẢ GÓC NHÌN
+    // ========================================================
+    function passesArenaFilter(r) {
+      if (r.score < appState.minScore) return false;
+      if (r.winRate < appState.minWin) return false;
+      if (r.n < appState.minSamples) return false;
+      if (appState.onlyBuyNow && !r.isActiveNow) return false;
+      return true;
+    }
+
+    function onFilterChange() {
+      appState.minScore = parseFloat(document.getElementById("fltMinScore").value) || 0;
+      appState.minWin = parseFloat(document.getElementById("fltMinWin").value) || 0;
+      appState.minSamples = parseInt(document.getElementById("fltMinSamples").value, 10) || 0;
+      appState.onlyBuyNow = document.getElementById("fltOnlyBuyNow").checked;
+      renderArena();
+    }
+
+    function resetArenaFilters() {
+      document.getElementById("fltMinScore").value = 0;
+      document.getElementById("fltMinWin").value = 0;
+      document.getElementById("fltMinSamples").value = 0;
+      document.getElementById("fltOnlyBuyNow").checked = false;
+      onFilterChange();
+    }
+
+    // ========================================================
+    // TRADE HIGHLIGHT & ALERT CENTER
     // ========================================================
     function highlightTrade(e, ticker, stratId, tradeDate) {
       if (e) e.stopPropagation();
       const samePair = appState.inspectedTicker === ticker && appState.inspectedStratId === stratId;
-      if (samePair && appState.highlightedTradeDate === tradeDate) {
-        appState.highlightedTradeDate = null;
-      } else {
-        appState.inspectedTicker = ticker;
-        appState.inspectedStratId = stratId;
-        appState.highlightedTradeDate = tradeDate;
-      }
+      if (samePair && appState.highlightedTradeDate === tradeDate) appState.highlightedTradeDate = null;
+      else { appState.inspectedTicker = ticker; appState.inspectedStratId = stratId; appState.highlightedTradeDate = tradeDate; }
       refreshCurrentView();
     }
+    function clearTradeHighlight() { appState.highlightedTradeDate = null; refreshCurrentView(); }
 
-    function clearTradeHighlight() {
-      appState.highlightedTradeDate = null;
-      refreshCurrentView();
-    }
-
-    // ========================================================
-    // CENTRAL ALERT CENTER
-    // ========================================================
     function renderAlertCenter() {
       const tickers = Object.keys(DATA_STORE);
       document.getElementById("alertRuleCountLbl").innerText = ALERT_RULES.length;
       const triggered = [];
-
       ALERT_RULES.forEach(rule => {
         const strat = STRATEGIES.find(s => s.id === rule.stratId);
         if (!strat) return;
         tickers.forEach(t => {
           const res = evaluatePair(t, strat, rule.targetPct, rule.horizon, appState.chartHorizon);
-          if (res.isActiveNow && res.n >= rule.minSamples && res.winRate >= rule.minWin) {
-            triggered.push({ rule, res, stock: DATA_STORE[t] });
-          }
+          if (res.isActiveNow && res.n >= rule.minSamples && res.winRate >= rule.minWin) triggered.push({ rule, res, stock: DATA_STORE[t] });
         });
       });
 
@@ -809,14 +845,8 @@
         : "px-2 py-0.5 rounded-full text-[10px] font-mono-num font-bold bg-white/[0.06] text-slate-400 border border-white/[0.1]";
 
       const grid = document.getElementById("alertSignalsGrid");
-      if (!ALERT_RULES.length) {
-        grid.innerHTML = `<div class="col-span-full text-xs text-slate-400 py-2">Chưa có bộ cảnh báo nào. Bấm <b>+ Cài đặt Cảnh báo</b> để tạo điều kiện tự động quét!</div>`;
-        return;
-      }
-      if (!triggered.length) {
-        grid.innerHTML = `<div class="col-span-full text-xs text-slate-400 py-2 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-slate-500"></span>Hôm nay chưa có mã nào vừa đạt tỷ lệ WIN quá khứ vừa chạm điểm mua theo ${ALERT_RULES.length} bộ cảnh báo đã cài.</div>`;
-        return;
-      }
+      if (!ALERT_RULES.length) { grid.innerHTML = `<div class="col-span-full text-xs text-slate-400 py-2">Chưa có bộ cảnh báo nào. Bấm <b>+ Cài đặt Cảnh báo</b> để tạo!</div>`; return; }
+      if (!triggered.length) { grid.innerHTML = `<div class="col-span-full text-xs text-slate-400 py-2 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-slate-500"></span>Hôm nay chưa có mã nào vừa đạt tỷ lệ WIN quá khứ vừa chạm điểm mua theo ${ALERT_RULES.length} bộ cảnh báo đã cài.</div>`; return; }
 
       grid.innerHTML = triggered.map(({ rule, res, stock }) => `
         <div class="bg-[#09121e] border border-emerald-500/40 rounded-xl p-3.5 flex flex-col justify-between gap-2.5 shadow-lg shadow-emerald-500/5">
@@ -830,17 +860,14 @@
               <div class="text-[11px] text-amber-300 font-medium mt-1">${res.stratName}</div>
             </div>
             <button onclick="jumpFromAlert('${res.ticker}','${res.stratId}', ${rule.targetPct}, ${rule.horizon})"
-              class="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 transition">
-              Soi ngay &rarr;
-            </button>
+              class="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 transition">Soi ngay &rarr;</button>
           </div>
           <div class="flex items-center justify-between text-[11px] font-mono-num pt-2 border-t border-white/[0.06] text-slate-300">
             <span>WIN: <b class="text-emerald-400">${res.winRate.toFixed(0)}%</b> (${Math.round(res.winRate/100*res.n)}/${res.n})</span>
             <span>Target: <b class="text-sky-300">+${rule.targetPct}%</b>/${rule.horizon}p</span>
             <span>Đỉnh TB: <b class="text-amber-300">+${res.avgPeak.toFixed(1)}%</b></span>
           </div>
-        </div>
-      `).join("");
+        </div>`).join("");
     }
 
     function toggleAlertCenterExpand() {
@@ -880,12 +907,9 @@
     }
     function addAlertRule() {
       ALERT_RULES.push({
-        id: "AL" + Date.now(),
-        stratId: document.getElementById("alStratSelect").value,
-        minWin: parseFloat(document.getElementById("alMinWin").value) || 60,
-        targetPct: parseFloat(document.getElementById("alTarget").value) || 10,
-        horizon: parseInt(document.getElementById("alHorizon").value, 10) || 60,
-        minSamples: parseInt(document.getElementById("alMinSamples").value, 10) || 3
+        id: "AL" + Date.now(), stratId: document.getElementById("alStratSelect").value,
+        minWin: parseFloat(document.getElementById("alMinWin").value) || 60, targetPct: parseFloat(document.getElementById("alTarget").value) || 10,
+        horizon: parseInt(document.getElementById("alHorizon").value, 10) || 60, minSamples: parseInt(document.getElementById("alMinSamples").value, 10) || 3
       });
       persistAlerts(); renderAlertRulesModalList(); renderAlertCenter();
     }
@@ -896,7 +920,7 @@
     }
 
     // ========================================================
-    // CONTROLS, ARENA TABLE & ACCORDION
+    // CONTROLS, LEADERBOARD & ACCORDION
     // ========================================================
     function initSelectors() {
       const tickers = Object.keys(DATA_STORE);
@@ -930,9 +954,9 @@
 
     function setArenaMode(mode) {
       appState.arenaMode = mode; appState.expandedRowKey = null; appState.highlightedTradeDate = null;
-      document.querySelectorAll(".mode-btn").forEach(b => b.className = "mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.03] text-slate-400 border border-white/[0.07] hover:text-white transition");
+      document.querySelectorAll(".mode-btn").forEach(b => b.className = "mode-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.03] text-slate-400 border border-white/[0.07] hover:text-white transition");
       const idMap = { '1ticker_Nstrat': 'mode_1t_Ns', 'Nticker_1strat': 'mode_Nt_1s', 'Nticker_Nstrat': 'mode_Nt_Ns' };
-      document.getElementById(idMap[mode]).className = "mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40 transition";
+      document.getElementById(idMap[mode]).className = "mode-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40 transition";
       document.getElementById("selectorTickerWrap").classList.toggle("hidden", mode !== '1ticker_Nstrat');
       document.getElementById("selectorStratWrap").classList.toggle("hidden", mode !== 'Nticker_1strat');
       document.getElementById("globalMatrixPanel").classList.toggle("hidden", mode !== 'Nticker_Nstrat');
@@ -973,119 +997,137 @@
       appState.selectedTicker = document.getElementById("arenaTickerSelect").value;
       appState.selectedStratId = document.getElementById("arenaStratSelect").value;
       const tickers = Object.keys(DATA_STORE);
-      let rows = [];
+      let allRows = [];
 
       if (appState.arenaMode === '1ticker_Nstrat') {
         document.getElementById("arenaTableTitle").innerText = `So sánh ${STRATEGIES.length} Chiến lược trên mã ${appState.selectedTicker}`;
         document.getElementById("colEntityHeader").innerText = "Chiến lược";
-        rows = STRATEGIES.map(s => evaluatePair(appState.selectedTicker, s.id, appState.targetPct, appState.winHorizon, appState.chartHorizon));
+        allRows = STRATEGIES.map(s => evaluatePair(appState.selectedTicker, s.id, appState.targetPct, appState.winHorizon, appState.chartHorizon));
       } else if (appState.arenaMode === 'Nticker_1strat') {
         const st = STRATEGIES.find(s => s.id === appState.selectedStratId) || STRATEGIES[0];
         document.getElementById("arenaTableTitle").innerText = `So sánh ${tickers.length} Mã với chiến lược: ${st.name}`;
         document.getElementById("colEntityHeader").innerText = "Mã cổ phiếu";
-        rows = tickers.map(t => evaluatePair(t, st.id, appState.targetPct, appState.winHorizon, appState.chartHorizon));
+        allRows = tickers.map(t => evaluatePair(t, st.id, appState.targetPct, appState.winHorizon, appState.chartHorizon));
       } else {
-        document.getElementById("arenaTableTitle").innerText = `Top 12 Cặp (Mã × Chiến lược) Điểm Cao Nhất`;
+        document.getElementById("arenaTableTitle").innerText = `Top 15 Cặp (Mã × Chiến lược) Đạt Bộ Lọc`;
         document.getElementById("colEntityHeader").innerText = "Mã • Chiến lược";
-        tickers.forEach(t => STRATEGIES.forEach(s => rows.push(evaluatePair(t, s.id, appState.targetPct, appState.winHorizon, appState.chartHorizon))));
+        tickers.forEach(t => STRATEGIES.forEach(s => allRows.push(evaluatePair(t, s.id, appState.targetPct, appState.winHorizon, appState.chartHorizon))));
       }
 
-      rows.sort((a, b) => b.score - a.score);
-      const displayRows = appState.arenaMode === 'Nticker_Nstrat' ? rows.slice(0, 12) : rows;
-      if (!displayRows.find(r => r.ticker === appState.inspectedTicker && r.stratId === appState.inspectedStratId) && displayRows.length) {
+      const filteredRows = allRows.filter(passesArenaFilter);
+      filteredRows.sort((a, b) => b.score - a.score);
+
+      const displayRows = appState.arenaMode === 'Nticker_Nstrat' ? filteredRows.slice(0, 15) : filteredRows;
+      document.getElementById("filterSummaryBadge").innerText = `Đang hiện: ${filteredRows.length}/${allRows.length} kết quả`;
+
+      if (displayRows.length && !displayRows.find(r => r.ticker === appState.inspectedTicker && r.stratId === appState.inspectedStratId)) {
         appState.inspectedTicker = displayRows[0].ticker; appState.inspectedStratId = displayRows[0].stratId; appState.highlightedTradeDate = null;
       }
 
-      document.getElementById("arenaTableBody").innerHTML = displayRows.map((r, idx) => {
-        const rowKey = `${r.ticker}_${r.stratId}`;
-        const isSel = r.ticker === appState.inspectedTicker && r.stratId === appState.inspectedStratId;
-        const isExp = appState.expandedRowKey === rowKey;
-        const delBtn = `<button onclick="deleteStrategy(event,'${r.stratId}')" title="Xóa chiến lược" class="ml-2 px-1.5 py-0.5 rounded bg-white/[0.04] hover:bg-rose-500/20 text-slate-500 hover:text-rose-300 text-[10px]">🗑</button>`;
-        const cdBadge = r.strat.cooldown ? `<span class="ml-1 text-[9px] px-1 py-0.5 rounded bg-amber-500/10 text-amber-300 font-mono-num">CD:${r.strat.cooldown}p</span>` : '';
-        const label = appState.arenaMode === '1ticker_Nstrat' ? `<span>${r.stratName}${cdBadge}</span>${delBtn}`
-          : appState.arenaMode === 'Nticker_1strat' ? `<b class="text-white">${r.ticker}</b> <span class="text-slate-400 font-sans font-normal">(${DATA_STORE[r.ticker].sector})</span>`
-          : `<b class="text-white">${r.ticker}</b> • <span class="text-slate-300 font-sans font-normal">${r.stratName}</span>`;
-        const scoreCls = r.score >= 75 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : r.score >= 55 ? 'bg-sky-500/15 text-sky-300 border-sky-500/30' : 'bg-white/[0.05] text-slate-400 border-white/[0.1]';
+      const tbody = document.getElementById("arenaTableBody");
+      if (!displayRows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400 font-sans">Không có mã/chiến lược nào thỏa mãn Bộ lọc hiện tại (Score &ge; ${appState.minScore}, Win &ge; ${appState.minWin}%, Mẫu &ge; ${appState.minSamples}). Hãy giảm ngưỡng lọc hoặc bấm <b>Xóa lọc</b>.</td></tr>`;
+      } else {
+        tbody.innerHTML = displayRows.map((r, idx) => {
+          const rowKey = `${r.ticker}_${r.stratId}`;
+          const isSel = r.ticker === appState.inspectedTicker && r.stratId === appState.inspectedStratId;
+          const isExp = appState.expandedRowKey === rowKey;
+          const delBtn = `<button onclick="deleteStrategy(event,'${r.stratId}')" title="Xóa chiến lược" class="ml-2 px-1.5 py-0.5 rounded bg-white/[0.04] hover:bg-rose-500/20 text-slate-500 hover:text-rose-300 text-[10px]">🗑</button>`;
+          const cdBadge = r.strat.cooldown ? `<span class="ml-1 text-[9px] px-1 py-0.5 rounded bg-amber-500/10 text-amber-300 font-mono-num">CD:${r.strat.cooldown}p</span>` : '';
+          const label = appState.arenaMode === '1ticker_Nstrat' ? `<span>${r.stratName}${cdBadge}</span>${delBtn}`
+            : appState.arenaMode === 'Nticker_1strat' ? `<b class="text-white">${r.ticker}</b> <span class="text-slate-400 font-sans font-normal">(${DATA_STORE[r.ticker].sector})</span>`
+            : `<b class="text-white">${r.ticker}</b> • <span class="text-slate-300 font-sans font-normal">${r.stratName}</span>`;
+          const scoreCls = r.score >= 75 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : r.score >= 55 ? 'bg-sky-500/15 text-sky-300 border-sky-500/30' : 'bg-white/[0.05] text-slate-400 border-white/[0.1]';
 
-        let accordionHtml = '';
-        if (isExp) {
-          const curStock = DATA_STORE[r.ticker].current;
-          const activeBanner = r.isActiveNow
-            ? `<div class="mb-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-mono-num text-emerald-300 flex flex-wrap justify-between gap-2">
-                <span>🟢 <b>HÔM NAY (${curStock.date}) ĐANG THỎA MÃN ĐIỀU KIỆN MUA:</b> Giá ${curStock.close.toLocaleString('vi-VN')} đ • P/B: ${curStock.pb ?? '-'} • P/E: ${curStock.pe ?? '-'}</span>
-              </div>` : '';
+          let accordionHtml = '';
+          if (isExp) {
+            const curStock = DATA_STORE[r.ticker].current;
+            const activeBanner = r.isActiveNow
+              ? `<div class="mb-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-mono-num text-emerald-300">
+                  🟢 <b>HÔM NAY (${curStock.date}) ĐANG THỎA MÃN ĐIỀU KIỆN MUA:</b> Giá ${curStock.close.toLocaleString('vi-VN')} đ • P/B: ${curStock.pb ?? '-'} • P/E: ${curStock.pe ?? '-'}
+                </div>` : '';
 
-          const tradeRows = r.allTrades.length ? r.allTrades.slice().reverse().map(tr => {
-            const isHL = isSel && appState.highlightedTradeDate === tr.date;
-            const targetCell = tr.targetDate
-              ? `<span class="text-emerald-400 font-bold">${tr.targetDate}</span> <span class="text-slate-500">(${tr.daysToTarget}p)</span>`
-              : (tr.isPending ? `<span class="text-amber-300">Tạm ${tr.currRet >= 0 ? '+' : ''}${tr.currRet}% (${tr.sessionsHeld}p)</span>` : '<span class="text-slate-500">Chưa đạt</span>');
+            const tradeRows = r.allTrades.length ? r.allTrades.slice().reverse().map(tr => {
+              const isHL = isSel && appState.highlightedTradeDate === tr.date;
+              const targetCell = tr.targetDate
+                ? `<span class="text-emerald-400 font-bold">${tr.targetDate}</span> <span class="text-slate-500">(${tr.daysToTarget}p)</span>`
+                : (tr.isPending ? `<span class="text-amber-300">Tạm ${tr.currRet >= 0 ? '+' : ''}${tr.currRet}% (${tr.sessionsHeld}p)</span>` : '<span class="text-slate-500">Chưa đạt</span>');
 
-            return `
-              <tr onclick="highlightTrade(event, '${r.ticker}', '${r.stratId}', '${tr.date}')"
-                  class="cursor-pointer border-b border-white/[0.04] transition ${isHL ? 'bg-yellow-400/20 ring-1 ring-inset ring-yellow-400/60' : (tr.isPending ? 'bg-emerald-500/[0.05] hover:bg-emerald-500/[0.12]' : 'hover:bg-white/[0.05]')}">
-                <td class="py-1.5 px-2 ${isHL ? 'text-yellow-300 font-bold' : 'text-slate-300'}">${isHL ? '★ ' : ''}${tr.date}</td>
-                <td class="py-1.5 px-2 text-white">${tr.entry.toLocaleString('vi-VN')}</td>
-                <td class="py-1.5 px-2 text-amber-300">${tr.pbVal ?? '-'} / ${tr.peVal ?? '-'}</td>
-                <td class="py-1.5 px-2">${targetCell}</td>
-                <td class="py-1.5 px-2 text-sky-300">+${tr.peakRet.toFixed(1)}% <span class="text-slate-500">(${tr.peakDate})</span></td>
-                <td class="py-1.5 px-2 text-rose-400">${tr.maxDD.toFixed(1)}%</td>
-                <td class="py-1.5 px-2 text-right">${formatTradeStatusBadge(tr)}</td>
+              return `
+                <tr onclick="highlightTrade(event, '${r.ticker}', '${r.stratId}', '${tr.date}')"
+                    class="cursor-pointer border-b border-white/[0.04] transition ${isHL ? 'bg-yellow-400/20 ring-1 ring-inset ring-yellow-400/60' : (tr.isPending ? 'bg-emerald-500/[0.05] hover:bg-emerald-500/[0.12]' : 'hover:bg-white/[0.05]')}">
+                  <td class="py-2 px-2 ${isHL ? 'text-yellow-300 font-bold' : 'text-slate-300'}">${isHL ? '★ ' : ''}${tr.date}</td>
+                  <td class="py-2 px-2 text-white">${tr.entry.toLocaleString('vi-VN')}</td>
+                  <td class="py-2 px-2 text-amber-300">${tr.pbVal ?? '-'} / ${tr.peVal ?? '-'}</td>
+                  <td class="py-2 px-2">${targetCell}</td>
+                  <td class="py-2 px-2 text-sky-300">+${tr.peakRet.toFixed(1)}% <span class="text-slate-500">(${tr.peakDate})</span></td>
+                  <td class="py-2 px-2 text-rose-400">${tr.maxDD.toFixed(1)}%</td>
+                  <td class="py-2 px-2 text-right">${formatTradeStatusBadge(tr)}</td>
+                </tr>`;
+            }).join("") : `<tr><td colspan="7" class="py-3 text-center text-slate-500">Không có lệnh nào.</td></tr>`;
+
+            accordionHtml = `
+              <tr class="bg-[#070b13]">
+                <td colspan="8" class="p-3 border-b border-emerald-500/20">
+                  ${activeBanner}
+                  <div class="text-[11px] font-sans font-semibold text-sky-300 mb-2">Tổng ${r.allTrades.length} lệnh (${r.n} đã chốt + ${r.openCount} đang chạy/hôm nay) — Bấm vào 1 lệnh để phát sáng đường đó:</div>
+                  <div class="max-h-60 overflow-y-auto rounded-lg border border-white/[0.08] bg-[#090e18]">
+                    <table class="w-full text-left text-[11px] font-mono-num">
+                      <thead class="bg-[#0f172a] text-[10px] text-slate-300 uppercase sticky top-0 z-10 border-b border-white/[0.08]">
+                        <tr><th class="py-2 px-2">Ngày vào</th><th class="py-2 px-2">Giá vào</th><th class="py-2 px-2">P/B / P/E</th><th class="py-2 px-2">Đạt Target (+${appState.targetPct}%) / Đang chạy</th><th class="py-2 px-2">Đỉnh (Ngày)</th><th class="py-2 px-2">Max DD</th><th class="py-2 px-2 text-right">Trạng thái</th></tr>
+                      </thead>
+                      <tbody>${tradeRows}</tbody>
+                    </table>
+                  </div>
+                </td>
               </tr>`;
-          }).join("") : `<tr><td colspan="7" class="py-3 text-center text-slate-500">Không có lệnh nào.</td></tr>`;
+          }
 
-          accordionHtml = `
-            <tr class="bg-[#070b13]">
-              <td colspan="8" class="p-3 border-b border-emerald-500/20">
-                ${activeBanner}
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-[11px] font-sans font-semibold text-sky-300">Tổng ${r.allTrades.length} lệnh (${r.n} đã chốt + ${r.openCount} đang chạy/hôm nay) — Bấm vào 1 lệnh để phát sáng đường đó:</span>
-                </div>
-                <div class="max-h-60 overflow-y-auto rounded-lg border border-white/[0.06] bg-[#090e18]">
-                  <table class="w-full text-left text-[11px] font-mono-num">
-                    <thead class="bg-white/[0.03] text-[10px] text-slate-400 uppercase sticky top-0">
-                      <tr><th class="py-1.5 px-2">Ngày vào</th><th class="py-1.5 px-2">Giá vào</th><th class="py-1.5 px-2">P/B / P/E</th><th class="py-1.5 px-2">Đạt Target (+${appState.targetPct}%) / Đang chạy</th><th class="py-1.5 px-2">Đỉnh (Ngày)</th><th class="py-1.5 px-2">Max DD</th><th class="py-1.5 px-2 text-right">Trạng thái</th></tr>
-                    </thead>
-                    <tbody>${tradeRows}</tbody>
-                  </table>
-                </div>
-              </td>
-            </tr>`;
-        }
-
-        const countBtnText = r.openCount > 0 ? `${r.n} <span class="text-emerald-300">+${r.openCount} mở</span>` : `${r.n} lệnh`;
-        return `
-          <tr onclick="inspectPair('${r.ticker}','${r.stratId}')" class="cursor-pointer transition ${isSel ? 'bg-emerald-500/10 ring-1 ring-inset ring-emerald-500/40' : 'hover:bg-white/[0.04]'}">
-            <td class="py-3 px-2 font-bold ${idx === 0 ? 'text-amber-300' : 'text-slate-400'}">#${idx + 1}</td>
-            <td class="py-3 px-2 font-sans text-slate-200 flex items-center justify-between gap-1">${label}</td>
-            <td class="py-3 px-2"><span class="px-2 py-0.5 rounded border font-bold ${scoreCls}">${r.score.toFixed(1)}</span></td>
-            <td class="py-3 px-2 ${r.winRate >= 70 ? 'text-emerald-400 font-bold' : 'text-slate-300'}">${r.n ? r.winRate.toFixed(0) + '%' : '-'}</td>
-            <td class="py-3 px-2 text-emerald-400">${r.n ? '+' + r.avgPeak.toFixed(1) + '% <span class="text-slate-500">(' + r.avgDays + 'p)</span>' : '-'}</td>
-            <td class="py-3 px-2 text-rose-400">${r.n ? r.avgDD.toFixed(1) + '%' : '-'}</td>
-            <td class="py-3 px-2"><button onclick="toggleRowExpand(event, '${rowKey}')" class="px-2 py-0.5 rounded bg-white/[0.06] hover:bg-sky-500/20 text-sky-300 text-[11px] font-semibold transition">${isExp ? '▾' : '▸'} ${countBtnText}</button></td>
-            <td class="py-3 px-2 text-right">${r.isActiveNow ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold">MUA NGAY</span>' : '<span class="text-[10px] text-slate-500">Chờ</span>'}</td>
-          </tr>${accordionHtml}`;
-      }).join("");
+          const countBtnText = r.openCount > 0 ? `${r.n} <span class="text-emerald-300">+${r.openCount} mở</span>` : `${r.n} lệnh`;
+          return `
+            <tr onclick="inspectPair('${r.ticker}','${r.stratId}')" class="cursor-pointer transition ${isSel ? 'bg-emerald-500/10 ring-1 ring-inset ring-emerald-500/40' : 'hover:bg-white/[0.04]'}">
+              <td class="py-3 px-2 font-bold ${idx === 0 ? 'text-amber-300' : 'text-slate-400'}">#${idx + 1}</td>
+              <td class="py-3 px-2 font-sans text-slate-200 flex items-center justify-between gap-1">${label}</td>
+              <td class="py-3 px-2"><span class="px-2 py-0.5 rounded border font-bold ${scoreCls}">${r.score.toFixed(1)}</span></td>
+              <td class="py-3 px-2 ${r.winRate >= 70 ? 'text-emerald-400 font-bold' : 'text-slate-300'}">${r.n ? r.winRate.toFixed(0) + '%' : '-'}</td>
+              <td class="py-3 px-2 text-emerald-400">${r.n ? '+' + r.avgPeak.toFixed(1) + '% <span class="text-slate-500">(' + r.avgDays + 'p)</span>' : '-'}</td>
+              <td class="py-3 px-2 text-rose-400">${r.n ? r.avgDD.toFixed(1) + '%' : '-'}</td>
+              <td class="py-3 px-2"><button onclick="toggleRowExpand(event, '${rowKey}')" class="px-2 py-0.5 rounded bg-white/[0.06] hover:bg-sky-500/20 text-sky-300 text-[11px] font-semibold transition">${isExp ? '▾' : '▸'} ${countBtnText}</button></td>
+              <td class="py-3 px-2 text-right">${r.isActiveNow ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold">MUA NGAY</span>' : '<span class="text-[10px] text-slate-500">Chờ</span>'}</td>
+            </tr>${accordionHtml}`;
+        }).join("");
+      }
 
       if (appState.arenaMode === 'Nticker_Nstrat') renderGlobalHeatmap();
       const curRank = displayRows.findIndex(r => r.ticker === appState.inspectedTicker && r.stratId === appState.inspectedStratId) + 1;
-      renderInspector(appState.inspectedTicker, appState.inspectedStratId, curRank || 1);
+      renderInspector(appState.inspectedTicker, appState.inspectedStratId, curRank);
     }
 
     function renderGlobalHeatmap() {
       const tickers = Object.keys(DATA_STORE);
       let html = `<thead><tr class="border-b border-white/[0.08] text-[10px] text-slate-400 uppercase"><th class="py-2 px-2 text-left">Mã</th>`
         + STRATEGIES.map(s => `<th class="py-2 px-2" title="${s.name}">${s.id}</th>`).join("") + `</tr></thead><tbody class="divide-y divide-white/[0.04]">`;
+
+      let visibleStockCount = 0;
       tickers.forEach(t => {
+        const evals = STRATEGIES.map(s => evaluatePair(t, s.id, appState.targetPct, appState.winHorizon, appState.chartHorizon));
+        const hasAnyPass = evals.some(passesArenaFilter);
+        if (!hasAnyPass) return; // Ẩn hẳn mã nhiễu không có ô nào đạt lọc
+        visibleStockCount++;
+
         html += `<tr><td class="py-2 px-2 text-left font-bold text-white">${t}</td>`;
-        STRATEGIES.forEach(s => {
-          const r = evaluatePair(t, s.id, appState.targetPct, appState.winHorizon, appState.chartHorizon);
-          const bg = r.score >= 75 ? 'bg-emerald-500/25 text-emerald-200' : r.score >= 60 ? 'bg-sky-500/20 text-sky-200' : r.score >= 40 ? 'bg-amber-500/10 text-amber-200' : 'bg-white/[0.02] text-slate-500';
-          const ring = (t === appState.inspectedTicker && s.id === appState.inspectedStratId) ? 'ring-2 ring-white' : '';
-          html += `<td onclick="inspectPair('${t}','${s.id}')" class="py-1.5 px-1 cursor-pointer"><div class="py-1.5 rounded ${bg} ${ring} hover:brightness-125 transition font-bold">${r.n ? r.score.toFixed(0) : '-'} ${r.isActiveNow ? '<span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-300 ml-0.5"></span>' : ''}</div></td>`;
+        evals.forEach(r => {
+          const pass = passesArenaFilter(r);
+          const bg = !pass ? 'bg-white/[0.01] text-slate-700 opacity-40'
+            : (r.score >= 75 ? 'bg-emerald-500/25 text-emerald-200' : r.score >= 60 ? 'bg-sky-500/20 text-sky-200' : r.score >= 40 ? 'bg-amber-500/10 text-amber-200' : 'bg-white/[0.03] text-slate-400');
+          const ring = (t === appState.inspectedTicker && r.stratId === appState.inspectedStratId) ? 'ring-2 ring-white' : '';
+          html += `<td onclick="inspectPair('${t}','${r.stratId}')" class="py-1.5 px-1 cursor-pointer"><div class="py-1.5 rounded ${bg} ${ring} hover:brightness-125 transition font-bold">${(pass && r.n) ? r.score.toFixed(0) : '-'} ${(pass && r.isActiveNow) ? '<span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-300 ml-0.5"></span>' : ''}</div></td>`;
         });
         html += `</tr>`;
       });
+      if (visibleStockCount === 0) {
+        html += `<tr><td colspan="${STRATEGIES.length + 1}" class="py-6 text-slate-500 font-sans">Không có mã nào đạt bộ lọc hiện tại.</td></tr>`;
+      }
       document.getElementById("heatmapMatrixTable").innerHTML = html + `</tbody>`;
     }
 
@@ -1098,7 +1140,7 @@
     function renderInspector(ticker, stratId, rank) {
       const r = evaluatePair(ticker, stratId, appState.targetPct, appState.winHorizon, appState.chartHorizon);
       const stock = DATA_STORE[ticker];
-      document.getElementById("inspBadge").innerText = rank ? `RANK #${rank}` : 'ĐANG SOI';
+      document.getElementById("inspBadge").innerText = rank > 0 ? `RANK #${rank}` : 'ĐANG SOI';
       document.getElementById("inspTitle").innerText = `${r.ticker} • ${r.stratName}`;
       const noteDiff = appState.winHorizon > appState.chartHorizon ? ` • WIN (${appState.winHorizon}p) > biểu đồ (T+${appState.chartHorizon})` : '';
       document.getElementById("inspSub").innerText = `${r.n} chốt + ${r.openCount} đang chạy (CD: ${r.effCooldown}p) • Chấm ${appState.winHorizon}p${noteDiff}`;
@@ -1171,8 +1213,7 @@
           : (t.isWin ? `rgba(16, 185, 129, ${dimFactor})` : `rgba(244, 63, 94, ${dimFactor})`);
 
         return {
-          label: t.date,
-          data: t.chartPath,
+          label: t.date, data: t.chartPath,
           borderColor: isHL ? '#facc15' : baseColor,
           backgroundColor: isHL ? '#facc15' : baseColor,
           borderWidth: isHL ? 3.5 : (t.isPending && !hasHL ? 2 : 1.4),
@@ -1180,8 +1221,7 @@
           pointRadius: isHL ? 4 : (t.sessionsHeld === 0 ? 5 : 0),
           pointBackgroundColor: isHL ? '#facc15' : '#38bdf8',
           order: isHL ? 0 : (t.isPending ? 3 : 10),
-          spanGaps: false,
-          tension: 0.35
+          spanGaps: false, tension: 0.35
         };
       });
 
@@ -1196,8 +1236,7 @@
           backgroundColor: '#ffffff',
           borderWidth: hasHL ? 2 : 3,
           pointRadius: (ctx) => (!hasHL && (ctx.dataIndex === 0 || ctx.dataIndex === steps.length - 1 || ctx.dataIndex % 2 === 0) ? 3.5 : 0),
-          pointBackgroundColor: '#ffffff',
-          order: 2, spanGaps: false, tension: 0.35
+          pointBackgroundColor: '#ffffff', order: 2, spanGaps: false, tension: 0.35
         });
       }
 
@@ -1233,13 +1272,9 @@
             const hlLabel = `★ ${hlTr.date} (${hlTr.isPending ? 'Đang chạy' : 'Đỉnh +' + hlTr.peakRet.toFixed(1) + '%'})`;
             ctx.font = '700 11px JetBrains Mono';
             const w = ctx.measureText(hlLabel).width + 14;
-            ctx.fillStyle = 'rgba(250, 204, 21, 0.16)';
-            ctx.strokeStyle = 'rgba(250, 204, 21, 0.65)';
-            ctx.setLineDash([]);
-            ctx.fillRect(right - w - 6, top + 6, w, 22);
-            ctx.strokeRect(right - w - 6, top + 6, w, 22);
-            ctx.fillStyle = '#fde047';
-            ctx.fillText(hlLabel, right - w + 1, top + 21);
+            ctx.fillStyle = 'rgba(250, 204, 21, 0.16)'; ctx.strokeStyle = 'rgba(250, 204, 21, 0.65)'; ctx.setLineDash([]);
+            ctx.fillRect(right - w - 6, top + 6, w, 22); ctx.strokeRect(right - w - 6, top + 6, w, 22);
+            ctx.fillStyle = '#fde047'; ctx.fillText(hlLabel, right - w + 1, top + 21);
           }
           ctx.restore();
         }
@@ -1258,7 +1293,7 @@
     }
 
     // ========================================================
-    // VIEW 2: DEEP DIVE + SMA + HIGHLIGHTED DOT
+    // VIEW 2: DEEP DIVE + SMA
     // ========================================================
     function switchMainTab(tab) {
       appState.mainTab = tab;
