@@ -1,11 +1,8 @@
 {
-  "updated_at": "2026-12-28 19:26:39",
+  "updated_at": "2026-12-29 03:00:42",
   "years_history": 5,
   "total_tickers": 109,
-  "adjusted_events": [
-    "GEE: Phát hiện chia/điều chỉnh giá ngày 2026-11-23 (Cũ: 60,400 -> Mới: 59,917). Đã đồng bộ lại 5 năm!",
-    "SHB: Phát hiện chia/điều chỉnh giá ngày 2026-11-23 (Cũ: 10,500 -> Mới: 9,873). Đã đồng bộ lại 5 năm!"
-  ],
+  "adjusted_events": [],
   "tickers": [
     {
       "ticker": "ACB",
@@ -15,16 +12,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "open": 18550,
-        "high": 18850,
-        "low": 18450,
-        "close": 18550,
-        "volume": 3603400,
-        "pb": null,
-        "pe": null,
+        "high": 18550,
+        "low": 18300,
+        "close": 18450,
+        "volume": 609900,
+        "pb": 1.34,
+        "pe": 8.15,
         "ratios": {
-          "bvps": 17920.0
+          "pe": 6.69,
+          "pb": 1.04,
+          "ps": 2.98,
+          "roe": 16.23,
+          "roa": 1.52,
+          "eps": 2264.0,
+          "bvps": 17920.0,
+          "ev_ebitda": 0.0,
+          "market_cap": 107672027302350.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -36,16 +42,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 16450,
-        "high": 16700,
+        "date": "2026-12-29",
+        "open": 15900,
+        "high": 15900,
         "low": 15650,
-        "close": 15650,
-        "volume": 859400,
-        "pb": null,
-        "pe": null,
+        "close": 15700,
+        "volume": 101200,
+        "pb": 1.34,
+        "pe": 4.71,
         "ratios": {
-          "bvps": 15261.0
+          "pe": 5.28,
+          "pb": 1.03,
+          "ps": 0.52,
+          "roe": 20.79,
+          "roa": 12.57,
+          "eps": 3333.0,
+          "bvps": 15261.0,
+          "ev_ebitda": 5.65,
+          "market_cap": 4166902487500.0,
+          "div_yield": 0.03
         }
       }
     },
@@ -57,16 +72,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 30250,
-        "high": 30250,
-        "low": 29900,
-        "close": 29900,
-        "volume": 1245300,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 29800,
+        "high": 29850,
+        "low": 29650,
+        "close": 29700,
+        "volume": 259900,
+        "pb": 2.55,
+        "pe": 54.28,
         "ratios": {
-          "bvps": 12119.0
+          "pe": 119.24,
+          "pb": 2.43,
+          "ps": 1.68,
+          "roe": 2.16,
+          "roa": 0.73,
+          "eps": 547.0,
+          "bvps": 12119.0,
+          "ev_ebitda": 16.61,
+          "market_cap": 12327859879400.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -78,16 +102,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 27450,
-        "high": 27500,
-        "low": 25850,
-        "close": 26600,
-        "volume": 658800,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 25750,
+        "high": 26350,
+        "low": 25700,
+        "close": 26350,
+        "volume": 123500,
+        "pb": 2.23,
+        "pe": 14.28,
         "ratios": {
-          "bvps": 21640.0
+          "pe": 13.15,
+          "pb": 1.23,
+          "ps": 6.94,
+          "roe": 9.43,
+          "roa": 3.37,
+          "eps": 1845.0,
+          "bvps": 21640.0,
+          "ev_ebitda": 46.32,
+          "market_cap": 27531000000000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -99,16 +132,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 23200,
-        "high": 23400,
-        "low": 22000,
-        "close": 22100,
-        "volume": 6060900,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 21900,
+        "high": 22400,
+        "low": 21900,
+        "close": 22350,
+        "volume": 853900,
+        "pb": 1.58,
+        "pe": 9.16,
         "ratios": {
-          "bvps": 21488.0
+          "pe": 5.78,
+          "pb": 0.87,
+          "ps": 2.08,
+          "roe": 18.09,
+          "roa": 1.01,
+          "eps": 2440.0,
+          "bvps": 21488.0,
+          "ev_ebitda": 0.0,
+          "market_cap": 202777239889900.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -120,16 +162,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 122500,
-        "high": 123800,
-        "low": 120100,
-        "close": 121100,
-        "volume": 143900,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 120600,
+        "high": 120700,
+        "low": 120000,
+        "close": 120700,
+        "volume": 4100,
+        "pb": 3.88,
+        "pe": 9.92,
         "ratios": {
-          "bvps": 38740.0
+          "pe": 7.92,
+          "pb": 3.13,
+          "ps": 1.79,
+          "roe": 41.44,
+          "roa": 35.02,
+          "eps": 12167.0,
+          "bvps": 38740.0,
+          "ev_ebitda": 5.25,
+          "market_cap": 9913359591800.0,
+          "div_yield": 0.05
         }
       }
     },
@@ -141,16 +192,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 27150,
-        "high": 27650,
-        "low": 26000,
-        "close": 26000,
-        "volume": 850600,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 25900,
+        "high": 26750,
+        "low": 25900,
+        "close": 26750,
+        "volume": 190700,
+        "pb": 1.59,
+        "pe": 17.76,
         "ratios": {
-          "bvps": 21693.0
+          "pe": 14.86,
+          "pb": 1.2,
+          "ps": 2.6,
+          "roe": 8.32,
+          "roa": 2.55,
+          "eps": 1506.0,
+          "bvps": 21693.0,
+          "ev_ebitda": 13.51,
+          "market_cap": 7017440274000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -162,16 +222,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 18900,
-        "high": 19000,
-        "low": 17800,
-        "close": 17800,
-        "volume": 6427800,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 17500,
+        "high": 17950,
+        "low": 17450,
+        "close": 17850,
+        "volume": 1584000,
+        "pb": 1.98,
+        "pe": 10.41,
         "ratios": {
-          "bvps": 16674.0
+          "pe": 3.19,
+          "pb": 1.07,
+          "ps": 0.44,
+          "roe": 38.94,
+          "roa": 26.78,
+          "eps": 1715.0,
+          "bvps": 16674.0,
+          "ev_ebitda": 3.17,
+          "market_cap": 89129934410800.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -183,16 +252,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 50000,
-        "high": 50300,
-        "low": 46500,
-        "close": 47400,
-        "volume": 604700,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 47100,
+        "high": 48300,
+        "low": 47100,
+        "close": 47800,
+        "volume": 84700,
+        "pb": 1.72,
+        "pe": 14.74,
         "ratios": {
-          "bvps": 34549.0
+          "pe": 10.4,
+          "pb": 1.34,
+          "ps": 0.86,
+          "roe": 13.32,
+          "roa": 1.11,
+          "eps": 3243.0,
+          "bvps": 34549.0,
+          "ev_ebitda": -4.07,
+          "market_cap": 35186099013600.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -204,16 +282,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 41200,
-        "high": 41500,
-        "low": 40750,
-        "close": 41000,
-        "volume": 29500,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 41000,
+        "high": 41000,
+        "low": 40550,
+        "close": 40550,
+        "volume": 4800,
+        "pb": 1.61,
+        "pe": 9.42,
         "ratios": {
-          "bvps": 30463.0
+          "pe": 7.35,
+          "pb": 1.35,
+          "ps": 2.1,
+          "roe": 19.01,
+          "roa": 7.81,
+          "eps": 4305.0,
+          "bvps": 30463.0,
+          "ev_ebitda": 7.64,
+          "market_cap": 10305227861000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -225,16 +312,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 10100,
-        "high": 10250,
-        "low": 9360,
-        "close": 9360,
-        "volume": 10865200,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 9200,
+        "high": 9500,
+        "low": 9200,
+        "close": 9350,
+        "volume": 3835700,
+        "pb": 1.18,
+        "pe": 82.3,
         "ratios": {
-          "bvps": 14431.0
+          "pe": 58.29,
+          "pb": 0.65,
+          "ps": 1.9,
+          "roe": 1.12,
+          "roa": 0.26,
+          "eps": 114.0,
+          "bvps": 14431.0,
+          "ev_ebitda": 15.02,
+          "market_cap": 6289782323760.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -246,16 +342,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 19400,
-        "high": 19900,
-        "low": 17700,
-        "close": 17700,
-        "volume": 1919100,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 17500,
+        "high": 18500,
+        "low": 17400,
+        "close": 18400,
+        "volume": 250900,
+        "pb": 1.88,
+        "pe": 14.79,
         "ratios": {
-          "bvps": 13202.0
+          "pe": 11.54,
+          "pb": 1.34,
+          "ps": 0.46,
+          "roe": 11.94,
+          "roa": 3.71,
+          "eps": 1244.0,
+          "bvps": 13202.0,
+          "ev_ebitda": 7.96,
+          "market_cap": 4534405452300.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -267,16 +372,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 66800,
-        "high": 67900,
-        "low": 65500,
-        "close": 65500,
-        "volume": 349000,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 65600,
+        "high": 65800,
+        "low": 65000,
+        "close": 65800,
+        "volume": 27900,
+        "pb": 0.79,
+        "pe": 8.92,
         "ratios": {
-          "bvps": 89058.0
+          "pe": 9.17,
+          "pb": 0.74,
+          "ps": 0.19,
+          "roe": 8.3,
+          "roa": 2.15,
+          "eps": 7377.0,
+          "bvps": 89058.0,
+          "ev_ebitda": 5.62,
+          "market_cap": 7324420910000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -288,16 +402,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 28250,
-        "high": 28400,
-        "low": 27300,
-        "close": 27400,
-        "volume": 5528500,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 27350,
+        "high": 27350,
+        "low": 27100,
+        "close": 27200,
+        "volume": 508300,
+        "pb": 1.35,
+        "pe": 6.65,
         "ratios": {
-          "bvps": 26545.0
+          "pe": 5.0,
+          "pb": 1.03,
+          "ps": 2.05,
+          "roe": 21.94,
+          "roa": 1.47,
+          "eps": 4090.0,
+          "bvps": 26545.0,
+          "ev_ebitda": 0.0,
+          "market_cap": 212814283053800.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -309,16 +432,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 54500,
-        "high": 54500,
-        "low": 52600,
-        "close": 53500,
-        "volume": 162700,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 52500,
+        "high": 53000,
+        "low": 52000,
+        "close": 52400,
+        "volume": 26600,
+        "pb": 4.19,
+        "pe": 14.79,
         "ratios": {
-          "bvps": 17599.0
+          "pe": 10.24,
+          "pb": 3.04,
+          "ps": 0.42,
+          "roe": 30.49,
+          "roa": 7.37,
+          "eps": 3543.0,
+          "bvps": 17599.0,
+          "ev_ebitda": 6.51,
+          "market_cap": 6853860015500.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -330,16 +462,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 20950,
-        "high": 21250,
+        "date": "2026-12-29",
+        "open": 19800,
+        "high": 20350,
         "low": 19800,
-        "close": 19850,
-        "volume": 2377500,
-        "pb": null,
-        "pe": null,
+        "close": 20250,
+        "volume": 414600,
+        "pb": 2.54,
+        "pe": 13.76,
         "ratios": {
-          "bvps": 10501.0
+          "pe": 48.51,
+          "pb": 1.89,
+          "ps": 3.56,
+          "roe": 3.88,
+          "roa": 0.9,
+          "eps": 1472.0,
+          "bvps": 10501.0,
+          "ev_ebitda": 17.99,
+          "market_cap": 5404062039150.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -351,16 +492,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 13300,
-        "high": 13350,
-        "low": 12550,
-        "close": 12650,
-        "volume": 2039700,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 12650,
+        "high": 13000,
+        "low": 12600,
+        "close": 12800,
+        "volume": 1337000,
+        "pb": 0.88,
+        "pe": 5.42,
         "ratios": {
-          "bvps": 20231.0
+          "pe": 5.39,
+          "pb": 0.63,
+          "ps": 0.34,
+          "roe": 11.99,
+          "roa": 5.96,
+          "eps": 2362.0,
+          "bvps": 20231.0,
+          "ev_ebitda": 5.78,
+          "market_cap": 5452738212350.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -372,16 +522,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 25850,
-        "high": 26100,
-        "low": 24050,
-        "close": 24150,
-        "volume": 1869600,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 24150,
+        "high": 24600,
+        "low": 24150,
+        "close": 24400,
+        "volume": 336300,
+        "pb": 1.55,
+        "pe": 7.63,
         "ratios": {
-          "bvps": 22383.0
+          "pe": 4.71,
+          "pb": 1.08,
+          "ps": 0.58,
+          "roe": 23.84,
+          "roa": 13.9,
+          "eps": 3198.0,
+          "bvps": 22383.0,
+          "ev_ebitda": 3.56,
+          "market_cap": 12785010000000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -393,16 +552,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 31500,
-        "high": 31900,
-        "low": 30600,
-        "close": 30650,
-        "volume": 496300,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 30400,
+        "high": 30850,
+        "low": 29500,
+        "close": 30700,
+        "volume": 198000,
+        "pb": 1.11,
+        "pe": 6.66,
         "ratios": {
-          "bvps": 34425.0
+          "pe": 6.28,
+          "pb": 0.89,
+          "ps": 1.19,
+          "roe": 12.49,
+          "roa": 10.1,
+          "eps": 4610.0,
+          "bvps": 34425.0,
+          "ev_ebitda": 6.98,
+          "market_cap": 11640208358450.0,
+          "div_yield": 0.1
         }
       }
     },
@@ -414,16 +582,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 34750,
-        "high": 35150,
-        "low": 33100,
-        "close": 33100,
-        "volume": 797300,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 32500,
+        "high": 33150,
+        "low": 32000,
+        "close": 33050,
+        "volume": 138000,
+        "pb": 2.37,
+        "pe": 13.38,
         "ratios": {
-          "bvps": 14004.0
+          "pe": 7.75,
+          "pb": 2.21,
+          "ps": 0.21,
+          "roe": 26.74,
+          "roa": 8.27,
+          "eps": 2470.0,
+          "bvps": 14004.0,
+          "ev_ebitda": 7.75,
+          "market_cap": 7393249100000.0,
+          "div_yield": 0.03
         }
       }
     },
@@ -435,16 +612,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 8000,
-        "high": 8070,
-        "low": 7540,
-        "close": 7540,
-        "volume": 8144900,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 7210,
+        "high": 7500,
+        "low": 7100,
+        "close": 7390,
+        "volume": 2564800,
+        "pb": 1.0,
+        "pe": 12.56,
         "ratios": {
-          "bvps": 12018.0
+          "pe": 9.71,
+          "pb": 0.63,
+          "ps": 1.43,
+          "roe": 6.28,
+          "roa": 3.28,
+          "eps": 588.0,
+          "bvps": 12018.0,
+          "ev_ebitda": 11.63,
+          "market_cap": 6365213433020.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -456,16 +642,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 16000,
-        "high": 16250,
-        "low": 15300,
-        "close": 15350,
-        "volume": 1618800,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 15100,
+        "high": 15550,
+        "low": 14950,
+        "close": 15400,
+        "volume": 445600,
+        "pb": 1.43,
+        "pe": 13.06,
         "ratios": {
-          "bvps": 16654.0
+          "pe": 6.62,
+          "pb": 0.92,
+          "ps": 0.52,
+          "roe": 13.82,
+          "roa": 8.66,
+          "eps": 1179.0,
+          "bvps": 16654.0,
+          "ev_ebitda": 6.69,
+          "market_cap": 10436849072350.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -473,20 +668,29 @@
       "ticker": "DSE",
       "name": "DNSE JSC",
       "sector": "HOSE",
-      "bars": 623,
+      "bars": 624,
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 18550,
-        "high": 18550,
-        "low": 18100,
-        "close": 18100,
-        "volume": 436100,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 18100,
+        "high": 18100,
+        "low": 18000,
+        "close": 18000,
+        "volume": 41000,
+        "pb": 1.81,
+        "pe": 34.84,
         "ratios": {
-          "bvps": 12803.0
+          "pe": 50.07,
+          "pb": 1.41,
+          "ps": 4.46,
+          "roe": 2.82,
+          "roa": 0.94,
+          "eps": 517.0,
+          "bvps": 12803.0,
+          "ev_ebitda": 43.25,
+          "market_cap": 7751321488600.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -498,16 +702,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 9130,
-        "high": 9350,
-        "low": 8560,
-        "close": 8560,
-        "volume": 14268200,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 8300,
+        "high": 8530,
+        "low": 8280,
+        "close": 8380,
+        "volume": 3176600,
+        "pb": 1.09,
+        "pe": 67.14,
         "ratios": {
-          "bvps": 11293.0
+          "pe": 93.41,
+          "pb": 0.76,
+          "ps": 2.53,
+          "roe": 0.8,
+          "roa": 0.29,
+          "eps": 125.0,
+          "bvps": 11293.0,
+          "ev_ebitda": 42.31,
+          "market_cap": 10854978500400.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -519,16 +732,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 3780,
-        "high": 3840,
-        "low": 3510,
-        "close": 3510,
-        "volume": 1835400,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 3350,
+        "high": 3520,
+        "low": 3300,
+        "close": 3490,
+        "volume": 567200,
+        "pb": 0.64,
+        "pe": 8.56,
         "ratios": {
-          "bvps": 11140.0
+          "pe": 15.41,
+          "pb": 0.32,
+          "ps": 0.48,
+          "roe": 2.05,
+          "roa": 0.8,
+          "eps": 408.0,
+          "bvps": 11140.0,
+          "ev_ebitda": 15.76,
+          "market_cap": 2032651965240.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -540,16 +762,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 14200,
-        "high": 14450,
-        "low": 13850,
-        "close": 14000,
-        "volume": 6195300,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 13750,
+        "high": 14000,
+        "low": 13700,
+        "close": 13950,
+        "volume": 563200,
+        "pb": 1.37,
+        "pe": 48.59,
         "ratios": {
-          "bvps": 14297.0
+          "pe": 136.41,
+          "pb": 0.98,
+          "ps": 3.99,
+          "roe": 0.72,
+          "roa": 0.07,
+          "eps": 287.0,
+          "bvps": 14297.0,
+          "ev_ebitda": 0.0,
+          "market_cap": 26078088498000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -561,16 +792,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 10500,
-        "high": 10750,
-        "low": 10450,
-        "close": 10550,
-        "volume": 2307400,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 10300,
+        "high": 10550,
+        "low": 10250,
+        "close": 10350,
+        "volume": 96500,
+        "pb": 0.96,
+        "pe": 10.62,
         "ratios": {
-          "bvps": 14060.0
+          "pe": 8.08,
+          "pb": 0.75,
+          "ps": 3.64,
+          "roe": 9.66,
+          "roa": 1.13,
+          "eps": 975.0,
+          "bvps": 14060.0,
+          "ev_ebitda": 0.0,
+          "market_cap": 8023969211100.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -582,16 +822,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 47200,
-        "high": 47450,
-        "low": 44750,
-        "close": 44800,
-        "volume": 7757800,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 44600,
+        "high": 45600,
+        "low": 44600,
+        "close": 44950,
+        "volume": 1112800,
+        "pb": 3.09,
+        "pe": 12.36,
         "ratios": {
-          "bvps": 22736.0
+          "pe": 8.18,
+          "pb": 1.97,
+          "ps": 1.4,
+          "roe": 26.02,
+          "roa": 13.46,
+          "eps": 3637.0,
+          "bvps": 22736.0,
+          "ev_ebitda": 8.52,
+          "market_cap": 84480598630400.0,
+          "div_yield": 0.02
         }
       }
     },
@@ -603,16 +852,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 145000,
-        "high": 146800,
-        "low": 141100,
-        "close": 143000,
-        "volume": 424900,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 142300,
+        "high": 143000,
+        "low": 140000,
+        "close": 141600,
+        "volume": 29600,
+        "pb": 4.56,
+        "pe": 22.22,
         "ratios": {
-          "bvps": 29309.0
+          "pe": 18.82,
+          "pb": 4.88,
+          "ps": 0.4,
+          "roe": 29.11,
+          "roa": 5.05,
+          "eps": 6373.0,
+          "bvps": 29309.0,
+          "ev_ebitda": 15.18,
+          "market_cap": 25570552722000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -624,16 +882,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 17500,
-        "high": 17950,
-        "low": 16500,
-        "close": 16500,
-        "volume": 1702200,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 16250,
+        "high": 17300,
+        "low": 16250,
+        "close": 17250,
+        "volume": 818200,
+        "pb": 2.16,
+        "pe": 24.07,
         "ratios": {
-          "bvps": 11723.0
+          "pe": 15.65,
+          "pb": 1.41,
+          "ps": 4.73,
+          "roe": 9.0,
+          "roa": 2.91,
+          "eps": 717.0,
+          "bvps": 11723.0,
+          "ev_ebitda": 25.34,
+          "market_cap": 6285110617500.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -645,16 +912,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 67500,
-        "high": 68600,
-        "low": 66000,
-        "close": 66000,
-        "volume": 565000,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 64500,
+        "high": 66200,
+        "low": 64500,
+        "close": 66100,
+        "volume": 129500,
+        "pb": 2.74,
+        "pe": 16.8,
         "ratios": {
-          "bvps": 30340.0
+          "pe": 10.8,
+          "pb": 2.18,
+          "ps": 0.97,
+          "roe": 21.25,
+          "roa": 14.95,
+          "eps": 3935.0,
+          "bvps": 30340.0,
+          "ev_ebitda": 7.58,
+          "market_cap": 159254683896000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -662,20 +938,29 @@
       "ticker": "GEE",
       "name": "Gelex Electric",
       "sector": "HOSE",
-      "bars": 1183,
-      "price_adjusted_today": true,
-      "adjustment_note": "Phát hiện chia/điều chỉnh giá ngày 2026-11-23 (Cũ: 60,400 -> Mới: 59,917). Đã đồng bộ lại 5 năm!",
+      "bars": 1184,
+      "price_adjusted_today": false,
+      "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 64182,
-        "high": 65472,
-        "low": 61008,
-        "close": 61901,
-        "volume": 896900,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 61900,
+        "high": 62100,
+        "low": 61000,
+        "close": 62000,
+        "volume": 71000,
+        "pb": 6.84,
+        "pe": 15.5,
         "ratios": {
-          "bvps": 13292.0
+          "pe": 15.39,
+          "pb": 4.69,
+          "ps": 1.19,
+          "roe": 32.19,
+          "roa": 14.03,
+          "eps": 4000.0,
+          "bvps": 13292.0,
+          "ev_ebitda": 11.56,
+          "market_cap": 39967150766400.0,
+          "div_yield": 0.02
         }
       }
     },
@@ -687,16 +972,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 16350,
-        "high": 17100,
-        "low": 15900,
-        "close": 16000,
-        "volume": 8220200,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 15850,
+        "high": 16200,
+        "low": 15800,
+        "close": 16150,
+        "volume": 1547900,
+        "pb": 1.8,
+        "pe": 23.27,
         "ratios": {
-          "bvps": 15319.0
+          "pe": 21.0,
+          "pb": 1.04,
+          "ps": 0.41,
+          "roe": 5.18,
+          "roa": 1.21,
+          "eps": 694.0,
+          "bvps": 15319.0,
+          "ev_ebitda": 7.35,
+          "market_cap": 20935541728000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -708,16 +1002,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 46500,
-        "high": 46900,
-        "low": 45200,
-        "close": 46400,
-        "volume": 1278500,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 45800,
+        "high": 45800,
+        "low": 45500,
+        "close": 45550,
+        "volume": 41100,
+        "pb": 2.42,
+        "pe": 17.39,
         "ratios": {
-          "bvps": 21858.0
+          "pe": 11.09,
+          "pb": 2.12,
+          "ps": 4.27,
+          "roe": 19.69,
+          "roa": 12.89,
+          "eps": 2619.0,
+          "bvps": 21858.0,
+          "ev_ebitda": 15.21,
+          "market_cap": 30129254988800.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -729,16 +1032,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 25200,
-        "high": 25550,
-        "low": 23400,
-        "close": 23700,
-        "volume": 1123200,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 23300,
+        "high": 24100,
+        "low": 23300,
+        "close": 23550,
+        "volume": 126100,
+        "pb": 2.07,
+        "pe": 19.4,
         "ratios": {
-          "bvps": 15427.0
+          "pe": 11.23,
+          "pb": 1.5,
+          "ps": 2.78,
+          "roe": 14.13,
+          "roa": 9.41,
+          "eps": 1214.0,
+          "bvps": 15427.0,
+          "ev_ebitda": 10.64,
+          "market_cap": 94800000000000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -750,16 +1062,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "open": 13500,
-        "high": 13650,
-        "low": 13400,
-        "close": 13600,
-        "volume": 4875100,
-        "pb": null,
-        "pe": null,
+        "high": 13600,
+        "low": 13450,
+        "close": 13450,
+        "volume": 683500,
+        "pb": 1.26,
+        "pe": 5.87,
         "ratios": {
-          "bvps": 12580.0
+          "pe": 5.22,
+          "pb": 1.08,
+          "ps": 2.54,
+          "roe": 22.18,
+          "roa": 12.02,
+          "eps": 2291.0,
+          "bvps": 12580.0,
+          "ev_ebitda": 9.72,
+          "market_cap": 17236630248800.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -771,16 +1092,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 47000,
-        "high": 47600,
-        "low": 46550,
-        "close": 47150,
-        "volume": 472700,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 46200,
+        "high": 47150,
+        "low": 46200,
+        "close": 46950,
+        "volume": 39600,
+        "pb": 1.79,
+        "pe": 6.53,
         "ratios": {
-          "bvps": 28545.0
+          "pe": 6.49,
+          "pb": 1.65,
+          "ps": 1.64,
+          "roe": 25.9,
+          "roa": 13.68,
+          "eps": 7190.0,
+          "bvps": 28545.0,
+          "ev_ebitda": 4.39,
+          "market_cap": 9045274907150.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -792,16 +1122,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 21550,
-        "high": 22700,
-        "low": 20100,
-        "close": 22600,
-        "volume": 8049100,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 21950,
+        "high": 22350,
+        "low": 21900,
+        "close": 22100,
+        "volume": 439400,
+        "pb": 2.03,
+        "pe": 19.59,
         "ratios": {
-          "bvps": 10573.0
+          "pe": 22.01,
+          "pb": 1.78,
+          "ps": 5.8,
+          "roe": 8.13,
+          "roa": 2.76,
+          "eps": 1128.0,
+          "bvps": 10573.0,
+          "ev_ebitda": 34.33,
+          "market_cap": 31005975938800.0,
+          "div_yield": 0.02
         }
       }
     },
@@ -813,16 +1152,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 20200,
-        "high": 20300,
-        "low": 19950,
-        "close": 20100,
-        "volume": 11285900,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 20000,
+        "high": 20100,
+        "low": 19850,
+        "close": 19900,
+        "volume": 2228300,
+        "pb": 1.67,
+        "pe": 7.56,
         "ratios": {
-          "bvps": 13787.0
+          "pe": 6.77,
+          "pb": 1.12,
+          "ps": 2.82,
+          "roe": 22.31,
+          "roa": 1.88,
+          "eps": 2632.0,
+          "bvps": 13787.0,
+          "ev_ebitda": 0.0,
+          "market_cap": 130787870301900.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -834,16 +1182,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 9380,
-        "high": 9390,
-        "low": 8720,
-        "close": 8720,
-        "volume": 1687100,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 8610,
+        "high": 8610,
+        "low": 8210,
+        "close": 8390,
+        "volume": 946000,
+        "pb": 1.12,
+        "pe": 4.83,
         "ratios": {
-          "bvps": 12936.0
+          "pe": 10.38,
+          "pb": 0.67,
+          "ps": 3.16,
+          "roe": 6.59,
+          "roa": 3.31,
+          "eps": 1737.0,
+          "bvps": 12936.0,
+          "ev_ebitda": 38.94,
+          "market_cap": 2003092502960.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -855,16 +1212,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 14900,
-        "high": 15300,
-        "low": 14500,
-        "close": 14550,
-        "volume": 1740400,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 14550,
+        "high": 14700,
+        "low": 14450,
+        "close": 14650,
+        "volume": 262200,
+        "pb": 1.16,
+        "pe": 11.71,
         "ratios": {
-          "bvps": 17561.0
+          "pe": 7.28,
+          "pb": 0.83,
+          "ps": 2.23,
+          "roe": 11.74,
+          "roa": 5.61,
+          "eps": 1251.0,
+          "bvps": 17561.0,
+          "ev_ebitda": 5.98,
+          "market_cap": 5921229195150.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -876,16 +1242,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 8020,
-        "high": 8030,
-        "low": 7590,
-        "close": 7590,
-        "volume": 2915900,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 7570,
+        "high": 7640,
+        "low": 7060,
+        "close": 7500,
+        "volume": 1832500,
+        "pb": 0.54,
+        "pe": 9.07,
         "ratios": {
-          "bvps": 20198.0
+          "pe": 6.11,
+          "pb": 0.38,
+          "ps": 1.04,
+          "roe": 6.11,
+          "roa": 1.67,
+          "eps": 827.0,
+          "bvps": 20198.0,
+          "ev_ebitda": 10.21,
+          "market_cap": 4360545229920.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -897,16 +1272,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 18400,
-        "high": 18700,
-        "low": 17800,
-        "close": 17800,
-        "volume": 17424000,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 17550,
+        "high": 17950,
+        "low": 17550,
+        "close": 17900,
+        "volume": 5974300,
+        "pb": 1.37,
+        "pe": 9.0,
         "ratios": {
-          "bvps": 17624.0
+          "pe": 5.48,
+          "pb": 1.01,
+          "ps": 0.69,
+          "roe": 19.69,
+          "roa": 10.17,
+          "eps": 1989.0,
+          "bvps": 17624.0,
+          "ev_ebitda": 5.92,
+          "market_cap": 150284768456000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -918,16 +1302,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 9500,
-        "high": 9800,
-        "low": 9030,
-        "close": 9200,
-        "volume": 2408800,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 9150,
+        "high": 9250,
+        "low": 9140,
+        "close": 9220,
+        "volume": 1520200,
+        "pb": 0.81,
+        "pe": 17.02,
         "ratios": {
-          "bvps": 14736.0
+          "pe": 11.92,
+          "pb": 0.62,
+          "ps": 0.2,
+          "roe": 5.35,
+          "roa": 2.79,
+          "eps": 542.0,
+          "bvps": 14736.0,
+          "ev_ebitda": 6.91,
+          "market_cap": 7426816876800.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -939,16 +1332,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 12050,
-        "high": 12150,
-        "low": 11500,
-        "close": 11600,
-        "volume": 208600,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 11500,
+        "high": 11500,
+        "low": 11200,
+        "close": 11450,
+        "volume": 47300,
+        "pb": 0.94,
+        "pe": 13.43,
         "ratios": {
-          "bvps": 13419.0
+          "pe": 11.06,
+          "pb": 0.86,
+          "ps": 0.53,
+          "roe": 7.81,
+          "roa": 5.21,
+          "eps": 853.0,
+          "bvps": 13419.0,
+          "ev_ebitda": 3.44,
+          "market_cap": 4426442967600.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -960,16 +1362,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 24350,
-        "high": 24350,
+        "date": "2026-12-29",
+        "open": 22700,
+        "high": 22700,
         "low": 22650,
-        "close": 22700,
-        "volume": 54200,
-        "pb": null,
-        "pe": null,
+        "close": 22650,
+        "volume": 1500,
+        "pb": 2.53,
+        "pe": 16.84,
         "ratios": {
-          "bvps": 15746.0
+          "pe": 9.52,
+          "pb": 1.44,
+          "ps": 1.52,
+          "roe": 15.55,
+          "roa": 12.77,
+          "eps": 1345.0,
+          "bvps": 15746.0,
+          "ev_ebitda": 6.31,
+          "market_cap": 3496003437400.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -981,16 +1392,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 25750,
-        "high": 25900,
-        "low": 25450,
-        "close": 25800,
-        "volume": 922500,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 25700,
+        "high": 25700,
+        "low": 25200,
+        "close": 25250,
+        "volume": 223800,
+        "pb": 1.07,
+        "pe": 16.62,
         "ratios": {
-          "bvps": 27551.0
+          "pe": 13.88,
+          "pb": 0.94,
+          "ps": 3.59,
+          "roe": 6.95,
+          "roa": 2.4,
+          "eps": 1519.0,
+          "bvps": 27551.0,
+          "ev_ebitda": 21.21,
+          "market_cap": 24297272782200.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1002,16 +1422,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 49400,
-        "high": 49500,
-        "low": 49400,
-        "close": 49450,
-        "volume": 5600,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 49100,
+        "high": 49100,
+        "low": 49100,
+        "close": 49100,
+        "volume": 300,
+        "pb": 2.04,
+        "pe": 22.71,
         "ratios": {
-          "bvps": 20171.0
+          "pe": 19.55,
+          "pb": 2.45,
+          "ps": 1.46,
+          "roe": 11.48,
+          "roa": 5.49,
+          "eps": 2162.0,
+          "bvps": 20171.0,
+          "ev_ebitda": 41.1,
+          "market_cap": 13665275085000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1023,16 +1452,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 12000,
-        "high": 12200,
+        "date": "2026-12-29",
+        "open": 11350,
+        "high": 11600,
         "low": 11350,
         "close": 11600,
-        "volume": 5655600,
-        "pb": null,
-        "pe": null,
+        "volume": 1386700,
+        "pb": 1.19,
+        "pe": 18.48,
         "ratios": {
-          "bvps": 15084.0
+          "pe": 8.45,
+          "pb": 0.76,
+          "ps": 6.34,
+          "roe": 9.09,
+          "roa": 4.33,
+          "eps": 628.0,
+          "bvps": 15084.0,
+          "ev_ebitda": 27.15,
+          "market_cap": 14445453366400.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1044,16 +1482,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 2430,
-        "high": 2480,
-        "low": 2300,
-        "close": 2300,
-        "volume": 2065900,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 2300,
+        "high": 2340,
+        "low": 2280,
+        "close": 2340,
+        "volume": 419400,
+        "pb": 3.53,
+        "pe": 433.69,
         "ratios": {
-          "bvps": 10835.0
+          "pe": 29.82,
+          "pb": 0.21,
+          "ps": 0.36,
+          "roe": 0.71,
+          "roa": 0.33,
+          "eps": 5.0,
+          "bvps": 10835.0,
+          "ev_ebitda": 12.11,
+          "market_cap": 497907070500.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1065,16 +1512,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 31750,
-        "high": 32500,
-        "low": 31150,
-        "close": 31500,
-        "volume": 985400,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 32100,
+        "high": 32100,
+        "low": 31500,
+        "close": 31950,
+        "volume": 298900,
+        "pb": 3.11,
+        "pe": 13.78,
         "ratios": {
-          "bvps": 15597.0
+          "pe": 7.78,
+          "pb": 2.02,
+          "ps": 3.6,
+          "roe": 25.96,
+          "roa": 1.94,
+          "eps": 2319.0,
+          "bvps": 15597.0,
+          "ev_ebitda": 0.0,
+          "market_cap": 94099386150000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1086,16 +1542,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 17200,
-        "high": 17350,
-        "low": 16600,
-        "close": 16600,
-        "volume": 10687200,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 16500,
+        "high": 16700,
+        "low": 16400,
+        "close": 16500,
+        "volume": 2394300,
+        "pb": 1.38,
+        "pe": 7.13,
         "ratios": {
-          "bvps": 15594.0
+          "pe": 4.74,
+          "pb": 1.07,
+          "ps": 2.17,
+          "roe": 21.25,
+          "roa": 1.92,
+          "eps": 2314.0,
+          "bvps": 15594.0,
+          "ev_ebitda": 0.0,
+          "market_cap": 170459267960000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1107,16 +1572,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 117500,
-        "high": 122500,
-        "low": 117000,
-        "close": 118700,
-        "volume": 440500,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 120800,
+        "high": 121800,
+        "low": 117500,
+        "close": 121700,
+        "volume": 97900,
+        "pb": 10.56,
+        "pe": 26.21,
         "ratios": {
-          "bvps": 13854.0
+          "pe": 21.18,
+          "pb": 8.57,
+          "ps": 4.61,
+          "roe": 40.29,
+          "roa": 21.49,
+          "eps": 4643.0,
+          "bvps": 13854.0,
+          "ev_ebitda": 18.96,
+          "market_cap": 155188967446300.0,
+          "div_yield": 0.02
         }
       }
     },
@@ -1128,16 +1602,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 15700,
-        "high": 15750,
-        "low": 15550,
-        "close": 15550,
-        "volume": 4647900,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 15400,
+        "high": 15500,
+        "low": 15350,
+        "close": 15500,
+        "volume": 1435300,
+        "pb": 1.15,
+        "pe": 8.6,
         "ratios": {
-          "bvps": 10012.0
+          "pe": 9.42,
+          "pb": 1.29,
+          "ps": 4.89,
+          "roe": 14.04,
+          "roa": 1.47,
+          "eps": 1802.0,
+          "bvps": 10012.0,
+          "ev_ebitda": 0.0,
+          "market_cap": 72774000000000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1149,16 +1632,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 60900,
-        "high": 61400,
-        "low": 58000,
-        "close": 61000,
-        "volume": 3281000,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 60500,
+        "high": 61200,
+        "low": 60000,
+        "close": 60800,
+        "volume": 530600,
+        "pb": 2.72,
+        "pe": 20.94,
         "ratios": {
-          "bvps": 28488.0
+          "pe": 9.77,
+          "pb": 2.04,
+          "ps": 0.79,
+          "roe": 24.45,
+          "roa": 6.88,
+          "eps": 2904.0,
+          "bvps": 28488.0,
+          "ev_ebitda": 9.12,
+          "market_cap": 89082851271000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1170,16 +1662,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 65800,
-        "high": 65800,
-        "low": 63300,
-        "close": 64000,
-        "volume": 2549200,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 63300,
+        "high": 63900,
+        "low": 63000,
+        "close": 63400,
+        "volume": 343700,
+        "pb": 3.2,
+        "pe": 13.83,
         "ratios": {
-          "bvps": 30995.0
+          "pe": 8.47,
+          "pb": 2.0,
+          "ps": 0.5,
+          "roe": 29.65,
+          "roa": 11.76,
+          "eps": 4584.0,
+          "bvps": 30995.0,
+          "ev_ebitda": 8.95,
+          "market_cap": 94444421504000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1191,16 +1692,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 11750,
-        "high": 11750,
-        "low": 11450,
-        "close": 11500,
-        "volume": 1106900,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 11500,
+        "high": 11550,
+        "low": 11400,
+        "close": 11450,
+        "volume": 175800,
+        "pb": 1.1,
+        "pe": 5.97,
         "ratios": {
-          "bvps": 13044.0
+          "pe": 4.88,
+          "pb": 0.88,
+          "ps": 2.15,
+          "roe": 19.3,
+          "roa": 1.13,
+          "eps": 1918.0,
+          "bvps": 13044.0,
+          "ev_ebitda": 0.0,
+          "market_cap": 25976456243000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1212,16 +1722,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 10450,
-        "high": 10450,
-        "low": 9910,
-        "close": 9950,
-        "volume": 3392400,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 9900,
+        "high": 10200,
+        "low": 9900,
+        "close": 10200,
+        "volume": 900500,
+        "pb": 0.76,
+        "pe": 37.71,
         "ratios": {
-          "bvps": 15772.0
+          "pe": 20.14,
+          "pb": 0.63,
+          "ps": 0.31,
+          "roe": 3.17,
+          "roa": 1.37,
+          "eps": 270.0,
+          "bvps": 15772.0,
+          "ev_ebitda": 15.64,
+          "market_cap": 4898623411950.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1233,16 +1752,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 17500,
-        "high": 17600,
-        "low": 16400,
-        "close": 16400,
-        "volume": 2503100,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 15900,
+        "high": 16350,
+        "low": 15900,
+        "close": 16350,
+        "volume": 468800,
+        "pb": 0.96,
+        "pe": 15.81,
         "ratios": {
-          "bvps": 26182.0
+          "pe": 15.97,
+          "pb": 0.63,
+          "ps": 2.13,
+          "roe": 3.76,
+          "roa": 1.82,
+          "eps": 1034.0,
+          "bvps": 26182.0,
+          "ev_ebitda": 18.36,
+          "market_cap": 7955597081200.0,
+          "div_yield": 0.02
         }
       }
     },
@@ -1254,16 +1782,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 22800,
-        "high": 23100,
-        "low": 22500,
-        "close": 22750,
-        "volume": 1008000,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 22650,
+        "high": 22750,
+        "low": 22600,
+        "close": 22650,
+        "volume": 55700,
+        "pb": 1.23,
+        "pe": 4.88,
         "ratios": {
-          "bvps": 17832.0
+          "pe": 4.49,
+          "pb": 1.21,
+          "ps": 0.63,
+          "roe": 28.72,
+          "roa": 14.36,
+          "eps": 4641.0,
+          "bvps": 17832.0,
+          "ev_ebitda": 4.85,
+          "market_cap": 6549179659750.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1275,16 +1812,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 9110,
-        "high": 9140,
-        "low": 8510,
-        "close": 8510,
-        "volume": 15419000,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 7920,
+        "high": 8020,
+        "low": 7920,
+        "close": 7920,
+        "volume": 21875700,
+        "pb": 0.63,
+        "pe": 8.73,
         "ratios": {
-          "bvps": 26806.0
+          "pe": 3.49,
+          "pb": 0.47,
+          "ps": 2.32,
+          "roe": 13.1,
+          "roa": 2.44,
+          "eps": 907.0,
+          "bvps": 26806.0,
+          "ev_ebitda": 20.08,
+          "market_cap": 27293899221040.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1296,16 +1842,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 10050,
-        "high": 10150,
-        "low": 10000,
-        "close": 10150,
-        "volume": 1521400,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 10100,
+        "high": 10100,
+        "low": 9990,
+        "close": 10100,
+        "volume": 1096100,
+        "pb": 0.96,
+        "pe": 7.82,
         "ratios": {
-          "bvps": 12121.0
+          "pe": 6.83,
+          "pb": 0.84,
+          "ps": 2.4,
+          "roe": 12.81,
+          "roa": 1.31,
+          "eps": 1292.0,
+          "bvps": 12121.0,
+          "ev_ebitda": 0.0,
+          "market_cap": 31084477778900.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1317,16 +1872,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 16450,
-        "high": 17150,
-        "low": 16450,
-        "close": 16700,
-        "volume": 1892700,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 16500,
+        "high": 16850,
+        "low": 16500,
+        "close": 16750,
+        "volume": 120800,
+        "pb": 0.92,
+        "pe": 4.72,
         "ratios": {
-          "bvps": 22176.0
+          "pe": 3.4,
+          "pb": 0.75,
+          "ps": 0.27,
+          "roe": 22.27,
+          "roa": 7.7,
+          "eps": 3549.0,
+          "bvps": 22176.0,
+          "ev_ebitda": 5.89,
+          "market_cap": 4186241872200.0,
+          "div_yield": 0.18
         }
       }
     },
@@ -1338,16 +1902,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 16500,
-        "high": 16500,
-        "low": 15800,
-        "close": 15950,
-        "volume": 972600,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 15700,
+        "high": 16000,
+        "low": 15600,
+        "close": 15750,
+        "volume": 90100,
+        "pb": 1.31,
+        "pe": 7.52,
         "ratios": {
-          "bvps": 14667.0
+          "pe": 6.78,
+          "pb": 1.09,
+          "ps": 0.64,
+          "roe": 16.59,
+          "roa": 4.53,
+          "eps": 2094.0,
+          "bvps": 14667.0,
+          "ev_ebitda": 6.26,
+          "market_cap": 7543935682800.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1359,16 +1932,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 9300,
-        "high": 9300,
-        "low": 8760,
-        "close": 9000,
-        "volume": 9069800,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 8380,
+        "high": 8840,
+        "low": 8380,
+        "close": 8680,
+        "volume": 2410900,
+        "pb": 1.11,
+        "pe": 22.9,
         "ratios": {
-          "bvps": 12628.0
+          "pe": 16.66,
+          "pb": 0.71,
+          "ps": 16.56,
+          "roe": 4.29,
+          "roa": 1.78,
+          "eps": 379.0,
+          "bvps": 12628.0,
+          "ev_ebitda": -70.76,
+          "market_cap": 8980284411000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1380,16 +1962,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 25850,
-        "high": 25900,
-        "low": 24750,
-        "close": 24750,
-        "volume": 124800,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 24700,
+        "high": 24800,
+        "low": 24300,
+        "close": 24500,
+        "volume": 62600,
+        "pb": 1.97,
+        "pe": 12.88,
         "ratios": {
-          "bvps": 19961.0
+          "pe": 5.48,
+          "pb": 1.24,
+          "ps": 2.97,
+          "roe": 24.66,
+          "roa": 16.33,
+          "eps": 1902.0,
+          "bvps": 19961.0,
+          "ev_ebitda": 15.79,
+          "market_cap": 6036470525250.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1401,16 +1992,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 26000,
-        "high": 26050,
-        "low": 24050,
-        "close": 25000,
-        "volume": 1534800,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 24800,
+        "high": 25200,
+        "low": 24800,
+        "close": 25050,
+        "volume": 374000,
+        "pb": 1.84,
+        "pe": 26.29,
         "ratios": {
-          "bvps": 21606.0
+          "pe": 8.27,
+          "pb": 1.16,
+          "ps": 0.07,
+          "roe": 14.58,
+          "roa": 3.95,
+          "eps": 953.0,
+          "bvps": 21606.0,
+          "ev_ebitda": 7.86,
+          "market_cap": 32346952025000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1422,16 +2022,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 12000,
-        "high": 12150,
-        "low": 11250,
-        "close": 11250,
-        "volume": 8719200,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 11150,
+        "high": 11400,
+        "low": 11150,
+        "close": 11400,
+        "volume": 1148400,
+        "pb": 1.67,
+        "pe": 6.61,
         "ratios": {
-          "bvps": 25761.0
+          "pe": 3.41,
+          "pb": 0.44,
+          "ps": 0.14,
+          "roe": 12.45,
+          "roa": 8.29,
+          "eps": 1725.0,
+          "bvps": 25761.0,
+          "ev_ebitda": 3.92,
+          "market_cap": 5756872038750.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1443,16 +2052,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 12450,
-        "high": 12650,
-        "low": 12250,
+        "date": "2026-12-29",
+        "open": 12250,
+        "high": 12350,
+        "low": 12200,
         "close": 12250,
-        "volume": 4869200,
-        "pb": null,
-        "pe": null,
+        "volume": 617200,
+        "pb": 1.13,
+        "pe": 12.57,
         "ratios": {
-          "bvps": 14060.0
+          "pe": 5.21,
+          "pb": 0.87,
+          "ps": 0.64,
+          "roe": 17.87,
+          "roa": 7.02,
+          "eps": 975.0,
+          "bvps": 14060.0,
+          "ev_ebitda": 5.44,
+          "market_cap": 37581109678000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1464,16 +2082,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 7470,
-        "high": 7470,
-        "low": 7200,
-        "close": 7200,
-        "volume": 331000,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 7200,
+        "high": 7200,
+        "low": 7150,
+        "close": 7150,
+        "volume": 48000,
+        "pb": 0.64,
+        "pe": 14.05,
         "ratios": {
-          "bvps": 13480.0
+          "pe": 7.93,
+          "pb": 0.52,
+          "ps": 0.28,
+          "roe": 6.49,
+          "roa": 5.26,
+          "eps": 509.0,
+          "bvps": 13480.0,
+          "ev_ebitda": 7.53,
+          "market_cap": 2308413988800.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1485,16 +2112,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 27200,
-        "high": 28300,
-        "low": 27200,
-        "close": 27500,
-        "volume": 27800,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 27250,
+        "high": 27250,
+        "low": 27250,
+        "close": 27250,
+        "volume": 1300,
+        "pb": 1.02,
+        "pe": 5.9,
         "ratios": {
-          "bvps": 36265.0
+          "pe": 4.97,
+          "pb": 0.76,
+          "ps": 0.33,
+          "roe": 15.01,
+          "roa": 7.84,
+          "eps": 4619.0,
+          "bvps": 36265.0,
+          "ev_ebitda": 4.61,
+          "market_cap": 2761194535000.0,
+          "div_yield": 0.04
         }
       }
     },
@@ -1506,16 +2142,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 14700,
-        "high": 15000,
-        "low": 14200,
-        "close": 14700,
-        "volume": 4589200,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 14300,
+        "high": 14700,
+        "low": 14300,
+        "close": 14650,
+        "volume": 448900,
+        "pb": 1.07,
+        "pe": 15.53,
         "ratios": {
-          "bvps": 18526.0
+          "pe": 15.07,
+          "pb": 0.79,
+          "ps": 0.97,
+          "roe": 5.28,
+          "roa": 3.07,
+          "eps": 943.0,
+          "bvps": 18526.0,
+          "ev_ebitda": 7.94,
+          "market_cap": 13637810207700.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1527,16 +2172,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 17600,
-        "high": 17850,
-        "low": 17000,
-        "close": 17000,
-        "volume": 2280000,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 16900,
+        "high": 17200,
+        "low": 16850,
+        "close": 17100,
+        "volume": 535400,
+        "pb": 1.1,
+        "pe": 8.68,
         "ratios": {
-          "bvps": 19066.0
+          "pe": 5.71,
+          "pb": 0.89,
+          "ps": 0.44,
+          "roe": 16.63,
+          "roa": 6.74,
+          "eps": 1970.0,
+          "bvps": 19066.0,
+          "ev_ebitda": 3.4,
+          "market_cap": 8787621946000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1548,16 +2202,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 43000,
-        "high": 43800,
-        "low": 43000,
-        "close": 43000,
-        "volume": 379100,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 42250,
+        "high": 43050,
+        "low": 42250,
+        "close": 42650,
+        "volume": 61300,
+        "pb": 1.36,
+        "pe": 10.92,
         "ratios": {
-          "bvps": 36148.0
+          "pe": 9.73,
+          "pb": 1.19,
+          "ps": 2.43,
+          "roe": 12.76,
+          "roa": 6.62,
+          "eps": 3906.0,
+          "bvps": 36148.0,
+          "ev_ebitda": 8.4,
+          "market_cap": 26806158548000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1569,16 +2232,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "open": 40700,
-        "high": 41400,
-        "low": 40150,
-        "close": 40350,
-        "volume": 653400,
-        "pb": null,
-        "pe": null,
+        "high": 40700,
+        "low": 39400,
+        "close": 39650,
+        "volume": 123800,
+        "pb": 2.69,
+        "pe": 12.47,
         "ratios": {
-          "bvps": 16194.0
+          "pe": 11.14,
+          "pb": 2.49,
+          "ps": 1.93,
+          "roe": 22.18,
+          "roa": 14.85,
+          "eps": 3180.0,
+          "bvps": 16194.0,
+          "ev_ebitda": 9.57,
+          "market_cap": 51751391710200.0,
+          "div_yield": 0.07
         }
       }
     },
@@ -1590,16 +2262,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "open": 21300,
-        "high": 21350,
+        "high": 21300,
         "low": 21100,
-        "close": 21300,
-        "volume": 1071700,
-        "pb": null,
-        "pe": null,
+        "close": 21250,
+        "volume": 180000,
+        "pb": 1.63,
+        "pe": 24.61,
         "ratios": {
-          "bvps": 13014.0
+          "pe": 24.79,
+          "pb": 1.6,
+          "ps": 0.69,
+          "roe": 6.74,
+          "roa": 2.08,
+          "eps": 863.0,
+          "bvps": 13014.0,
+          "ev_ebitda": 25.02,
+          "market_cap": 19907707501500.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1611,16 +2292,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 37200,
-        "high": 37600,
-        "low": 37000,
-        "close": 37000,
-        "volume": 77400,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 36200,
+        "high": 36700,
+        "low": 36050,
+        "close": 36300,
+        "volume": 29800,
+        "pb": 2.67,
+        "pe": 6.57,
         "ratios": {
-          "bvps": 17642.0
+          "pe": 5.09,
+          "pb": 1.95,
+          "ps": 3.05,
+          "roe": 44.15,
+          "roa": 33.4,
+          "eps": 5525.0,
+          "bvps": 17642.0,
+          "ev_ebitda": 4.18,
+          "market_cap": 3548584234000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1629,19 +2319,28 @@
       "name": "Ngân hàng SG HN",
       "sector": "HOSE",
       "bars": 1244,
-      "price_adjusted_today": true,
-      "adjustment_note": "Phát hiện chia/điều chỉnh giá ngày 2026-11-23 (Cũ: 10,500 -> Mới: 9,873). Đã đồng bộ lại 5 năm!",
+      "price_adjusted_today": false,
+      "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 9685,
-        "high": 9685,
-        "low": 9403,
-        "close": 9450,
-        "volume": 34015600,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 9320,
+        "high": 9400,
+        "low": 9300,
+        "close": 9340,
+        "volume": 6354600,
+        "pb": 0.84,
+        "pe": 4.95,
         "ratios": {
-          "bvps": 14821.0
+          "pe": 3.51,
+          "pb": 0.6,
+          "ps": 1.64,
+          "roe": 18.56,
+          "roa": 1.45,
+          "eps": 1887.0,
+          "bvps": 14821.0,
+          "ev_ebitda": 0.0,
+          "market_cap": 53489179862700.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1653,16 +2352,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 42250,
-        "high": 42500,
-        "low": 41500,
+        "date": "2026-12-29",
+        "open": 41200,
+        "high": 41900,
+        "low": 41200,
         "close": 41500,
-        "volume": 78300,
-        "pb": null,
-        "pe": null,
+        "volume": 8300,
+        "pb": 2.18,
+        "pe": 9.18,
         "ratios": {
-          "bvps": 16879.0
+          "pe": 7.18,
+          "pb": 1.94,
+          "ps": 1.08,
+          "roe": 27.1,
+          "roa": 4.69,
+          "eps": 4521.0,
+          "bvps": 16879.0,
+          "ev_ebitda": 9.17,
+          "market_cap": 10047687134500.0,
+          "div_yield": 0.11
         }
       }
     },
@@ -1674,16 +2382,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 31850,
+        "date": "2026-12-29",
+        "open": 32200,
         "high": 32200,
-        "low": 31300,
+        "low": 32200,
         "close": 32200,
-        "volume": 13400,
-        "pb": null,
-        "pe": null,
+        "volume": 500,
+        "pb": 4.0,
+        "pe": 30.69,
         "ratios": {
-          "bvps": 14865.0
+          "pe": 6.77,
+          "pb": 2.47,
+          "ps": 5.81,
+          "roe": 41.11,
+          "roa": 19.69,
+          "eps": 1049.0,
+          "bvps": 14865.0,
+          "ev_ebitda": 8.99,
+          "market_cap": 16976531173000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1695,16 +2412,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "open": 14400,
-        "high": 14500,
+        "high": 14400,
         "low": 14050,
-        "close": 14200,
-        "volume": 2630700,
-        "pb": null,
-        "pe": null,
+        "close": 14150,
+        "volume": 248900,
+        "pb": 1.31,
+        "pe": 17.43,
         "ratios": {
-          "bvps": 12468.0
+          "pe": 14.99,
+          "pb": 1.13,
+          "ps": 4.35,
+          "roe": 7.79,
+          "roa": 0.79,
+          "eps": 812.0,
+          "bvps": 12468.0,
+          "ev_ebitda": 0.0,
+          "market_cap": 49256960000000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1716,16 +2442,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 16900,
-        "high": 17100,
-        "low": 16150,
-        "close": 16150,
-        "volume": 23712000,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 15900,
+        "high": 16550,
+        "low": 15900,
+        "close": 16550,
+        "volume": 7603200,
+        "pb": 1.61,
+        "pe": 11.86,
         "ratios": {
-          "bvps": 13038.0
+          "pe": 10.39,
+          "pb": 1.24,
+          "ps": 3.65,
+          "roe": 11.78,
+          "roa": 4.72,
+          "eps": 1395.0,
+          "bvps": 13038.0,
+          "ev_ebitda": 11.42,
+          "market_cap": 48458088452950.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1737,16 +2472,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 67700,
-        "high": 68600,
-        "low": 66100,
-        "close": 66100,
-        "volume": 914200,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 66500,
+        "high": 67000,
+        "low": 65900,
+        "close": 66200,
+        "volume": 203800,
+        "pb": 2.16,
+        "pe": 28.68,
         "ratios": {
-          "bvps": 34021.0
+          "pe": 81.7,
+          "pb": 1.94,
+          "ps": 3.51,
+          "roe": 2.46,
+          "roa": 0.16,
+          "eps": 2308.0,
+          "bvps": 34021.0,
+          "ev_ebitda": 0.0,
+          "market_cap": 124612758827600.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1758,16 +2502,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 17400,
-        "high": 17400,
-        "low": 16300,
-        "close": 16500,
-        "volume": 523200,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 16200,
+        "high": 16450,
+        "low": 16200,
+        "close": 16350,
+        "volume": 79600,
+        "pb": 1.15,
+        "pe": 15.78,
         "ratios": {
-          "bvps": 16960.0
+          "pe": 18.51,
+          "pb": 0.97,
+          "ps": 4.09,
+          "roe": 5.06,
+          "roa": 1.92,
+          "eps": 1036.0,
+          "bvps": 16960.0,
+          "ev_ebitda": 9.95,
+          "market_cap": 2969766739500.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1779,16 +2532,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 18350,
-        "high": 18500,
-        "low": 17550,
+        "date": "2026-12-29",
+        "open": 17200,
+        "high": 17650,
+        "low": 17200,
         "close": 17600,
-        "volume": 18552700,
-        "pb": null,
-        "pe": null,
+        "volume": 8246500,
+        "pb": 1.29,
+        "pe": 8.76,
         "ratios": {
-          "bvps": 17601.0
+          "pe": 6.53,
+          "pb": 1.0,
+          "ps": 3.13,
+          "roe": 15.22,
+          "roa": 2.3,
+          "eps": 2009.0,
+          "bvps": 17601.0,
+          "ev_ebitda": 0.0,
+          "market_cap": 187598420504000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1800,16 +2562,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 10650,
-        "high": 10700,
-        "low": 9990,
-        "close": 10000,
-        "volume": 5639500,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 9810,
+        "high": 10100,
+        "low": 9750,
+        "close": 10050,
+        "volume": 1505200,
+        "pb": 1.13,
+        "pe": 55.17,
         "ratios": {
-          "bvps": 12119.0
+          "pe": 12.6,
+          "pb": 0.83,
+          "ps": 3.22,
+          "roe": 6.82,
+          "roa": 3.64,
+          "eps": 182.0,
+          "bvps": 12119.0,
+          "ev_ebitda": 11.53,
+          "market_cap": 10033128080000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1817,20 +2588,29 @@
       "ticker": "TCX",
       "name": "Chứng khoán Kỹ Thương",
       "sector": "HOSE",
-      "bars": 296,
+      "bars": 297,
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 22800,
-        "high": 23300,
-        "low": 22050,
-        "close": 22050,
-        "volume": 1883800,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 22250,
+        "high": 22750,
+        "low": 22100,
+        "close": 22600,
+        "volume": 920900,
+        "pb": 2.56,
+        "pe": 19.05,
         "ratios": {
-          "bvps": 14239.0
+          "pe": 11.8,
+          "pb": 1.55,
+          "ps": 5.47,
+          "roe": 13.61,
+          "roa": 6.78,
+          "eps": 1186.0,
+          "bvps": 14239.0,
+          "ev_ebitda": 10.13,
+          "market_cap": 73411943097150.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1842,16 +2622,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 54100,
-        "high": 54200,
-        "low": 53400,
-        "close": 53400,
-        "volume": 117100,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 54000,
+        "high": 54000,
+        "low": 53200,
+        "close": 53600,
+        "volume": 85600,
+        "pb": 1.94,
+        "pe": 9.55,
         "ratios": {
-          "bvps": 26389.0
+          "pe": 10.5,
+          "pb": 2.02,
+          "ps": 1.13,
+          "roe": 19.61,
+          "roa": 13.42,
+          "eps": 5613.0,
+          "bvps": 26389.0,
+          "ev_ebitda": 7.98,
+          "market_cap": 5154613356000.0,
+          "div_yield": 0.02
         }
       }
     },
@@ -1863,16 +2652,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 11600,
-        "high": 11800,
-        "low": 11300,
-        "close": 11550,
-        "volume": 4975500,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 11350,
+        "high": 11550,
+        "low": 11350,
+        "close": 11400,
+        "volume": 834100,
+        "pb": 0.97,
+        "pe": 5.84,
         "ratios": {
-          "bvps": 14710.0
+          "pe": 4.37,
+          "pb": 0.66,
+          "ps": 1.74,
+          "roe": 17.27,
+          "roa": 1.55,
+          "eps": 1952.0,
+          "bvps": 14710.0,
+          "ev_ebitda": 0.0,
+          "market_cap": 36846058048800.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1884,16 +2682,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 43900,
-        "high": 44600,
-        "low": 42850,
-        "close": 42850,
-        "volume": 5053800,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 42600,
+        "high": 43350,
+        "low": 42600,
+        "close": 43250,
+        "volume": 1451000,
+        "pb": 2.11,
+        "pe": 13.76,
         "ratios": {
-          "bvps": 30359.0
+          "pe": 8.59,
+          "pb": 1.41,
+          "ps": 3.88,
+          "roe": 17.36,
+          "roa": 1.61,
+          "eps": 3143.0,
+          "bvps": 30359.0,
+          "ev_ebitda": 0.0,
+          "market_cap": 358040677777900.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1905,16 +2712,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 11850,
-        "high": 11900,
-        "low": 11000,
-        "close": 11000,
-        "volume": 4724300,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 10650,
+        "high": 11050,
+        "low": 10650,
+        "close": 10950,
+        "volume": 993700,
+        "pb": 1.05,
+        "pe": 2.96,
         "ratios": {
-          "bvps": 16758.0
+          "pe": 6.85,
+          "pb": 0.66,
+          "ps": 0.51,
+          "roe": 9.67,
+          "roa": 3.79,
+          "eps": 3699.0,
+          "bvps": 16758.0,
+          "ev_ebitda": 9.16,
+          "market_cap": 7679938695000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1926,16 +2742,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 15700,
-        "high": 15800,
-        "low": 14700,
-        "close": 14850,
-        "volume": 13263400,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 15000,
+        "high": 15400,
+        "low": 14800,
+        "close": 15200,
+        "volume": 3406600,
+        "pb": 1.55,
+        "pe": 17.8,
         "ratios": {
-          "bvps": 14709.0
+          "pe": 11.89,
+          "pb": 1.01,
+          "ps": 3.16,
+          "roe": 8.08,
+          "roa": 3.66,
+          "eps": 854.0,
+          "bvps": 14709.0,
+          "ev_ebitda": 11.87,
+          "market_cap": 17110644086250.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1943,20 +2768,29 @@
       "ticker": "VCK",
       "name": "Chứng khoán VPS",
       "sector": "HOSE",
-      "bars": 256,
+      "bars": 257,
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 25200,
-        "high": 25200,
+        "date": "2026-12-29",
+        "open": 25000,
+        "high": 25050,
         "low": 25000,
-        "close": 25000,
-        "volume": 1443300,
-        "pb": null,
-        "pe": null,
+        "close": 25050,
+        "volume": 684300,
+        "pb": 2.6,
+        "pe": 17.92,
         "ratios": {
-          "bvps": 13173.0
+          "pe": 14.12,
+          "pb": 1.9,
+          "ps": 6.53,
+          "roe": 13.9,
+          "roa": 8.57,
+          "eps": 1398.0,
+          "bvps": 13173.0,
+          "ev_ebitda": 11.58,
+          "market_cap": 60872992600000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1968,16 +2802,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 37450,
-        "high": 38200,
-        "low": 37050,
-        "close": 38000,
-        "volume": 284000,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 37750,
+        "high": 37800,
+        "low": 37550,
+        "close": 37800,
+        "volume": 14100,
+        "pb": 2.14,
+        "pe": 14.61,
         "ratios": {
-          "bvps": 19777.0
+          "pe": 9.49,
+          "pb": 1.92,
+          "ps": 1.1,
+          "roe": 20.62,
+          "roa": 6.67,
+          "eps": 2587.0,
+          "bvps": 19777.0,
+          "ev_ebitda": 5.82,
+          "market_cap": 17037300000000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -1989,16 +2832,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 44200,
-        "high": 44400,
-        "low": 42050,
-        "close": 44000,
-        "volume": 105700,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 44000,
+        "high": 44000,
+        "low": 43000,
+        "close": 43250,
+        "volume": 10500,
+        "pb": 1.22,
+        "pe": 8.13,
         "ratios": {
-          "bvps": 45842.0
+          "pe": 8.0,
+          "pb": 0.96,
+          "ps": 0.74,
+          "roe": 12.81,
+          "roa": 8.95,
+          "eps": 5320.0,
+          "bvps": 45842.0,
+          "ev_ebitda": 5.47,
+          "market_cap": 9215938996000.0,
+          "div_yield": 0.07
         }
       }
     },
@@ -2010,16 +2862,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 50500,
-        "high": 51400,
-        "low": 49050,
-        "close": 49050,
-        "volume": 4866200,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 48550,
+        "high": 49900,
+        "low": 48250,
+        "close": 48750,
+        "volume": 1124400,
+        "pb": 2.21,
+        "pe": 8.93,
         "ratios": {
-          "bvps": 34906.0
+          "pe": 4.07,
+          "pb": 1.41,
+          "ps": 1.32,
+          "roe": 37.65,
+          "roa": 9.61,
+          "eps": 5459.0,
+          "bvps": 34906.0,
+          "ev_ebitda": 4.27,
+          "market_cap": 402937117592400.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -2031,16 +2892,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 12950,
-        "high": 13200,
-        "low": 12850,
-        "close": 13200,
-        "volume": 11038900,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 13000,
+        "high": 13150,
+        "low": 12950,
+        "close": 13000,
+        "volume": 1126200,
+        "pb": 1.09,
+        "pe": 7.06,
         "ratios": {
-          "bvps": 13323.0
+          "pe": 6.38,
+          "pb": 0.9,
+          "ps": 2.18,
+          "roe": 15.95,
+          "roa": 1.34,
+          "eps": 1841.0,
+          "bvps": 13323.0,
+          "ev_ebitda": 0.0,
+          "market_cap": 49307098526400.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -2052,16 +2922,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 236800,
-        "high": 246000,
-        "low": 236800,
-        "close": 244000,
-        "volume": 3365200,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 244000,
+        "high": 245500,
+        "low": 242100,
+        "close": 243000,
+        "volume": 364000,
+        "pb": 11.45,
+        "pe": 145.4,
         "ratios": {
-          "bvps": 24884.0
+          "pe": 43.91,
+          "pb": 9.81,
+          "ps": 3.54,
+          "roe": 26.06,
+          "roa": 3.29,
+          "eps": 1671.0,
+          "bvps": 24884.0,
+          "ev_ebitda": 21.09,
+          "market_cap": 1893973488676000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -2073,16 +2952,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 11000,
-        "high": 11200,
-        "low": 10400,
-        "close": 10400,
-        "volume": 31665900,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 10200,
+        "high": 10600,
+        "low": 10200,
+        "close": 10600,
+        "volume": 11502700,
+        "pb": 1.1,
+        "pe": 4.96,
         "ratios": {
-          "bvps": 12774.0
+          "pe": 12.82,
+          "pb": 0.81,
+          "ps": 3.74,
+          "roe": 6.17,
+          "roa": 4.71,
+          "eps": 2137.0,
+          "bvps": 12774.0,
+          "ev_ebitda": 11.87,
+          "market_cap": 26757000743200.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -2094,16 +2982,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 138800,
-        "high": 142700,
-        "low": 137500,
-        "close": 142200,
-        "volume": 956700,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 141000,
+        "high": 142200,
+        "low": 140300,
+        "close": 141900,
+        "volume": 275600,
+        "pb": 3.95,
+        "pe": 40.55,
         "ratios": {
-          "bvps": 34496.0
+          "pe": 49.62,
+          "pb": 4.12,
+          "ps": 1.05,
+          "roe": 8.51,
+          "roa": 1.51,
+          "eps": 3499.0,
+          "bvps": 34496.0,
+          "ev_ebitda": 32.91,
+          "market_cap": 109365019054200.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -2115,16 +3012,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 11900,
-        "high": 12250,
-        "low": 11200,
-        "close": 11250,
-        "volume": 14589300,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 11000,
+        "high": 11500,
+        "low": 11000,
+        "close": 11500,
+        "volume": 2719900,
+        "pb": 1.26,
+        "pe": 12.33,
         "ratios": {
-          "bvps": 14295.0
+          "pe": 8.16,
+          "pb": 0.79,
+          "ps": 2.51,
+          "roe": 9.82,
+          "roa": 4.3,
+          "eps": 933.0,
+          "bvps": 14295.0,
+          "ev_ebitda": 8.94,
+          "market_cap": 17125873965000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -2136,16 +3042,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 53200,
-        "high": 54400,
-        "low": 53100,
-        "close": 53400,
-        "volume": 1710300,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 53400,
+        "high": 53500,
+        "low": 53000,
+        "close": 53500,
+        "volume": 322500,
+        "pb": 3.56,
+        "pe": 11.4,
         "ratios": {
-          "bvps": 13994.0
+          "pe": 9.79,
+          "pb": 3.24,
+          "ps": 1.58,
+          "roe": 35.11,
+          "roa": 20.35,
+          "eps": 4693.0,
+          "bvps": 13994.0,
+          "ev_ebitda": 8.01,
+          "market_cap": 111603620763000.0,
+          "div_yield": 0.07
         }
       }
     },
@@ -2157,16 +3072,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 18000,
-        "high": 18400,
-        "low": 16950,
-        "close": 17950,
-        "volume": 15833300,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 17500,
+        "high": 17950,
+        "low": 17500,
+        "close": 17900,
+        "volume": 1155300,
+        "pb": 1.21,
+        "pe": 8.0,
         "ratios": {
-          "bvps": 18696.0
+          "pe": 5.76,
+          "pb": 0.76,
+          "ps": 2.04,
+          "roe": 16.45,
+          "roa": 2.17,
+          "eps": 2238.0,
+          "bvps": 18696.0,
+          "ev_ebitda": 0.0,
+          "market_cap": 179500000000000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -2178,16 +3102,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 61900,
-        "high": 62300,
-        "low": 59400,
-        "close": 60200,
-        "volume": 1080200,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 60200,
+        "high": 60400,
+        "low": 58800,
+        "close": 59200,
+        "volume": 772100,
+        "pb": 3.75,
+        "pe": 71.47,
         "ratios": {
-          "bvps": 14015.0
+          "pe": 76.29,
+          "pb": 4.3,
+          "ps": 9.57,
+          "roe": 5.72,
+          "roa": 1.95,
+          "eps": 828.0,
+          "bvps": 14015.0,
+          "ev_ebitda": 47.21,
+          "market_cap": 23313025451800.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -2195,20 +3128,29 @@
       "ticker": "VPL",
       "name": "CTCP Vinpearl",
       "sector": "HOSE",
-      "bars": 409,
+      "bars": 410,
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 91400,
-        "high": 94500,
-        "low": 89500,
-        "close": 93000,
-        "volume": 781000,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 93500,
+        "high": 93500,
+        "low": 91500,
+        "close": 92600,
+        "volume": 22400,
+        "pb": 3.27,
+        "pe": 58.38,
         "ratios": {
-          "bvps": 24505.0
+          "pe": 48.23,
+          "pb": 3.63,
+          "ps": 9.69,
+          "roe": 8.44,
+          "roa": 3.29,
+          "eps": 1586.0,
+          "bvps": 24505.0,
+          "ev_ebitda": 26.3,
+          "market_cap": 166776935061000.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -2216,20 +3158,29 @@
       "ticker": "VPX",
       "name": "Chứng khoán VPBANK",
       "sector": "HOSE",
-      "bars": 259,
+      "bars": 260,
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 12650,
-        "high": 13050,
-        "low": 12300,
-        "close": 12400,
-        "volume": 425100,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 12050,
+        "high": 12550,
+        "low": 12000,
+        "close": 12450,
+        "volume": 257300,
+        "pb": 1.48,
+        "pe": 11.95,
         "ratios": {
-          "bvps": 13345.0
+          "pe": 8.75,
+          "pb": 0.93,
+          "ps": 2.59,
+          "roe": 10.84,
+          "roa": 4.68,
+          "eps": 1042.0,
+          "bvps": 13345.0,
+          "ev_ebitda": 10.15,
+          "market_cap": 33712475435600.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -2241,16 +3192,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 22050,
-        "high": 22200,
-        "low": 21300,
-        "close": 21850,
-        "volume": 2300100,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 21400,
+        "high": 21800,
+        "low": 21200,
+        "close": 21350,
+        "volume": 451300,
+        "pb": 1.16,
+        "pe": 8.46,
         "ratios": {
-          "bvps": 22370.0
+          "pe": 6.71,
+          "pb": 0.98,
+          "ps": 5.31,
+          "roe": 14.9,
+          "roa": 11.95,
+          "eps": 2524.0,
+          "bvps": 22370.0,
+          "ev_ebitda": 9.54,
+          "market_cap": 49650157258500.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -2262,16 +3222,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 10450,
-        "high": 10600,
-        "low": 9960,
-        "close": 9960,
-        "volume": 5459100,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 9840,
+        "high": 10150,
+        "low": 9820,
+        "close": 10000,
+        "volume": 1850400,
+        "pb": 1.15,
+        "pe": 21.75,
         "ratios": {
-          "bvps": 14872.0
+          "pe": 14.63,
+          "pb": 0.67,
+          "ps": 1.06,
+          "roe": 4.69,
+          "roa": 1.73,
+          "eps": 460.0,
+          "bvps": 14872.0,
+          "ev_ebitda": 10.62,
+          "market_cap": 3728728805520.0,
+          "div_yield": 0.0
         }
       }
     },
@@ -2283,16 +3252,25 @@
       "price_adjusted_today": false,
       "adjustment_note": null,
       "current": {
-        "date": "2026-12-28",
-        "open": 36700,
-        "high": 37500,
-        "low": 35000,
-        "close": 35000,
-        "volume": 407400,
-        "pb": null,
-        "pe": null,
+        "date": "2026-12-29",
+        "open": 34950,
+        "high": 35000,
+        "low": 34000,
+        "close": 34750,
+        "volume": 85100,
+        "pb": 4.7,
+        "pe": 22.34,
         "ratios": {
-          "bvps": 11841.0
+          "pe": 16.08,
+          "pb": 2.96,
+          "ps": 0.33,
+          "roe": 18.01,
+          "roa": 4.72,
+          "eps": 1556.0,
+          "bvps": 11841.0,
+          "ev_ebitda": 13.16,
+          "market_cap": 7065980985000.0,
+          "div_yield": 0.0
         }
       }
     }
