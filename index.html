@@ -596,10 +596,21 @@
         META_DATA = await resMeta.json();
         Object.keys(DATA_STORE).forEach(k => delete DATA_STORE[k]);
         Object.keys(SMA_CACHE).forEach(k => delete SMA_CACHE[k]);
-        await Promise.all(META_DATA.tickers.map(async (item) => {
-          const r = await fetch(`./data/${item.ticker}.json?t=${Date.now()}`);
-          if (r.ok) DATA_STORE[item.ticker] = await r.json();
+        async function fetchJsonSafe(url, retries = 2) {
+        for (let k = 0; k <= retries; k++) {
+          try { const r = await fetch(url); if (r.ok) return await r.json(); } catch (e) {}
+          if (k < retries) await new Promise(rs => setTimeout(rs, 250 * (k + 1)));
+        }
+        return null;
+      }
+      const batchSize = 10;
+      for (let i = 0; i < META_DATA.tickers.length; i += batchSize) {
+        const chunk = META_DATA.tickers.slice(i, i + batchSize);
+        await Promise.all(chunk.map(async (item) => {
+          const d = await fetchJsonSafe(`./data/${item.ticker}.json?t=${Date.now()}`);
+          if (d) DATA_STORE[item.ticker] = d;
         }));
+      }
         document.getElementById("dataSourceBadge").innerText = "LIVE GITHUB DATA";
         document.getElementById("dataSourceBadge").className = "hidden xl:inline-block ml-2 text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono-num";
         document.getElementById("lastUpdatedLabel").innerText = `Cập nhật: ${META_DATA.updated_at}`;
